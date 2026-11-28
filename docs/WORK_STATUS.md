@@ -8,7 +8,7 @@ Werkwijze op 28 november 2026 permanent aangescherpt op verzoek van de gebruiker
 - [x] Bestaande gezamenlijke boodschappenlijst hergebruikt; uitsluitend geselecteerde regels, hoeveelheden, merken en verpakkingen.
 - [x] Afzonderlijke versleutelde export zonder nieuwe database of receptrecords gebouwd.
 - [x] Herhaalde export en 'overgenomen' onderscheiden van bestelling; selectie niet automatisch wissen.
-- [x] Zes nieuwe/gerichte unit-API-tests en relevante regressies, vier browserproeven en typecheck geslaagd.
+- [x] Zes nieuwe/gerichte unit-API-tests en relevante regressies, zes browserproeven en typecheck geslaagd.
 - [x] Bestaand menu 5 december gericht technisch getest, geen receptinhoud of goedkeuringen opnieuw beoordeeld.
 - [ ] Preview gepubliceerd en HTTP-teruglezing gecontroleerd.
 - [ ] Drie producten daadwerkelijk via AH Extern recept geïmporteerd.

@@ -30,10 +30,14 @@ Preview exporteert geen persoonlijke productiedata via POST. Een vaste openbare 
 ## Gerichte validatie
 
 - 16 unit/API- en relevante keuken/deelregressietests geslaagd.
-- Vier browserproeven voor de gewijzigde exportfunctie geslaagd op desktop en iPhone-formaat: selectie, behoud aantallen, hergebruik link, importmarkering zonder reset, herladen en server-gerenderde drieproductenschema.
+- Zes browserproeven voor de gewijzigde exportfunctie geslaagd op desktop en iPhone-formaat: selectie, behoud aantallen, hergebruik link, importmarkering zonder reset, herladen en server-gerenderde drieproductenschema. De serviceworker laat de exportpagina ongewijzigd.
 - Typecheck geslaagd.
 - Het bestaande menu van 5 december 2026 is uitsluitend gericht uitgelezen: 24 recepten, zes aanvullende boodschappenregels, 115 gecombineerde exportregels. Versleutelde roundtrip slaagt; bestaande menugegevens ongewijzigd. Zeven losse gerecht-notities worden niet omgezet naar verzonnen ingrediënten. Tokenlengte 2388 tekens; acceptatie van die URL-lengte bij AH nog niet bevestigd.
 - Privétestmateriaal, menudata, sleutel en exacte boodschappen staan uitsluitend buiten GitHub in `/workspace/scratch/ah-import-20261128`.
+
+## Concrete blokkade
+
+De officiële AH-importpagina is in de cloudbrowser geopend en vraagt om aanmelden. De beveiligde automatische aanmelding gaf `unavailable`; er is geen AH-import of bestelling uitgevoerd. Een echte praktijktest kan alleen na handmatige aanmelding in die browser of een gebruikersproef in de AH-app.
 
 ## Publicatiepoort
 
