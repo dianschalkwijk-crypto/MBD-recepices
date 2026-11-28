@@ -1,6 +1,6 @@
 # AH externe receptimport
 
-Status: gebouwd en gericht technisch getest; AH-praktijktest en productiepublicatie staan open.
+Status: gebouwd en gericht technisch getest; preview 2c71a10 is READY en de exportpagina geeft HTTP 200 met drie ingrediënten. AH-praktijktest en productiepublicatie staan open.
 
 ## Officieel bevestigd
 
@@ -36,6 +36,8 @@ Preview exporteert geen persoonlijke productiedata via POST. Een vaste openbare 
 - Privétestmateriaal, menudata, sleutel en exacte boodschappen staan uitsluitend buiten GitHub in `/workspace/scratch/ah-import-20261128`.
 
 ## Concrete blokkade
+
+De preview vereist tijdelijke Vercel-deeltoegang; HTTP-teruglezing met een cookiejar slaagt. Of AH dezelfde redirect/cookie ondersteunt, is nog niet bevestigd. Een onbeperkte openbare alias werd niet toegestaan; geen beveiligingsinstellingen van het productieproject aangepast.
 
 De officiële AH-importpagina is in de cloudbrowser geopend en vraagt om aanmelden. De beveiligde automatische aanmelding gaf `unavailable`; er is geen AH-import of bestelling uitgevoerd. Een echte praktijktest kan alleen na handmatige aanmelding in die browser of een gebruikersproef in de AH-app.
 

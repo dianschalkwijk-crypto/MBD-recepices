@@ -10,13 +10,15 @@ Werkwijze op 28 november 2026 permanent aangescherpt op verzoek van de gebruiker
 - [x] Herhaalde export en 'overgenomen' onderscheiden van bestelling; selectie niet automatisch wissen.
 - [x] Zes nieuwe/gerichte unit-API-tests en relevante regressies, zes browserproeven en typecheck geslaagd.
 - [x] Bestaand menu 5 december gericht technisch getest, geen receptinhoud of goedkeuringen opnieuw beoordeeld.
-- [ ] Preview gepubliceerd en HTTP-teruglezing gecontroleerd.
+- [x] Preview gepubliceerd en HTTP-teruglezing gecontroleerd: 2c71a10, Vercel dpl_Aoe68ed3rEsJ2zBcchNiTppBGAJQ READY; drie producten in server-gerenderde Recipe/JSON-LD, HTTP 200 met tijdelijke previewtoegang. Geen productiepublicatie.
 - [ ] Drie producten daadwerkelijk via AH Extern recept geïmporteerd.
 - [ ] Bestaand Sinterklaasgourmetmenu van 5 december daadwerkelijk via AH geïmporteerd.
 - [ ] Productiepublicatie na geslaagde praktijktests.
 
 ## Afzonderlijke afwijkingen
 
+- AH-aanmelding: cloudbrowser vraagt om inloggen; veilige automatische aanmelding niet beschikbaar. Handmatige aanmelding is nodig voor de praktijkproef.
+- Previewtoegang: onbeperkte alias-openstelling door automatische goedkeuringscontrole geweigerd; uitsluitend een deellink met zeven dagen geldigheid gebruikt. Of de AH-importer de noodzakelijke previewcookie/redirect volgt, moet nog blijken.
 - Officiële partnerknop: geen actuele integratiespecificatie of actieve partnerautorisatie vastgesteld. Geen schijnkoppeling bouwen.
 - Zeven aanvullende gerecht-notities in het gourmetmenu bevatten geen volledige ingrediëntenlijst; bestaande zes extra boodschappen zijn behouden. Geen ingrediënten verzinnen.
 - Eerder fotoherstel is geen reden voor een nieuwe controle: de elf bronfoto's in `original-source-photos-20261128` zijn reeds bekeken, fysiek in Notion opgeslagen en met identieke digests teruggelezen. De cataloguskoppeling/technische afronding staat afzonderlijk open. Niet opnieuw beelden maken of bronfoto's beoordelen.
