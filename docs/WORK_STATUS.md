@@ -17,6 +17,8 @@ Werkwijze op 28 november 2026 permanent aangescherpt op verzoek van de gebruiker
 
 ## Afzonderlijke afwijkingen
 
+- 29 november 2026, uitsluitend kopieerfunctie bekeken op verzoek: knop `Kopieer lijst voor AH` staat bij Weekboodschappen → Deze week nodig. Gerichte lokale proef met twee fictieve vaste producten bevestigt dat de actuele regels aantallen en verpakking behouden en nul uitsluiten. De huidige kopieertekst laat het afzonderlijke merkveld weg (`2 verpakking Pasta 500 g` terwijl merk `Voorkeursmerk` opgeslagen is). Bij geweigerde klembordtoegang biedt de code alleen een melding, geen apart selecteerbaar tekstvak. Dit zijn open verbeterpunten; geen implementatie- of productieaanpassing gedaan. Een echte Safari-klembordproef is nog niet uitgevoerd. Volgens de nieuwe stapsgewijze afspraak wachten op gebruikersbeoordeling vóór herstel.
+
 - AH-aanmelding: cloudbrowser vraagt om inloggen; veilige automatische aanmelding niet beschikbaar. Handmatige aanmelding is nodig voor de praktijkproef.
 - Previewtoegang: onbeperkte alias-openstelling door automatische goedkeuringscontrole geweigerd; uitsluitend een deellink met zeven dagen geldigheid gebruikt. Of de AH-importer de noodzakelijke previewcookie/redirect volgt, moet nog blijken.
 - Officiële partnerknop: geen actuele integratiespecificatie of actieve partnerautorisatie vastgesteld. Geen schijnkoppeling bouwen.
@@ -25,3 +27,11 @@ Werkwijze op 28 november 2026 permanent aangescherpt op verzoek van de gebruiker
 - Bekende 44 afwijkende Notion-verwijzingen staan in een privéherstelmanifest. Alleen die verwijzingen behandelen wanneer dit werk hervat wordt, geen nieuwe volledige ronde.
 
 Oudere afgeronde werkzaamheden en goedkeuringen blijven gelden. Deze checklist is uitsluitend voor de actuele wijziging; zij maakt geen oudere onderdelen opnieuw open.
+
+## Kopieerlijst — afzonderlijke stap, 29 november 2026
+
+- [x] Na expliciete toestemming beide tekortkomingen hersteld: afzonderlijk voorkeursmerk opgenomen (geen dubbele merknaam) en bij geweigerd/ontbrekend klembord een alleen-lezen tekstvak met knop ‘Selecteer alle tekst’.
+- [x] Twee gerichte browserproeven geslaagd: desktop en iPhone-formaat. Succesvol kopiëren en geweigerd klembord met dezelfde tekst getest; aantallen/verpakkingen/merken behouden, volledige tekst selecteerbaar, boodschappen ongewijzigd. JavaScript-syntaxcontrole geslaagd.
+- [ ] Gebruikersbeoordeling van deze stap. Geen productiepublicatie; AH-import en bestelling niet uitgevoerd. Bestaande eerder vastgelegde praktijktestvoorwaarde blijft gelden.
+
+Voorbeeld met fictieve testproducten: `1 verpakking Voorkeursmerk Pasta (500 g per verpakking)` en `2 verpakking Vaste zuivel Melk (1 l per verpakking)`. Geen persoonlijke boodschappenhistorie opgenomen.
