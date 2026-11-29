@@ -11,7 +11,7 @@ Werkwijze op 28 november 2026 permanent aangescherpt op verzoek van de gebruiker
 - [x] Zes nieuwe/gerichte unit-API-tests en relevante regressies, zes browserproeven en typecheck geslaagd.
 - [x] Bestaand menu 5 december gericht technisch getest, geen receptinhoud of goedkeuringen opnieuw beoordeeld.
 - [x] Preview gepubliceerd en HTTP-teruglezing gecontroleerd: 2c71a10, Vercel dpl_Aoe68ed3rEsJ2zBcchNiTppBGAJQ READY; drie producten in server-gerenderde Recipe/JSON-LD, HTTP 200 met tijdelijke previewtoegang. Geen productiepublicatie.
-- [ ] Drie producten daadwerkelijk via AH Extern recept geïmporteerd.
+- [!] Praktijktest drie producten uitgevoerd door gebruiker: AH meldt ‘We konden de inhoud van het recept niet ophalen’. Test NIET geslaagd. Oorzaak (previewbescherming of importcompatibiliteit) niet vastgesteld. Dezelfde link niet opnieuw laten proberen.
 - [ ] Bestaand Sinterklaasgourmetmenu van 5 december daadwerkelijk via AH geïmporteerd.
 - [ ] Productiepublicatie na geslaagde praktijktests.
 
@@ -57,3 +57,9 @@ Preview-export: drieproductenlink staat zichtbaar in een invoerveld met kopieerk
 Gerichte tests geslaagd: vijf export-unit/API-tests; vier browserproeven desktop/iPhone-formaat voor foto's in menuselectie, selectie verkleinen, A4-print met boodschappen en lokale preview-export met testlink. Typecheck en JavaScript-syntax geslaagd. Testfixture miste aanvankelijk de bestaande kitchen-core-afhankelijkheid; fixture gecorrigeerd, productcode niet aangepast voor die fixturefout. Geen productiepublicatie; echte AH-importproeven blijven open.
 
 Preview `081a611` / `dpl_Fc7RQjqH38cGEdt7Kt6BRMBLoaUE` READY. HTTP-teruglezing: app 200, testexport 200 met exact drie producten, gewijzigde menu- en exportcode aanwezig. Bewijs privé in `menu-export-20261129/deployment-verification.json`. Dit is geen geslaagde AH-importclaim.
+
+## Handmatige AH-route na mislukte praktijktest — 29 november 2026
+
+Op verzoek verdergewerkt met de bestaande kopieerlijst. Gewone Weekboodschappen toont kopiëren als hoofdactie en expliciet dat automatisch toevoegen aan AH niet beschikbaar is. Experimentele export blijft uitsluitend achter expliciete ontwikkelparameter `ahExportTest=1` bereikbaar; geen misleidende normale importknop. Bestaande exports niet verwijderd en boodschappen niet gewist.
+
+Zes gerichte browserproeven geslaagd (desktop en iPhone-formaat): gourmet via ‘Naar mijn weekboodschappen’ komt in gezamenlijke lijst, herhaalde overdracht van dezelfde datum vervangt de bron zonder verdubbeling; kopiëren behoudt merken/verpakkingen en selecteerbare fallback; normale weergave toont geen mislukte importactie. Typecheck en syntaxcheck geslaagd. Geen echte bestelling, geen productiepublicatie, geen database- of receptwijzigingen. Nieuwe preview wordt voorbereid; eerdere inhoudelijke goedkeuringen blijven staan.
