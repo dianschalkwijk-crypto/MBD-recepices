@@ -17,6 +17,8 @@ Werkwijze op 28 november 2026 permanent aangescherpt op verzoek van de gebruiker
 
 ## Afzonderlijke afwijkingen
 
+- 29 november, gerichte broncode-inspectie productinvoer en gourmet (geen gegevenswijziging): gourmetboodschappen gaan uitsluitend via ‘Naar mijn weekboodschappen’ met datumbevestiging naar `shopping_source` (`gourmet:<datum>`), niet rechtstreeks naar AH. De productlinkdialoog slaat uitlezen geheel over in de preview (`owner&&!testMode`) en opent dan een leeg productformulier. Productfotoherkenning is aanwezig, vereist aanmelding en een geconfigureerde AI-sleutel; het resultaat gaat naar een vooraf ingevulde productimport ter bevestiging. Live herkenning of sleutelconfiguratie niet getest. Geen toegang tot AH-winkelmandje bewezen. Volgende herstelstap eerst door gebruiker laten goedkeuren.
+
 - 29 november 2026, uitsluitend kopieerfunctie bekeken op verzoek: knop `Kopieer lijst voor AH` staat bij Weekboodschappen → Deze week nodig. Gerichte lokale proef met twee fictieve vaste producten bevestigt dat de actuele regels aantallen en verpakking behouden en nul uitsluiten. De huidige kopieertekst laat het afzonderlijke merkveld weg (`2 verpakking Pasta 500 g` terwijl merk `Voorkeursmerk` opgeslagen is). Bij geweigerde klembordtoegang biedt de code alleen een melding, geen apart selecteerbaar tekstvak. Dit zijn open verbeterpunten; geen implementatie- of productieaanpassing gedaan. Een echte Safari-klembordproef is nog niet uitgevoerd. Volgens de nieuwe stapsgewijze afspraak wachten op gebruikersbeoordeling vóór herstel.
 
 - AH-aanmelding: cloudbrowser vraagt om inloggen; veilige automatische aanmelding niet beschikbaar. Handmatige aanmelding is nodig voor de praktijkproef.
@@ -37,3 +39,9 @@ Oudere afgeronde werkzaamheden en goedkeuringen blijven gelden. Deze checklist i
 Voorbeeld met fictieve testproducten: `1 verpakking Voorkeursmerk Pasta (500 g per verpakking)` en `2 verpakking Vaste zuivel Melk (1 l per verpakking)`. Geen persoonlijke boodschappenhistorie opgenomen.
 
 Preview voor kopieerherstel: commit `21f8853`, deployment `dpl_88uWSJrU4AnUBXiEY9UnDsE5yV9c`. Productie ongewijzigd. Tijdelijke toegang verloopt na zeven dagen; geen onbeperkte openstelling.
+
+## Productlinks in preview — 29 november 2026
+
+Gebruiker heeft gevraagd geconstateerde noodzakelijke herstelacties zonder herhaalde toestemming uit te voeren. De preview slaat productuitlezen niet meer over: gebruikt bestaande aangemelde sessie en bestaande beveiligde uitleesroute. Zonder aanmelding blijft de ingevoerde link staan met een gerichte melding. Bij lege/ontoegankelijke bron expliciete melding plus foto/screenshot-alternatief; geen stil leeg formulier. Gevonden velden blijven correcteerbaar vóór opslag.
+
+Gericht getest: drie API-tests inclusief preview-uitlezen van gesimuleerde Product JSON-LD, geen writes en ontoegankelijke bron; twee browserproeven desktop/iPhone-formaat voor de previewroute en foto-alternatief; typecheck geslaagd. Dit bewijst geen live AH-bronbeschikbaarheid of echte fotoherkenning. Geen databasewijzigingen, geen productiebestelling/publicatie. Gourmetmenu vraagt bestaande afzonderlijke actie ‘Naar mijn weekboodschappen’; bewaren alleen vult die lijst niet.
