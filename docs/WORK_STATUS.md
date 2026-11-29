@@ -1,0 +1,93 @@
+# MadeByDian duurzame werkstatus
+
+Werkwijze op 28 november 2026 permanent aangescherpt op verzoek van de gebruiker: bestaande recept- en fotogoedkeuringen blijven afgerond. Geen herhaalde of volledige databasecontroles. Alleen nieuwe/open en gewijzigde onderdelen controleren. Zie AGENTS.md.
+
+## Actieve opdracht AH-import
+
+- [x] Officiële externe-receptenroute onderzocht; schema.org-acceptatie onderscheiden van bewezen AH-import.
+- [x] Bestaande gezamenlijke boodschappenlijst hergebruikt; uitsluitend geselecteerde regels, hoeveelheden, merken en verpakkingen.
+- [x] Afzonderlijke versleutelde export zonder nieuwe database of receptrecords gebouwd.
+- [x] Herhaalde export en 'overgenomen' onderscheiden van bestelling; selectie niet automatisch wissen.
+- [x] Zes nieuwe/gerichte unit-API-tests en relevante regressies, zes browserproeven en typecheck geslaagd.
+- [x] Bestaand menu 5 december gericht technisch getest, geen receptinhoud of goedkeuringen opnieuw beoordeeld.
+- [x] Preview gepubliceerd en HTTP-teruglezing gecontroleerd: 2c71a10, Vercel dpl_Aoe68ed3rEsJ2zBcchNiTppBGAJQ READY; drie producten in server-gerenderde Recipe/JSON-LD, HTTP 200 met tijdelijke previewtoegang. Geen productiepublicatie.
+- [!] Praktijktest drie producten uitgevoerd door gebruiker: AH meldt ‘We konden de inhoud van het recept niet ophalen’. Test NIET geslaagd. Oorzaak (previewbescherming of importcompatibiliteit) niet vastgesteld. Dezelfde link niet opnieuw laten proberen.
+- [ ] Bestaand Sinterklaasgourmetmenu van 5 december daadwerkelijk via AH geïmporteerd.
+- [ ] Productiepublicatie na geslaagde praktijktests.
+
+## Afzonderlijke afwijkingen
+
+- 29 november, gerichte broncode-inspectie productinvoer en gourmet (geen gegevenswijziging): gourmetboodschappen gaan uitsluitend via ‘Naar mijn weekboodschappen’ met datumbevestiging naar `shopping_source` (`gourmet:<datum>`), niet rechtstreeks naar AH. De productlinkdialoog slaat uitlezen geheel over in de preview (`owner&&!testMode`) en opent dan een leeg productformulier. Productfotoherkenning is aanwezig, vereist aanmelding en een geconfigureerde AI-sleutel; het resultaat gaat naar een vooraf ingevulde productimport ter bevestiging. Live herkenning of sleutelconfiguratie niet getest. Geen toegang tot AH-winkelmandje bewezen. Volgende herstelstap eerst door gebruiker laten goedkeuren.
+
+- 29 november 2026, uitsluitend kopieerfunctie bekeken op verzoek: knop `Kopieer lijst voor AH` staat bij Weekboodschappen → Deze week nodig. Gerichte lokale proef met twee fictieve vaste producten bevestigt dat de actuele regels aantallen en verpakking behouden en nul uitsluiten. De huidige kopieertekst laat het afzonderlijke merkveld weg (`2 verpakking Pasta 500 g` terwijl merk `Voorkeursmerk` opgeslagen is). Bij geweigerde klembordtoegang biedt de code alleen een melding, geen apart selecteerbaar tekstvak. Dit zijn open verbeterpunten; geen implementatie- of productieaanpassing gedaan. Een echte Safari-klembordproef is nog niet uitgevoerd. Volgens de nieuwe stapsgewijze afspraak wachten op gebruikersbeoordeling vóór herstel.
+
+- AH-aanmelding: cloudbrowser vraagt om inloggen; veilige automatische aanmelding niet beschikbaar. Handmatige aanmelding is nodig voor de praktijkproef.
+- Previewtoegang: onbeperkte alias-openstelling door automatische goedkeuringscontrole geweigerd; uitsluitend een deellink met zeven dagen geldigheid gebruikt. Of de AH-importer de noodzakelijke previewcookie/redirect volgt, moet nog blijken.
+- Officiële partnerknop: geen actuele integratiespecificatie of actieve partnerautorisatie vastgesteld. Geen schijnkoppeling bouwen.
+- Zeven aanvullende gerecht-notities in het gourmetmenu bevatten geen volledige ingrediëntenlijst; bestaande zes extra boodschappen zijn behouden. Geen ingrediënten verzinnen.
+- [x] Fotoherstel afgerond op 28 november 2026: elf eerder goedgekeurde originele bronfoto’s aan de catalogus gekoppeld. Alle elf live `/api/notion/photo`-links geven HTTP 200, een afbeelding en exact dezelfde SHA-256 als het opgeslagen origineel. Alleen fotometadata gewijzigd; bij MDB-0238 tevens de bekende verkeerde Notion-verwijzing hersteld en de vorige verwijzing behouden. Receptinhoud en goedkeuringen ongewijzigd. Gerichte voor/na-back-up en bewijs privé in `original-source-photos-20261128/catalog-link-{before,after}-20261128.json` en `live-link-verification.json`. Geen nieuwe beelden of inhoudelijke hercontrole nodig.
+- Bekende 44 afwijkende Notion-verwijzingen staan in een privéherstelmanifest. Alleen die verwijzingen behandelen wanneer dit werk hervat wordt, geen nieuwe volledige ronde.
+
+Oudere afgeronde werkzaamheden en goedkeuringen blijven gelden. Deze checklist is uitsluitend voor de actuele wijziging; zij maakt geen oudere onderdelen opnieuw open.
+
+## Kopieerlijst — afzonderlijke stap, 29 november 2026
+
+- [x] Na expliciete toestemming beide tekortkomingen hersteld: afzonderlijk voorkeursmerk opgenomen (geen dubbele merknaam) en bij geweigerd/ontbrekend klembord een alleen-lezen tekstvak met knop ‘Selecteer alle tekst’.
+- [x] Twee gerichte browserproeven geslaagd: desktop en iPhone-formaat. Succesvol kopiëren en geweigerd klembord met dezelfde tekst getest; aantallen/verpakkingen/merken behouden, volledige tekst selecteerbaar, boodschappen ongewijzigd. JavaScript-syntaxcontrole geslaagd.
+- [x] Gebruiker heeft deze herstelstap goedgekeurd en daarna expliciet toestemming voor een preview gegeven. Geen productiepublicatie; AH-import en bestelling niet uitgevoerd. Bestaande eerder vastgelegde praktijktestvoorwaarde blijft gelden.
+
+Voorbeeld met fictieve testproducten: `1 verpakking Voorkeursmerk Pasta (500 g per verpakking)` en `2 verpakking Vaste zuivel Melk (1 l per verpakking)`. Geen persoonlijke boodschappenhistorie opgenomen.
+
+Preview voor kopieerherstel: commit `21f8853`, deployment `dpl_88uWSJrU4AnUBXiEY9UnDsE5yV9c`. Productie ongewijzigd. Tijdelijke toegang verloopt na zeven dagen; geen onbeperkte openstelling.
+
+## Productlinks in preview — 29 november 2026
+
+Gebruiker heeft gevraagd geconstateerde noodzakelijke herstelacties zonder herhaalde toestemming uit te voeren. De preview slaat productuitlezen niet meer over: gebruikt bestaande aangemelde sessie en bestaande beveiligde uitleesroute. Zonder aanmelding blijft de ingevoerde link staan met een gerichte melding. Bij lege/ontoegankelijke bron expliciete melding plus foto/screenshot-alternatief; geen stil leeg formulier. Gevonden velden blijven correcteerbaar vóór opslag.
+
+Gericht getest: drie API-tests inclusief preview-uitlezen van gesimuleerde Product JSON-LD, geen writes en ontoegankelijke bron; twee browserproeven desktop/iPhone-formaat voor de previewroute en foto-alternatief; typecheck geslaagd. Dit bewijst geen live AH-bronbeschikbaarheid of echte fotoherkenning. Geen databasewijzigingen, geen productiebestelling/publicatie. Gourmetmenu vraagt bestaande afzonderlijke actie ‘Naar mijn weekboodschappen’; bewaren alleen vult die lijst niet.
+
+Fotoherkenning: uitsluitend Vercel-configuratiemetadata gecontroleerd (geen sleutelwaarden): AI-sleutel is ingesteld voor productie en preview. Dit bewijst geen geslaagde herkenning. De foto-interface blijft bestaande herkenningsroute gebruiken en vraagt aanmelding; geen nieuwe dienst of tweede importmodule gebouwd.
+
+## Gourmetweergave en bruikbare previewlinks — 29 november 2026
+
+Op verzoek menu verbeterd: bestaande receptfoto’s in gekozen menu (geen beelden gegenereerd); knop ‘Minder gerechten voorstellen’ beperkt uitsluitend de huidige selectie en verwijdert niets uit catalogus; Luxe-proef van negen naar zes gerechten. Bestaande instelbare receptbatches behouden. A4-print uitgebreid met geselecteerde samengevoegde boodschappen, actieve voorbereidingstijd en print-CSS die knoppen verbergt.
+
+Preview-export: drieproductenlink staat zichtbaar in een invoerveld met kopieerknop. Na aanmelding mogen de expliciet gekozen lokale previewregels versleuteld worden geëxporteerd; de API leest of schrijft daarvoor geen productieboodschappen. Maximaal 200 regels, begrensde payload, alleen productvelden, zeven dagen geldig. Tijdelijke Vercel-deeltoegang wordt in de URL meegenomen; werkelijke AH-acceptatie van die redirect/cookie is nog steeds onbewezen. Geen directe winkelwagenkoppeling voorgesteld: link benoemd als ‘Open AH (zelf toevoegen)’.
+
+Gerichte tests geslaagd: vijf export-unit/API-tests; vier browserproeven desktop/iPhone-formaat voor foto's in menuselectie, selectie verkleinen, A4-print met boodschappen en lokale preview-export met testlink. Typecheck en JavaScript-syntax geslaagd. Testfixture miste aanvankelijk de bestaande kitchen-core-afhankelijkheid; fixture gecorrigeerd, productcode niet aangepast voor die fixturefout. Geen productiepublicatie; echte AH-importproeven blijven open.
+
+Preview `081a611` / `dpl_Fc7RQjqH38cGEdt7Kt6BRMBLoaUE` READY. HTTP-teruglezing: app 200, testexport 200 met exact drie producten, gewijzigde menu- en exportcode aanwezig. Bewijs privé in `menu-export-20261129/deployment-verification.json`. Dit is geen geslaagde AH-importclaim.
+
+## Handmatige AH-route na mislukte praktijktest — 29 november 2026
+
+Op verzoek verdergewerkt met de bestaande kopieerlijst. Gewone Weekboodschappen toont kopiëren als hoofdactie en expliciet dat automatisch toevoegen aan AH niet beschikbaar is. Experimentele export blijft uitsluitend achter expliciete ontwikkelparameter `ahExportTest=1` bereikbaar; geen misleidende normale importknop. Bestaande exports niet verwijderd en boodschappen niet gewist.
+
+Zes gerichte browserproeven geslaagd (desktop en iPhone-formaat): gourmet via ‘Naar mijn weekboodschappen’ komt in gezamenlijke lijst, herhaalde overdracht van dezelfde datum vervangt de bron zonder verdubbeling; kopiëren behoudt merken/verpakkingen en selecteerbare fallback; normale weergave toont geen mislukte importactie. Typecheck en syntaxcheck geslaagd. Geen echte bestelling, geen productiepublicatie, geen database- of receptwijzigingen. Nieuwe preview wordt voorbereid; eerdere inhoudelijke goedkeuringen blijven staan.
+
+Handmatige-routepreview `c2d7232` / `dpl_EVCobttxQ5xcNvpdHkCwuv8NwLkn` READY; HTTP 200 en gewijzigde route teruggelezen. PR 23 blijft draft en beschrijving is bijgewerkt naar de mislukte AH-import en werkende handmatige route. Bewijs privé in `ah-fallback-20261129/preview-proof.json`.
+
+## Bewaarde gourmetmenu’s herstellen — 29 november 2026
+
+Gerichte alleen-lezen controle van bestaande account-menuhistorie (maximaal twaalf kopregels, geen cataloguscontrole): Sinterklaasgourmet 5 december 2026 staat online met 24 gerecht-ID’s. Geen menurecord gewijzigd.
+
+Planner herstelt voortaan het laatst geopende bewaarde menu, of het nieuwste bewaarde menu wanneer er nog geen keuze is onthouden, in plaats van een lege selectie. Bovenaan staat ‘Mijn bewaarde menu’s’, met naam, datum en gerechtentelling en ‘Open bewaard menu’. Datum, aangepaste batches en gezinsgrootte worden hersteld. Gerichte catalogusquery neemt ook de geselecteerde bewaarde ID’s mee buiten de standaard startmenu’s. Online historie wordt accountgebonden lokaal gecachet. Bij opnieuw bewaren blijven bestaande aanvullende notities/boodschappen en overige menuvelden behouden.
+
+Acht gerichte browserproeven desktop/iPhone-formaat geslaagd over de uitgevoerde runs: bestaande menuweergave/A4 en overdracht; lokaal bewaren, verwijderen uit selectie en heropenen met behoud van aantallen/datum/notities; aangemelde online historie uit fixture lezen en cachen zonder writes. Online fixture bevatte aanvankelijk een syntaxfout, gecorrigeerd; geen productiecode aangepast voor die testfout. JavaScript-syntax geslaagd. Dit bewijst het herstelgedrag met testgegevens, niet de zichtbaarheid in de Safari-sessie van de gebruiker. Op een ander previewadres is opnieuw aanmelden nodig voor online historie; lokale oudere previews blijven afzonderlijk intact.
+
+Menuherstelpreview `f482eab` / `dpl_ELCb15PrBbr7EjsXE9YvnKzNvNe6` READY. Vaste branchalias `madebydian-recipes-dian-git-feature-f515fc-dianschalkwijk-8550.vercel.app` met tijdelijke deeltoegang technisch gecontroleerd: app HTTP 200, herstelcode en menuveldenbehoud aanwezig. Gebruik dit vaste previewadres voor volgende updates om lokale sessies niet steeds van oorsprong te laten veranderen. Productie en online menu’s ongewijzigd. Bewijs privé in `gourmet-restore-20261129/deployment-proof.json`.
+
+## Luxe overzichtelijke startpagina — 29 november 2026
+
+Gebruiker vraagt bestaande app direct visueel aan te passen, geen los ontwerptraject. Bestaande ongewijzigde foto `/assets/dian-recepten-thumbnail.webp` staat bovenaan met MadeByDian / Mijn recepten. Zes gelijkvormige knoppen in crème/donkergroen/goudstijl leiden naar de bestaande recepten, weekmenu, boodschappen, gourmet, mealprep en voorraad. Ook ondernavigatie heeft rustige lijniconen; Inbox heet Start. Bron-/importbeheer staat uitklapbaar onder Meer; bestaande receptinvoer blijft uitklapbaar op Start. Geen receptinhoud, foto's of gebruikersgegevens gewijzigd. Nieuw beeld niet gegenereerd.
+
+Vier gerichte browserproeven desktop/iPhone-formaat geslaagd over twee runs: bestaand beeld geladen, foto eerst, gelijke knophoogtes, geen horizontale overflow, boodschappen/mealprep/gourmetknoppen en verplaatst beheer bereikbaar, startnavigatie werkt ook na serviceworker-overname en herladen. Screenshots lokaal bekeken voor layout; een aanvankelijke ongelijke knophoogte en afgebroken lange naam zijn hersteld vóór oplevering. Serviceworker v0.14.1 neemt nieuwe startbestanden in de precache op. Alleen previewpublicatie; productie blijft ongewijzigd.
+
+Startpaginapreview `ff0fbba` / `dpl_CaaxjWHypeqopJnqeyY4gYopHcX9` READY op dezelfde vaste branchalias. App en nieuwe JS/CSS geven HTTP 200; fotoverwijzing en gelijke gridrijen teruggelezen. Bewijs privé in `home-style-20261129/deployment-proof.json`. Geen productiepublicatie.
+
+## Goedgekeurde productiepublicatie — 29 november 2026
+
+Gebruiker heeft expliciet ingestemd met publicatie van de vernieuwde startpagina, gourmetherstel/-print en weekboodschappen met handmatige AH-kopieerlijst. Dit is geen toestemming om de mislukte automatische AH-import als werkend te publiceren: die route wordt in productie ook serverzijdig geblokkeerd (GET/POST 503 met kopieeralternatief), niet alleen verborgen in de interface. Geen databasewijzigingen of migraties nodig.
+
+Voor publicatie: actuele main/productie `e0ea4eb`, rollbackdeployment `dpl_CCh1VjGQPtGjKFFuQY4DnfesGSZM`. Bestaande overige open branches/PR’s niet samengevoegd. Volledige gitbundle vóór publicatie privé in `release-20261129/pre-release.bundle`. Eerdere gerichte back-ups van gewijzigde gegevens blijven behouden.
+
+Publicatiecontrole geslaagd: 15 gerichte unit/API-tests, 26 browserproeven desktop/iPhone-formaat en typecheck. Testen betreffen de gewijzigde functies, geen recept-/fotohercontrole. Productie-AH-export GET/POST is expliciet getest als uitgeschakeld.

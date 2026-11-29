@@ -1,7 +1,9 @@
-import kitchenHandler from '../lib/kitchen-api.js';
+import kitchenHandler,{kitchenUser,kitchenRead} from '../lib/kitchen-api.js';
 import ahHandler from '../lib/ah-import.js';
+import shoppingExportHandler from '../lib/shopping-export-api.js';
 import shareHandler from '../lib/shared-recipe.js';
 export default function handler(_req:any,res:any){
+ if(_req.query?.ahExport)return shoppingExportHandler(_req,res,{user:kitchenUser,read:kitchenRead});
  if(_req.query?.kitchen)return kitchenHandler(_req,res);
  if(_req.query?.ah)return ahHandler(_req,res);
  if(_req.query?.share==='1')return shareHandler(_req,res);
