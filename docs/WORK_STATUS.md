@@ -83,3 +83,11 @@ Gebruiker vraagt bestaande app direct visueel aan te passen, geen los ontwerptra
 Vier gerichte browserproeven desktop/iPhone-formaat geslaagd over twee runs: bestaand beeld geladen, foto eerst, gelijke knophoogtes, geen horizontale overflow, boodschappen/mealprep/gourmetknoppen en verplaatst beheer bereikbaar, startnavigatie werkt ook na serviceworker-overname en herladen. Screenshots lokaal bekeken voor layout; een aanvankelijke ongelijke knophoogte en afgebroken lange naam zijn hersteld vóór oplevering. Serviceworker v0.14.1 neemt nieuwe startbestanden in de precache op. Alleen previewpublicatie; productie blijft ongewijzigd.
 
 Startpaginapreview `ff0fbba` / `dpl_CaaxjWHypeqopJnqeyY4gYopHcX9` READY op dezelfde vaste branchalias. App en nieuwe JS/CSS geven HTTP 200; fotoverwijzing en gelijke gridrijen teruggelezen. Bewijs privé in `home-style-20261129/deployment-proof.json`. Geen productiepublicatie.
+
+## Goedgekeurde productiepublicatie — 29 november 2026
+
+Gebruiker heeft expliciet ingestemd met publicatie van de vernieuwde startpagina, gourmetherstel/-print en weekboodschappen met handmatige AH-kopieerlijst. Dit is geen toestemming om de mislukte automatische AH-import als werkend te publiceren: die route wordt in productie ook serverzijdig geblokkeerd (GET/POST 503 met kopieeralternatief), niet alleen verborgen in de interface. Geen databasewijzigingen of migraties nodig.
+
+Voor publicatie: actuele main/productie `e0ea4eb`, rollbackdeployment `dpl_CCh1VjGQPtGjKFFuQY4DnfesGSZM`. Bestaande overige open branches/PR’s niet samengevoegd. Volledige gitbundle vóór publicatie privé in `release-20261129/pre-release.bundle`. Eerdere gerichte back-ups van gewijzigde gegevens blijven behouden.
+
+Publicatiecontrole geslaagd: 15 gerichte unit/API-tests, 26 browserproeven desktop/iPhone-formaat en typecheck. Testen betreffen de gewijzigde functies, geen recept-/fotohercontrole. Productie-AH-export GET/POST is expliciet getest als uitgeschakeld.

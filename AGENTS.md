@@ -12,3 +12,5 @@ Deze afspraken gelden voor alle MadeByDian-werkzaamheden in deze repository.
 - Test uitsluitend de gewijzigde functie en relevante regressies. Geen herhaalde volledige controlerondes.
 - Voor de AH-import: eerst drie producten praktisch importeren, dan het bestaande Sinterklaasgourmetmenu van 5 december 2026. Pas na geslaagde praktijktest publiceren.
 - Meld uitsluitend werkelijk uitgevoerde koppelingen, tests en publicaties. Stop zodra de opdracht voltooid is.
+
+Publicatiebesluit 29 november 2026: gebruiker heeft expliciet productiepublicatie goedgekeurd van de app met handmatige AH-kopieerlijst. Dit vervangt de eerdere publicatieblokkade uitsluitend voor die handmatige route. Automatische AH-import blijft in productie serverzijdig uitgeschakeld zolang de praktijktest niet slaagt.
