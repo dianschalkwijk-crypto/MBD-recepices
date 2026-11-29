@@ -32,6 +32,8 @@ Oudere afgeronde werkzaamheden en goedkeuringen blijven gelden. Deze checklist i
 
 - [x] Na expliciete toestemming beide tekortkomingen hersteld: afzonderlijk voorkeursmerk opgenomen (geen dubbele merknaam) en bij geweigerd/ontbrekend klembord een alleen-lezen tekstvak met knop ‘Selecteer alle tekst’.
 - [x] Twee gerichte browserproeven geslaagd: desktop en iPhone-formaat. Succesvol kopiëren en geweigerd klembord met dezelfde tekst getest; aantallen/verpakkingen/merken behouden, volledige tekst selecteerbaar, boodschappen ongewijzigd. JavaScript-syntaxcontrole geslaagd.
-- [ ] Gebruikersbeoordeling van deze stap. Geen productiepublicatie; AH-import en bestelling niet uitgevoerd. Bestaande eerder vastgelegde praktijktestvoorwaarde blijft gelden.
+- [x] Gebruiker heeft deze herstelstap goedgekeurd en daarna expliciet toestemming voor een preview gegeven. Geen productiepublicatie; AH-import en bestelling niet uitgevoerd. Bestaande eerder vastgelegde praktijktestvoorwaarde blijft gelden.
 
 Voorbeeld met fictieve testproducten: `1 verpakking Voorkeursmerk Pasta (500 g per verpakking)` en `2 verpakking Vaste zuivel Melk (1 l per verpakking)`. Geen persoonlijke boodschappenhistorie opgenomen.
+
+Preview voor kopieerherstel: commit `21f8853`, deployment `dpl_88uWSJrU4AnUBXiEY9UnDsE5yV9c`. Productie ongewijzigd. Tijdelijke toegang verloopt na zeven dagen; geen onbeperkte openstelling.
