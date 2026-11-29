@@ -91,3 +91,13 @@ Gebruiker heeft expliciet ingestemd met publicatie van de vernieuwde startpagina
 Voor publicatie: actuele main/productie `e0ea4eb`, rollbackdeployment `dpl_CCh1VjGQPtGjKFFuQY4DnfesGSZM`. Bestaande overige open branches/PR’s niet samengevoegd. Volledige gitbundle vóór publicatie privé in `release-20261129/pre-release.bundle`. Eerdere gerichte back-ups van gewijzigde gegevens blijven behouden.
 
 Publicatiecontrole geslaagd: 15 gerichte unit/API-tests, 26 browserproeven desktop/iPhone-formaat en typecheck. Testen betreffen de gewijzigde functies, geen recept-/fotohercontrole. Productie-AH-export GET/POST is expliciet getest als uitgeschakeld.
+
+## Gepubliceerd — 29 november 2026
+
+PR 23 samengevoegd als `43fa86dac84e0c314516b87e6769c7363df34df0`. Vercel-productiedeployment `dpl_3jbRnpvYHoxf47bN53W8Jz2ci8qS` READY op https://madebydian-recipes-dian.vercel.app. Nieuwe startpagina, menuherstel, gourmetfoto’s/A4 en handmatige boodschappenroute gepubliceerd. Geen databasewijzigingen of migraties; bestaande recepten, foto's, sterren en collecties door deze release ongewijzigd.
+
+Live HTTPS-teruglezing: startpagina, nieuwe JS/CSS, gourmetherstel en serviceworker v0.14.1 HTTP 200. Automatische AH-import GET en POST geven doelbewust 503; beschermde boodschappenroute zonder aanmelding geeft 401. Gerichte tests vóór publicatie: 15 unit/API, 26 browserproeven en typecheck geslaagd.
+
+Aanvullende live browsertest NIET geslaagd/niet uitgevoerd tot de app: de testomgeving geeft ERR_CERT_AUTHORITY_INVALID. De live testfixture is gecorrigeerd zodat alleen externe scripts worden vervangen, niet de live app zelf. Installatie van de reeds aanwezige omgevingsproxy-CA in de browsertruststore verhielp de blokkade niet; certificaatcontrole niet uitgeschakeld. Geen claim van geslaagde live browsertest. Gecontroleerde HTTPS-verzoeken met systeemvertrouwen werken wel. Bewijs/rollbackgegevens privé in `release-20261129`.
+
+Nog onbevestigd: automatische AH-import (uitgeschakeld), praktische herkenning van een echte productfoto en de Safari-sessie van de gebruiker. Alleen opnieuw behandelen met nieuwe informatie; geen volledige recept- of fotocontrole starten.
