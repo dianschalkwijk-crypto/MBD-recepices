@@ -4,11 +4,56 @@
   "notionDataSourceId": "42848664-8ea9-8193-8741-000b981dddf1",
   "workplanPageId": "41d48664-8ea9-810a-b524-f2bd9c4750f4",
   "apps": [
-    {"id":"life","name":"MBD Life & Planner","namespace":null},
-    {"id":"recipes","name":"MBD Recepten","namespace":["MDB","MBDG"]},
-    {"id":"kids","name":"MBD Kids","namespace":["KID"]},
-    {"id":"wardrobe","name":"MBD Kledingkast","namespace":["MBD"]}
+    {
+      "id": "life",
+      "name": "MBD Life & Planner",
+      "namespace": null
+    },
+    {
+      "id": "recipes",
+      "name": "MBD Recepten",
+      "namespace": [
+        "MDB",
+        "MBDG"
+      ]
+    },
+    {
+      "id": "kids",
+      "name": "MBD Kids",
+      "namespace": [
+        "KID"
+      ]
+    },
+    {
+      "id": "wardrobe",
+      "name": "MBD Kledingkast",
+      "namespace": [
+        "MBD"
+      ]
+    }
   ],
-  "exportTaskId":"MBD-IMPORT-CHATGPT-EXPORT",
-  "rulesVersion":"2026-11-30.1"
+  "exportTaskId": "MBD-IMPORT-CHATGPT-EXPORT",
+  "rulesVersion": "2026-11-30.1",
+  "adapters": {
+    "recipes": {
+      "endpoint": "/api/app?intake=recipe",
+      "status": "implemented_pending_authenticated_live_test"
+    },
+    "kids": {
+      "projectId": "prj_V8B2oAbb0W6pGpRDdPqqCt0Y5TYW",
+      "url": "https://madebydian-kids.vercel.app",
+      "authProject": "uqqnproibphzrztgyjuj",
+      "status": "separate_auth_mapping_required"
+    },
+    "wardrobe": {
+      "projectId": "prj_7jG9Cw0D3NVR18ElvJ0VDgz4zJWp",
+      "url": "https://mbd-kledingkast-app-bouwen.vercel.app",
+      "existingReceiver": "/api/imports/receive",
+      "status": "receiver_found_full_contract_not_verified"
+    },
+    "life": {
+      "workplanPageId": "41d48664-8ea9-810a-b524-f2bd9c4750f4",
+      "status": "notion_available_no_separate_app_project_identified"
+    }
+  }
 }
