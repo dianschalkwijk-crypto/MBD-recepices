@@ -49,7 +49,7 @@ function renderPlannerProposals(){
   }
   results.append(card);
  }
- if(plannerItems.length)$('#planner-status').textContent=proposals.length+' unieke bronvoorstellen geopend; '+(plannerItems.length-proposals.length)+' dubbelen gebundeld. Er zijn geen recepten opgeslagen.';
+ if(plannerItems.length)$('#planner-status').textContent=proposals.length+' unieke bronvoorstellen geopend; '+(plannerItems.length-proposals.length)+' dubbelen gebundeld. Openen alleen bewaart niets; bevestigde aanvullingen staan bij de bron.';
 }
 
 $('#planner-file').onchange=async event=>{

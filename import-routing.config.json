@@ -52,8 +52,11 @@
       "status": "receiver_found_full_contract_not_verified"
     },
     "life": {
-      "workplanPageId": "41d48664-8ea9-810a-b524-f2bd9c4750f4",
-      "status": "notion_available_no_separate_app_project_identified"
+      "projectId": "appgprj_6b0cef4851288191952d0afd8bea4f02",
+      "platform": "ChatGPT Sites",
+      "url": "https://mbd-life-planner.cloudy-lamb-8925.chatgpt.site",
+      "handoffFormat": "mbd-routing-v1",
+      "status": "existing_file_handoff_received_no_automatic_return_status"
     }
   }
 }
