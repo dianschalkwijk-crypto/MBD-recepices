@@ -10,3 +10,5 @@
 .mbd-kitchen .needed-line>.product-picture{float:left;margin:0 12px 8px 0}.mbd-kitchen .needed-line:after{content:'';display:block;clear:both}.mbd-kitchen .needed-line .alternative{clear:both}
 
 .mbd-kitchen .product-photo-caption{display:block;max-width:150px;padding:5px;font-size:11px;line-height:1.35;color:#67563e;text-align:center}.mbd-kitchen .product-image-button .product-photo-caption{max-width:74px}
+
+[data-screen="recipes"] .library-note{border:1px solid #d5c39f;background:#fffaf0;padding:20px;margin-bottom:16px}[data-screen="recipes"] .library-note>b{display:block;font-size:clamp(23px,5.5vw,30px);line-height:1.25;color:#315f4b}[data-screen="recipes"] .library-note p{font-size:13px}
