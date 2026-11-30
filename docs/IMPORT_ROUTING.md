@@ -23,3 +23,15 @@ Lokale registerprojectie kan als JSON worden ingelezen. `schema: mbd-central-imp
 ## Centrale taak en grenzen
 
 Eén open taak `MBD-IMPORT-CHATGPT-EXPORT` voor de ontbrekende export. Bestandsafhankelijkheid blokkeert andere ontwikkeling niet. Checkpoint I-20261130-02 in centraal werkoverzicht en WORK_STATUS. Eerdere bronbatch R-20261130-01 is afgerond en niet opnieuw importeren. Geen volledige recepten-/fotocontrole of nieuwe beelden uitvoeren.
+
+## Receptenadapter · I-20261130-03
+
+`GET /api/app?intake=recipe&mdb=MDB-...` leest uitsluitend de actuele, bestaande receptversie en vijf toegestane tekstonderdelen. `POST /api/app?intake=recipe` verwerkt een expliciet bevestigde aanvulling onder hetzelfde MDB-nummer. Alleen ingredients, steps, time, portions en storage; geen allergieën, sterren, foto's, collecties of nummers. De gebruiker neemt gecontroleerde openbare recepttekst over, niet de volledige privégespreksinhoud.
+
+Volgorde: bestaande beheerderauth → huidige versie lezen → deterministische actie-ID uit eigenaar/bron/patch → private back-up in bestaande mbd_import_drafts → versiegebonden actieclaim → conflictcontrole centrale bestemming → bestaande mbd_catalog_server_write met verwachte updated_at → recept teruglezen → centrale bronversie registreren én teruglezen → private ontvangstbevestiging. Geen nieuwe tabel of RLS-wijziging. Preview schrijft niet naar productie. Fouten na een mogelijk geslaagde write worden als gedeeltelijk/onbevestigd gemeld; herhaling behoudt dezelfde actie en maakt geen tweede receptwrite of registerrij. Een actieve claim wordt door een tweede aanvraag niet gereset. Herstel na onzekere fout wacht minimaal 60 seconden en leest eerst terug.
+
+De bestaande Life & Planner-ontvanger uit PR #31 blijft behouden. bronversiehash en oorspronkelijke bron-ID blijven in de ontvangstbevestiging zodat dezelfde versie als verwerkt kan worden herkend. Het oorspronkelijke Life & Planner-register wordt nog niet automatisch teruggeschreven; dit is geen volledige vier-appsynchronisatie.
+
+Ontdekte bestaande bestemmingen en open auth/contractpunten staan in de configuratie. Kids gebruikt een ander Supabase-project; recepten-Bearer daar nooit hergebruiken. Kledingkast heeft al /api/imports/receive met same-origin-controle; geen tweede ontvanger bouwen en geen privégegevens sturen voordat het complete contract en authenticatie zijn geverifieerd. Life & Planner bestaat op ChatGPT Sites; er is geen MCP-server gedeclareerd en de database-overview toont geen D1-binding. Dit zegt niets over eventueel andere opslag en is geen toestemming om die opslag opnieuw te bouwen.
+
+Een verwerkte aanvulling heeft een veldscope in de bronsleutel (`::recipe:MDB-...::fields:ingredients`). Daardoor is alleen het werkelijk teruggelezen onderdeel afgerond; het hele gesprek of bronrecord blijft een voorstel zolang andere informatie nog niet beoordeeld/verwerkt is. De ontvangstbevestiging bewaart bronversiehash, doel-MDB, onderdelen en private actie-ID. Geen volledige bron als klaar markeren na één veldwijziging.

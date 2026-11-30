@@ -60,13 +60,17 @@ export function plannerProposals(items, centralEntries) {
     const keys=new Set(item.origins.flatMap(origin=>[
       origin.sourceUrl,
       origin.sourceId,
+      'planner:source:'+origin.id,
       origin.source==='ChatGPT-data-export'&&origin.sourceId?'chatgpt:'+origin.sourceId:''
     ]).filter(Boolean));
-    const matches=centralEntries.filter(entry=>keys.has(entry.sourceKey)||keys.has(sourceURL(entry.sourceKey)));
+    const matches=centralEntries.filter(entry=>keys.has(entry.sourceKey)||keys.has(sourceURL(entry.sourceKey))||keys.has(entry.sourceKey.replace(/::recipe:MDB-\d{4,}::fields:[a-z+]+$/,'')));
     return {
       ...item,
       matches,
-      applied:matches.find(entry=>entry.contentHash===item.digest&&entry.primaryApp===destination&&entry.status==='applied')
+      partialApplied:matches.filter(entry=>/::recipe:MDB-\d{4,}::fields:[a-z+]+$/.test(entry.sourceKey)&&entry.status==='applied'),
+      applied:matches.find(entry=>!/::recipe:MDB-\d{4,}::fields:[a-z+]+$/.test(entry.sourceKey)&&entry.contentHash===item.digest&&entry.primaryApp===destination&&entry.status==='applied')
     };
   });
 }
+
+export function plannerSourceKey(item){const origin=item.origins[0];return origin.source==='ChatGPT-data-export'&&origin.sourceId?'chatgpt:'+origin.sourceId:origin.sourceUrl||'planner:source:'+origin.id}
