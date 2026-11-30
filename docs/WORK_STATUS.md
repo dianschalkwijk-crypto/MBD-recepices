@@ -167,3 +167,13 @@ Eerdere open UI-vraag meegenomen: bestaande dynamische receptenbibliotheekteller
 Tijdelijke uitvoerblokkade volle werkschijf opgelost door opnieuw downloadbare, ongebruikte Playwright-browsertaalpakketten te verwijderen; Nederlands en Engels behouden. Geen project- of gebruikersgegevens verwijderd.
 
 Publicatie bevestigd: PR #28 merged 64156250c319fb8447313f62058fdc6ac52ac7a0; preview controle HTTP 200 met productMatches-functie. Productie dpl_2YtmvyBuXVLDhuHWoRdSgH7bPGzk READY op bestaande project/alias. Eerste onversieerde HTTP-aanvraag tijdens overgang zag nog vorige bestanden; aparte controle van daadwerkelijk gerefereerde v69-bestanden, serviceworker en homepage met releasequery geeft HTTP 200 en juiste nieuwe inhoud. Geen nieuwe echte Safari-test geclaimd. Geen databasewijziging. Artifactkoppeling PR geprobeerd, host heeft geen handler; PR bestaat en is merged.
+
+## Gebruikersbevestiging en open Notion-linkmanifest — 30 november 2026
+
+Gebruiker bevestigt kaas/zoeken correct en verklaart kaas afgerond. Bestaande voorbeeldfoto en verpakkingsinformatie behouden; deze goedkeuring niet heropenen en geen exacte 2-pack-uitvoering verzinnen.
+
+Volgende eerder vastgelegde open werkset afgerond: uitsluitend 44 verwijzingen uit privémanifest stale-notion-links.json. MDB-0238 was al gecorrigeerd en is geheel overgeslagen. Bij overige 43 doelpagina’s daadwerkelijke Notion MDB-ID-eigenschap gecontroleerd, alle 43 exact gelijk aan catalogusnummer. Twee afwijkende titelvarianten bij deze 43 hebben hetzelfde exacte MDB-ID; titels/receptinhoud niet aangepast. Geen volledige recept-, foto- of databasecontrole.
+
+Vóór wijziging gerichte volledige back-up van alleen deze 44 records. Alle 43 oude links kwamen overeen met manifest; atomaire transactie controleert per record oude URL plus updated_at, past uitsluitend notionURL aan en bewaart oude URL in bestaande previousNotionURLs. Geen Notionpagina aangemaakt of gewijzigd. Afzonderlijke teruglezing bevestigt alle 43 verwachte patches, behoud van alle overige receptvelden en volledig ongewijzigde al afgeronde MDB-0238. Receptnummers, inhoud, foto’s, goedkeuringen en collecties ongewijzigd.
+
+Gerichte live read-only Supabase REST-aanvraag met dezelfde publieke clienttoegang als app geeft HTTP 200, alle 43 nieuwe links. Bestaande catalog-reconcile-core met deze 43 voor/na-records uitgevoerd: linkcorrecties komen over in bestaande apprecords. Geen nieuwe code of Vercelpublicatie nodig; app ontvangt ze via bestaande synchronisatie. Geen fysieke Safari-sessie geclaimd. Privébewijs original-source-photos-20261128/links-{before,verified,after,live-proof}-20261130.json. Manifestwerkset 44/44 afgerond: 43 hersteld, 1 eerder klaar; niet opnieuw beoordelen.
