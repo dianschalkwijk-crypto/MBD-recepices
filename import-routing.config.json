@@ -1,0 +1,14 @@
+{
+  "schema": "mbd-central-import-register-v1",
+  "notionDatabaseId": "42848664-8ea9-81a8-b758-e887a681a6de",
+  "notionDataSourceId": "42848664-8ea9-8193-8741-000b981dddf1",
+  "workplanPageId": "41d48664-8ea9-810a-b524-f2bd9c4750f4",
+  "apps": [
+    {"id":"life","name":"MBD Life & Planner","namespace":null},
+    {"id":"recipes","name":"MBD Recepten","namespace":["MDB","MBDG"]},
+    {"id":"kids","name":"MBD Kids","namespace":["KID"]},
+    {"id":"wardrobe","name":"MBD Kledingkast","namespace":["MBD"]}
+  ],
+  "exportTaskId":"MBD-IMPORT-CHATGPT-EXPORT",
+  "rulesVersion":"2026-11-30.1"
+}
