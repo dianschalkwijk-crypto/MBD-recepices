@@ -91,3 +91,13 @@ Gebruiker heeft expliciet ingestemd met publicatie van de vernieuwde startpagina
 Voor publicatie: actuele main/productie `e0ea4eb`, rollbackdeployment `dpl_CCh1VjGQPtGjKFFuQY4DnfesGSZM`. Bestaande overige open branches/PR’s niet samengevoegd. Volledige gitbundle vóór publicatie privé in `release-20261129/pre-release.bundle`. Eerdere gerichte back-ups van gewijzigde gegevens blijven behouden.
 
 Publicatiecontrole geslaagd: 15 gerichte unit/API-tests, 26 browserproeven desktop/iPhone-formaat en typecheck. Testen betreffen de gewijzigde functies, geen recept-/fotohercontrole. Productie-AH-export GET/POST is expliciet getest als uitgeschakeld.
+
+## Productfoto — opslagfout hersteld, 30 november 2026
+
+Gebruikerscreenshot toont herkenningsvoorstel, maar online commit faalt: `week_menus.servings` is jsonb; `mbd_kitchen_commit` schreef daar een integer. Ook een productactie doorloopt aanwezige schema-v2-weken en kon daardoor mislukken. De testfixture gebruikte ten onrechte integer en is gelijkgetrokken met de bestaande productiestructuur.
+
+Gerichte back-up van bestaande functiedefinities en betrokken accountgegevens privé in `kitchen-servings-20261130`. Migratie `20261130004659_preserve_week_servings_jsonb.sql` veilig toegepast: functie schrijft alleen owner/week/meals en behoudt bestaande servings-JSON. Schema-v2-porties staan al bij maaltijditems. Geen bestaande rij herschreven, geen recepten/foto’s opnieuw beoordeeld, geen RLS of autorisatie verruimd.
+
+Vóór en na toepassing een PostgreSQL-transactieproef uitgevoerd met expliciete volledige ROLLBACK: tijdelijke week/productcommit, bestaande servings-sentinel behouden, herhaalde request-id zonder dubbele actie/revisieverhoging, eigenaarisolatie. Teruglezing bevestigt de herstelde functie actief. Negen gerichte kernel/API-tests geslaagd. Lokale Docker-integratietest kon niet starten door volle werkschijf; deze niet als geslaagd gemeld. Alleen opnieuw downloadbare testcaches opgeruimd. De werkende transactieproef is de databasevalidatie, zonder blijvende proefgegevens.
+
+Bestaande gebruikersactie op de telefoon niet opnieuw aangemaakt of bevestigd: wachtrij kan via ‘Opnieuw synchroniseren’ met dezelfde request-id opnieuw proberen. Echte Safari-sync moet gebruiker nog terugmelden. Herkenning zelf is nog onvolledig: screenshotvoorstel mist 1 kg en toont onbewezen aantal 1; als afzonderlijke afwijking vastgelegd, geen foutieve volledigheidsclaim.
