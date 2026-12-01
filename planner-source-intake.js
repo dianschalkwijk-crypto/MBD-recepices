@@ -67,7 +67,7 @@ export function plannerProposals(items, centralEntries) {
     return {
       ...item,
       matches,
-      partialApplied:matches.filter(entry=>/::recipe:MDB-\d{4,}::fields:[a-z+]+$/.test(entry.sourceKey)&&entry.status==='applied'),
+      partialApplied:matches.filter(entry=>/::recipe:MDB-\d{4,}::fields:[a-z+]+$/.test(entry.sourceKey)&&entry.status==='applied'&&entry.primaryApp===destination&&entry.contentHash?.toLowerCase()===item.digest),
       applied:matches.find(entry=>!/::recipe:MDB-\d{4,}::fields:[a-z+]+$/.test(entry.sourceKey)&&entry.contentHash===item.digest&&entry.primaryApp===destination&&entry.status==='applied')
     };
   });

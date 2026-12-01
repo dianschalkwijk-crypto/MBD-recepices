@@ -1,5 +1,5 @@
 import {recipeCorrectionDialog} from './recipe-intake-ui.js';
-import {readPlannerPackage,plannerProposals,plannerSourceKey} from './planner-source-intake.js';
+import {readPlannerPackage,plannerProposals,plannerSourceKey} from './planner-source-intake.js?v=2';
 import {validateRegister,deliveryPlan} from './import-register-core.js';
 import {inventoryExport,fingerprint} from './chat-export-core.js';
 const $=s=>document.querySelector(s);let input=null,offset=0,reports=[],fileFingerprint=null,centralEntries=[];const maxBytes=80*1024*1024;
