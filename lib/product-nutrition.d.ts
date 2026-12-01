@@ -1,1 +1,1 @@
-export function extractProductNutrition(html:string,source:string):{score:string|null;salt:number|null;kcal:number|null;source:string;checkedAt:string};
+export function extractProductNutrition(html:string,source:string):{score:string|null;salt:number|null;kcal:number|null;energyKJ:number|null;saturatedFat:number|null;sugars:number|null;fibre:number|null;protein:number|null;basis:string|null;source:string;checkedAt:string};
