@@ -350,3 +350,13 @@ Bestaande alternatievenfunctie uitgebreid met direct zichtbaar Maza Hoemoes Less
 Nieuwe fotoherkenning categoriseert hummus als Dips & spreads, prompt noemt netto-inhoud naast prijs/kg expliciet. Synthetische regel uit screenshot geeft 200 g terug. Bestaand persoonlijk product niet zonder back-up gewijzigd; eerder verkeerd opgeslagen categorie/verpakking wordt hiermee niet retrospectief herschreven. Geen recepten-/fotohercontrole, geen databasewrites/migraties. Versies kitchen v72/SW0.14.13.
 
 Gericht: 6 unit-tests en typecheck geslaagd. Browseruitkomst en publicatie volgen.
+
+P-20261201-05 afgerond/gepubliceerd: 4/4 browserproeven desktop/iPhoneformaat geslaagd; 6/6 unit-tests en typecheck geslaagd. Preview dpl_Ee2HKBjJdsNzfuyG2YYmA4t6Gz7i HTTP 200 met deeltekstveld/alternatieflink, Vercelchecks groen. PR39 merged 091d1183e91ba29a7259085a6bf8681357d89f7b. Productie dpl_DGttpJoqEFeabLkdarQ5MjcUT1Uu READY; vaste alias kitchen app/core v72 en SW0.14.13 HTTP200 met exacte nieuwe inhoud. Eerste controle tijdens BUILDING zag terecht oude assets; na READY alle drie correct. Geen echte AH-afgeschermde productfetch of fysieke iPhone-plakactie als geslaagd geclaimd. Alleen de genoemde hummusvergelijking toegevoegd; geen vergelijking van ieder AH-product. Bestaande verkeerd opgeslagen persoonlijke categorie/verpakking niet gewijzigd. Artifactkoppeling geprobeerd: no handler. Geen volledige databasehercontrole.
+
+## P-20261201-06 · officiële scores versus blauwe vergelijking
+
+Gebruiker corrigeert te stellige kop Gezonder kiezen. Hergebruikt alternatiefpaneel toont nu beide productnamen, officiële Nutri-Scorevelden, zout en energie per100g. Eigen MadeByDian-toelichting apart blauw, expliciet geen officiële score. Geen eigen letter berekend met incomplete gegevens; onbekende variant blijft onbekend. Exacte product-ID of veilige AH-productlink nodig voor de bevestigde oorspronkelijke waarden; aangeleverd Terra-beeld C is referentie, niet toegepast op alle gelijknamige varianten.
+
+Gerichte openbare AH-pagina's 438961 en 413077 opnieuw gelezen uitsluitend voor nieuwe Nutri-Scorevraag. Eigen PDP-SVG (data-testid pdp-nutricional-score-label) bevat geen aria-letter; per pagina de volledige path-sequentie vergeleken met expliciet aria-label Nutri-Score gemarkeerde SVGs: beide uitsluitend C. Onderliggende eigen logosWrapper bevat NUTRISCORE_C. Geen eerste willekeurige zoekresultaat-/aanbevelingsscore gebruikt. Beide C, dus geen betere Nutri-Score; minder zout maar meer energie. Bronnen bestaande AH-links in vorig checkpoint. Bestaande recepten/foto's of privégegevens niet gewijzigd, geen migratie.
+
+Versies keuken core/app/CSS v73, SW0.14.14. 7 gerichte unit-tests en typecheck geslaagd; browser/publicatie volgt.
