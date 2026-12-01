@@ -17,7 +17,8 @@ function assessment(recipes,quantities,adults,children){const eq=guests(adults,c
 function scaledLines(r,factor=1){return parsed(r).map(l=>l.quantity===null?l.raw:String(Math.round(l.quantity*factor*100)/100).replace('.',',')+' '+l.unit+' '+l.name)}
 
 
-function sourceURL(r){for(const value of [r.originalSourceURL,r.sourceURL,r.contentURL,r.originalSourceRef]){try{const u=new URL(value);if(['https:','http:'].includes(u.protocol)&&!u.username&&!u.password)return u.href}catch{}}return null}
+function sourceLinks(r){return globalThis.MBDWeekCore?.sourceLinks(r)||[]}
+function sourceURL(r){return sourceLinks(r)[0]?.url||null}
 function menuMatches(r,query){const normalize=value=>String(value||'').normalize('NFKC').toLowerCase().replace(/\bmbd-(?=\d)/g,'mdb-').trim();const haystack=normalize([r.mdb,r.mbd,r.mbdg,r.title,...ingredientLines(r)].join(' '));return normalize(query).split(/\s+/).filter(Boolean).every(word=>haystack.includes(word))}
 function shopping(recipes,quantities={},adults=1,children=2){
  const K=globalThis.MBDKitchen,input=[];
@@ -37,5 +38,5 @@ function shopping(recipes,quantities={},adults=1,children=2){
   const aliases=[...new Set(input.filter(y=>K.ingredientKey(y)===K.ingredientKey(x)).map(y=>y.oldKey))];return {...x,key,count,aliases,merged:known,line:known?String(Math.round(x.quantity*100)/100).replace('.',',')+' '+x.unit+' '+x.name:x.raw||x.name};
  });
 }
-globalThis.MBDGourmet={sourceURL,menuMatches,shopping,people,prepPlan,legacyRatings,photoURL,groupNames,group,menus,proposal,assessment,scaledLines,guests};
+globalThis.MBDGourmet={sourceLinks,sourceURL,menuMatches,shopping,people,prepPlan,legacyRatings,photoURL,groupNames,group,menus,proposal,assessment,scaledLines,guests};
 })();

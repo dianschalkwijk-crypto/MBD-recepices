@@ -7,3 +7,9 @@ test('collection and personal stars are independent filters',()=>{const r={id:'1
 test('source links preserve originals, distinguish content and reject unsafe schemes',()=>{assert.deepEqual(c.sourceLinks({originalSourceURL:'https://example.com/a?x=1',sourceURL:'https://example.com/a?x=1',contentURL:'https://example.com/b'}),[{url:'https://example.com/a?x=1',label:'Website bekijken',social:false},{url:'https://example.com/b',label:'Website bekijken',social:false}]);assert.deepEqual(c.sourceLinks({sourceURL:'javascript:alert(1)',contentURL:'https://user:pass@example.com'}),[])});
 
 test('social always precedes website regardless of source field order',()=>{const links=c.sourceLinks({originalSourceURL:'https://example.com/recipe',sourceURL:'https://www.instagram.com/reel/known/',contentURL:'https://example.com/recipe/'});assert.equal(links.length,2);assert.equal(links[0].label,'Social bekijken');assert.equal(links[0].url,'https://www.instagram.com/reel/known/');assert.equal(links[1].label,'Website bekijken');assert.match(c.sourceHTML({sourceURL:'https://example.com'}),/Sociallink niet bekend/)});
+
+test('stored social and legacy content fields use the same safe source classifier',()=>{
+ const links=c.sourceLinks({originalSourceURL:'https://example.com/recipe',socialSourceURL:'https://www.facebook.com/reel/123',contentSourceURL:'https://example.com/recipe/',originalSourceRef:'javascript:alert(1)'});
+ assert.equal(links.length,2);assert.equal(links[0].social,true);assert.equal(links[0].url,'https://www.facebook.com/reel/123');assert.equal(links[1].social,false);
+ assert.equal(c.sourceLinks({socialURL:'https://instagram.com.evil.example/reel/123'})[0].social,false);
+});
