@@ -340,3 +340,13 @@ Validatie: 21 gerichte domein/keukentests en TypeScript geslaagd. Uiteindelijke 
 Versies gourmet v68, keuken core/app v71, home v2, occasion core/planner v1, serviceworker v0.14.12. Publicatie-uitkomst volgt afzonderlijk. AH-bulkroute blijft apart open; Planner-test op telefoon blijft geparkeerd na eerste bronimport en ontbrekende notitie in beginscherm-app.
 
 G-20261201-04 gepubliceerd: PR 38 merged c012109011a6a0b883546c846d2e037bd38fba25. Preview dpl_2TTDmLjBHsbYauo4uazZ5JdYAZD2 READY, occasion-planner HTTP 200 met Campingkeuken en occasion_save. Checks groen. Productie dpl_3ZbBrBHfmjejPpmJtbF6WFzUZDuU READY; vaste alias rechtstreeks HTTP 200 en juiste inhoud voor home v2, gourmetplanner v68, occasion planner/core v1, kitchen core v71 en SW v0.14.12. Geen productiedatawrite. Centrale Notion-voortgang bijgewerkt. Artifactkoppeling geprobeerd: host meldt geen handler; GitHub-PR merged. Deze batch afgerond; geen hercontrole nodig. Echte aangemelde tweeapparatensynchronisatie blijft niet praktisch getest, AH-bulkroute en Planner-praktijktest blijven apart open.
+
+## P-20261201-05 · AH-deeltekst en direct hummusalternatief
+
+Gerichte gebruikersfout: browser type=url blokkeerde volledige AH-deeltekst vóór submit. Veld is nu tekst met gedeelde client/server-parser: exact één HTTPS AH-productlink extraheren, tracking verwijderen, onveilige/ambiguë links weigeren. Alleen een productnaam kan geen URL opleveren; duidelijke melding met fotoroute, geen verzonnen link.
+
+Bestaande alternatievenfunctie uitgebreid met direct zichtbaar Maza Hoemoes Less Salt 200 g bij hummus, met AH-link en controle 2026-12-01. Onderbouwing https://www.ah.nl/producten/product/wi413077/maza-hoemoes-less-salt : zout 0,5 g/100g, 326 kcal; https://www.ah.nl/producten/product/wi438961/ah-terra-plantaardige-hummus-naturel : zout 1,2 g, 302 kcal. Exacte vergelijking alleen bij dat product-ID, anders expliciet eigen etiket vergelijken. Niet als op alle punten gezonder voorgesteld. Sesam/selderij en mogelijke noten/pinda vermeld; bij betreffende bekende allergieën suggestie onderdrukt. Schakelaar blijft leidend, geen automatische vervanging/bestelling. Geen live assortimentbrede vergelijking geclaimd.
+
+Nieuwe fotoherkenning categoriseert hummus als Dips & spreads, prompt noemt netto-inhoud naast prijs/kg expliciet. Synthetische regel uit screenshot geeft 200 g terug. Bestaand persoonlijk product niet zonder back-up gewijzigd; eerder verkeerd opgeslagen categorie/verpakking wordt hiermee niet retrospectief herschreven. Geen recepten-/fotohercontrole, geen databasewrites/migraties. Versies kitchen v72/SW0.14.13.
+
+Gericht: 6 unit-tests en typecheck geslaagd. Browseruitkomst en publicatie volgen.
