@@ -10,3 +10,12 @@ Hervatpunt 1 december 2026. Bestaande recepten/foto's/goedkeuringen niet opnieuw
 6. Overige open verbindingen — AH alles-in-één blijft geblokkeerd op ondersteunde route/geslaagde praktijktest. Planner begint bij geparkeerde beginscherm-app/importtest, Kids-ontvanger en automatische centrale terugmelding apart open. Volledige ChatGPT-export blijft exact één uitgestelde taak. Geen herstel van al afgeronde bronnen herhalen.
 
 Deze fases betreffen het huidige werk, geen volledige nieuwe cataloguscontrole. Voor toekomstige uitbreiding van blauwe scores blijven speciale voedingsgroepen en ontbrekende invoer onbevestigd; niets als officieel voorstellen.
+
+## Uitvoering N-20261201-14
+
+- Fase1 afgerond: voortgang geordend zonder catalogushercontrole.
+- Fase2 bron-/rekenwerk gebouwd met officiële april2026-tabellen voor vlees+vis / geen vlees+wel vis. Persoonlijke toepassing wacht nog op bevestigde profielen; andere eetvoorkeuren en medisch maatwerk niet ingevuld.
+- Fase3 gebouwd: expliciete privéregistratie per voedingsgroep, datum, persoon en optionele receptverwijzing. Handmatige portiegroepen; geen verzonnen automatische receptindeling. Aantalcorrectie/verwijderen met revisiecontrole.
+- Fase4 gebouwd: weekhoeveelheden, bandbreedtes, percentage tot minimumadvies, maximumcontrole zonder tekortlabel, volledigheid per dag. Vergelijking gebruikt het huidige bevestigde profiel; geen retrospectieve leeftijdsbepaling.
+- Fase5 lokale gerichte checks afgerond; preview/livebewijs in WORK_STATUS.md. Echte aangemelde tweeapparatentest blijft apart open.
+- Scopegrens: maximaal3000 logregels in bestaande privéaggregate, niets stil verwijderen; uitbreiding/archief is later nodig bij die grens. Geen commerciële voedingsanalyse, calorie-/afvaldoelen of micronutriëntdiagnose gebouwd.
