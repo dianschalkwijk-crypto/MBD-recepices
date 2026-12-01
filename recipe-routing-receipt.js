@@ -1,13 +1,13 @@
 import {plannerSourceKey} from './planner-source-intake.js';
 /** Metadata-only, partial acknowledgement. Never completes an entire source. */
 export function recipeRoutingReceipt(item, receipt) {
-  if (!receipt?.recipeSaved || !receipt.registrySaved || !receipt.registryPageId || !receipt.actionId ||
+  if (receipt?.recipeSaved !== true || receipt.registrySaved !== true || !receipt.registryPageId || !receipt.actionId ||
       !/^MDB-\d{4,}$/.test(receipt.mdb || '') || !/^[a-f0-9]{64}$/i.test(item?.digest || '') ||
       !Array.isArray(receipt.fields) || !receipt.fields.length ||
       receipt.fields.some(field => !['ingredients','steps','time','portions','storage'].includes(field))) {
     throw Error('Geen volledig bevestigd receptonderdeel voor een ontvangstbewijs.');
   }
-  if (!item.origins?.length || item.origins.some(origin => !origin.id || !origin.sourceId)) {
+  if (!item.origins?.length || item.origins.length>200 || item.origins.some(origin => !origin.id || !origin.sourceId)) {
     throw Error('Het ontvangstbewijs mist de oorspronkelijke bron-ID.');
   }
   if (receipt.sourceKey !== plannerSourceKey(item)+'::recipe:'+receipt.mdb+'::fields:'+receipt.fields.join('+')) {

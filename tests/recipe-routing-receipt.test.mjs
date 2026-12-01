@@ -13,7 +13,7 @@ test('partial receipt preserves all origins and only actually saved fields witho
  assert.deepEqual(recipeRoutingReceipt(item,saved),result);
 });
 test('unconfirmed write, missing source and unsupported fields produce no receipt',()=>{
- for(const change of [{recipeSaved:false},{registrySaved:false},{registryPageId:''},{fields:['allergies']},{fields:[]},{mdb:'MDB-new'},{sourceKey:'chatgpt:other::recipe:MDB-0001::fields:ingredients'}])assert.throws(()=>recipeRoutingReceipt(item,{...saved,...change}));
+ for(const change of [{recipeSaved:false},{recipeSaved:"true"},{registrySaved:false},{registrySaved:"true"},{registryPageId:''},{fields:['allergies']},{fields:[]},{mdb:'MDB-new'},{sourceKey:'chatgpt:other::recipe:MDB-0001::fields:ingredients'}])assert.throws(()=>recipeRoutingReceipt(item,{...saved,...change}));
  assert.throws(()=>recipeRoutingReceipt({...item,digest:'unknown'},saved));
  assert.throws(()=>recipeRoutingReceipt({...item,origins:[{id:'record-1'}]},saved));
 });
