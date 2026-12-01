@@ -11,3 +11,20 @@ var weekCloud={
  }};}
 };
 </script><script src="/gourmet-core.js"></script><script src="/gourmet-planner.js"></script>`}));await page.goto('/online-gourmet');await page.getByRole('button',{name:'Gourmetplanner',exact:true}).click();await expect(page.getByRole('heading',{name:'Gekozen menu (1)',exact:true})).toBeVisible();await expect(page.getByRole('spinbutton',{name:'Aantal receptbatches Bewaard gerecht'})).toHaveValue('0.3');expect(await page.evaluate(()=>requestedIds.includes('MDB-0900'))).toBe(true);const cached=await page.evaluate(()=>JSON.parse(localStorage.getItem('mbd-gourmet-v1:fixture-owner')));expect(cached[0].menuName).toBe('Online aangepast menu');});
+
+test('chosen menu searches recipe number or brie, opens recipe and source, and groups salt once',async({page})=>{
+ await page.addInitScript(()=>localStorage.setItem('mbd-gourmet-v1:guest',JSON.stringify([{date:'2026-12-05',menuName:'Testmenu',ids:['MDB-0686','MDB-0812'],quantities:{'MDB-0686':1,'MDB-0812':1},omitted:['zout']}])));
+ await page.route('**/gourmet-menu-search',r=>r.fulfill({contentType:'text/html',body:`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><nav aria-label="Receptenbeheer"></nav><script src="/kitchen-core.js"></script><script>var state={recipes:[{mdb:'MDB-0686',title:'Briehapje',ingredients:['100 g tomaten','zout'],steps:'Verwarm de oven.',sourceURL:'https://www.instagram.com/reel/fixture/',collections:['Gourmet']},{mdb:'MDB-0812',title:'Groentehapje',ingredients:['250 g tomaten','zout naar smaak','peper en zout'],steps:'Bak gaar.',collections:['Gourmet']}]};</script><script src="/gourmet-core.js"></script><script src="/gourmet-planner.js"></script>`}));
+ await page.goto('/gourmet-menu-search');await page.getByRole('button',{name:'Gourmetplanner',exact:true}).click();
+ const rows=page.getByRole('region',{name:'Gerechten in gekozen menu'}),search=page.getByRole('searchbox',{name:'Zoek in gekozen menu'});
+ await expect(rows.locator('article')).toHaveCount(2);
+ await page.getByText('Briehapje · MDB-0686',{exact:true}).click();await expect(rows).toContainText('Verwarm de oven.');
+ await expect(rows.getByRole('link',{name:'Bron / social openen'})).toHaveAttribute('href','https://www.instagram.com/reel/fixture/');
+ await expect(page.getByLabel('zout naar smaak',{exact:true})).not.toBeChecked();
+ await expect(page.getByLabel('350 g tomaten',{exact:true})).toHaveCount(1);
+ await search.fill('brie');await expect(rows.locator('article')).toHaveCount(1);
+ await search.fill('MBD-0686');await expect(rows.locator('article')).toHaveCount(1);
+ await search.fill('tonijn');await expect(rows.locator('article')).toHaveCount(0);
+ await expect(page.getByLabel('350 g tomaten',{exact:true})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Gekozen menu (2)',exact:true})).toBeVisible();
+});
