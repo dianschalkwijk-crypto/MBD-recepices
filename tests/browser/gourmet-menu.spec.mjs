@@ -30,3 +30,28 @@ test('chosen menu searches recipe number or brie, opens recipe and source, and g
  await expect(page.getByLabel('350 g tomaten',{exact:true})).toBeVisible();
  await expect(page.getByRole('heading',{name:'Gekozen menu (2)',exact:true})).toBeVisible();
 });
+
+test('chosen dishes reuse family ratings and retain personal cuisine and season after reopening',async({page})=>{
+ await page.addInitScript(()=>{if(!localStorage.getItem('theme-seeded')){localStorage.setItem('mbd-gourmet-v1:guest',JSON.stringify([{date:'2026-12-05',menuName:'Eigen menu',ids:['MDB-0812'],quantities:{'MDB-0812':1}}]));localStorage.setItem('theme-ratings',JSON.stringify({'MDB-0812':{Mama:{stars:3,note:'Bestaande notitie'},Jake:{stars:5}}}));localStorage.setItem('theme-seeded','1')}});
+ await page.route('**/gourmet-themes',r=>r.fulfill({contentType:'text/html',body:`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><nav aria-label="Receptenbeheer"></nav><script src="/kitchen-core.js"></script><script>var state={recipes:[{mdb:'MDB-0812',title:'Kipspies',cuisine:'Mexicaans',ingredients:['100 g kip'],steps:'Bak volledig gaar.',collections:['Gourmet']},{mdb:'MDB-0813',title:'Groentehapje',cuisine:'Italiaans',ingredients:['100 g courgette'],steps:'Bak gaar.',collections:['Gourmet']}]};var kitchenData=JSON.parse(localStorage.getItem('theme-settings')||'null')||MBDKitchen.empty();window.MBDKitchenApp={getSnapshot:()=>({owner:null,data:kitchenData}),send:async(type,payload)=>{kitchenData=MBDKitchen.apply(kitchenData,{id:crypto.randomUUID(),type,payload,at:new Date().toISOString()});localStorage.setItem('theme-settings',JSON.stringify(kitchenData));return true}};function mbdRatingsRead(){return JSON.parse(localStorage.getItem('theme-ratings'))}function mbdRatingsSave(value){localStorage.setItem('theme-ratings',JSON.stringify(value))}</script><script src="/week-planning-core.js"></script><script src="/gourmet-core.js"></script><script src="/gourmet-planner.js"></script>`}));
+ await page.goto('/gourmet-themes');await page.getByRole('button',{name:'Gourmetplanner',exact:true}).click();
+ await page.getByRole('combobox',{name:'Beoordelingen van',exact:true}).selectOption('Mama');
+ const rows=page.getByRole('region',{name:'Gerechten in gekozen menu'});
+ await rows.getByRole('combobox',{name:'Beoordeling Mama Kipspies',exact:true}).selectOption('4');
+ await expect(rows.getByRole('combobox',{name:'Beoordeling Mama Kipspies',exact:true})).toHaveValue('4');
+ await rows.getByText('Kipspies · MDB-0812',{exact:true}).click();
+ await rows.getByRole('combobox',{name:'Keuken Kipspies',exact:true}).selectOption('Aziatisch');
+ await rows.getByRole('combobox',{name:'Seizoen Kipspies',exact:true}).selectOption('Zomer');
+ await expect(rows).toContainText('Aziatisch · Zomergourmet');
+ await page.getByRole('combobox',{name:'Filter op keuken',exact:true}).selectOption('Aziatisch');
+ await page.getByRole('combobox',{name:'Filter op seizoen',exact:true}).selectOption('Zomer');
+ await expect(page.getByRole('region',{name:'Gourmetgerechten om te kiezen'}).locator('input[type=checkbox]')).toHaveCount(1);
+ await expect(page.getByRole('heading',{name:'Gekozen menu (1)',exact:true})).toBeVisible();
+ await page.getByRole('searchbox',{name:'Zoek in gekozen menu'}).fill('zomergourmet');await expect(rows.locator('article')).toHaveCount(1);
+ await page.reload();await page.getByRole('button',{name:'Gourmetplanner',exact:true}).click();
+ await rows.getByText('Kipspies · MDB-0812',{exact:true}).click();
+ await expect(rows.getByRole('combobox',{name:'Keuken Kipspies',exact:true})).toHaveValue('Aziatisch');
+ await expect(rows.getByRole('combobox',{name:'Seizoen Kipspies',exact:true})).toHaveValue('Zomer');
+ const check=await page.evaluate(()=>({ratings:mbdRatingsRead(),original:state.recipes[0].cuisine}));
+ expect(check.ratings['MDB-0812'].Mama).toEqual({stars:4,note:'Bestaande notitie'});expect(check.ratings['MDB-0812'].Jake.stars).toBe(5);expect(check.original).toBe('Mexicaans');
+});

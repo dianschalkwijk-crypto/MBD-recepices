@@ -19,7 +19,8 @@ function scaledLines(r,factor=1){return parsed(r).map(l=>l.quantity===null?l.raw
 
 function sourceLinks(r){return globalThis.MBDWeekCore?.sourceLinks(r)||[]}
 function sourceURL(r){return sourceLinks(r)[0]?.url||null}
-function menuMatches(r,query){const normalize=value=>String(value||'').normalize('NFKC').toLowerCase().replace(/\bmbd-(?=\d)/g,'mdb-').trim();const haystack=normalize([r.mdb,r.mbd,r.mbdg,r.title,...ingredientLines(r)].join(' '));return normalize(query).split(/\s+/).filter(Boolean).every(word=>haystack.includes(word))}
+function classification(r,settings={}){const own=settings.recipeClassifications?.[r.mdb]||{};return Object.fromEntries(['cuisine','season'].map(key=>[key,typeof (own[key]??r[key])==='string'?(own[key]??r[key]):'']))}
+function menuMatches(r,query,labels={}){const normalize=value=>String(value||'').normalize('NFKC').toLowerCase().replace(/\bmbd-(?=\d)/g,'mdb-').trim();const haystack=normalize([r.mdb,r.mbd,r.mbdg,r.title,r.cuisine,r.season,labels.cuisine,labels.season,labels.season?labels.season+'gourmet':'',...ingredientLines(r)].join(' '));return normalize(query).split(/\s+/).filter(Boolean).every(word=>haystack.includes(word))}
 function shopping(recipes,quantities={},adults=1,children=2){
  const K=globalThis.MBDKitchen,input=[];
  for(const r of recipes){const factor=quantities[r.mdb]??guests(adults,children)/4;
@@ -38,5 +39,5 @@ function shopping(recipes,quantities={},adults=1,children=2){
   const aliases=[...new Set(input.filter(y=>K.ingredientKey(y)===K.ingredientKey(x)).map(y=>y.oldKey))];return {...x,key,count,aliases,merged:known,line:known?String(Math.round(x.quantity*100)/100).replace('.',',')+' '+x.unit+' '+x.name:x.raw||x.name};
  });
 }
-globalThis.MBDGourmet={sourceLinks,sourceURL,menuMatches,shopping,people,prepPlan,legacyRatings,photoURL,groupNames,group,menus,proposal,assessment,scaledLines,guests};
+globalThis.MBDGourmet={sourceLinks,sourceURL,classification,menuMatches,shopping,people,prepPlan,legacyRatings,photoURL,groupNames,group,menus,proposal,assessment,scaledLines,guests};
 })();
