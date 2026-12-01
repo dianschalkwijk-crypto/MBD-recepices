@@ -16,5 +16,26 @@ function proposal(recipes,adults,children){const eq=guests(adults,children),quan
 function assessment(recipes,quantities,adults,children){const eq=guests(adults,children),counts=Object.fromEntries(groupNames.map(g=>[g,0]));let protein=0,vegetables=0,unknown=0;for(const r of recipes){const g=group(r),factor=quantities[r.mdb]??eq/4;counts[g]++;if(['Vlees','Vis','Vega','Groenten'].includes(g)){const grams=mass(r);if(!grams)unknown++;else if(g==='Groenten')vegetables+=grams*factor;else protein+=grams*factor}}const warnings=[];if(protein>eq*300)warnings.push('Veel te veel vlees/vis/vega voor dit gezelschap: ongeveer '+Math.round(protein/eq)+' g per volwassen portie. Verlaag de hoeveelheden.');else if(protein&&protein<eq*125)warnings.push('Waarschijnlijk weinig vlees/vis/vega; vul aan of kies meer vullende bijgerechten.');if(vegetables<eq*150)warnings.push('Voeg groenten toe; richtlijn is ongeveer 200 g per volwassen portie.');if(counts['Marinades & kruiden']>1)warnings.push('Meerdere losse marinades: controleer of dit nodig is.');if(counts['Sauzen & dips']>2)warnings.push('Meer dan twee sauzen: kleine hoeveelheden zijn meestal genoeg.');if(recipes.length>12)warnings.push('Veel verschillende gerechten; minder soorten beperkt voorbereiding en restjes.');if(unknown)warnings.push(unknown+' gerecht(en) zonder berekenbaar hoofdgewicht: hoeveelheid zelf controleren.');const enough=protein>=eq*125&&protein<=eq*300&&vegetables>=eq*150&&!unknown;return {counts,protein:Math.round(protein),vegetables:Math.round(vegetables),warnings,enough,equivalents:eq,guide:'Voorstel: 2–3 vlees/vis/vega-gerechten, 2–3 groenten, 1 bijgerecht, eventueel 1 marinade en 1–2 sauzen. Circa 150–200 g vlees/vis/vega en 200 g groenten per volwassen portie; kinderen tellen hier als 0,6 portie. Dit is een praktische schatting, geen garantie.'}}
 function scaledLines(r,factor=1){return parsed(r).map(l=>l.quantity===null?l.raw:String(Math.round(l.quantity*factor*100)/100).replace('.',',')+' '+l.unit+' '+l.name)}
 
-globalThis.MBDGourmet={people,prepPlan,legacyRatings,photoURL,groupNames,group,menus,proposal,assessment,scaledLines,guests};
+
+function sourceURL(r){for(const value of [r.originalSourceURL,r.sourceURL,r.contentURL,r.originalSourceRef]){try{const u=new URL(value);if(['https:','http:'].includes(u.protocol)&&!u.username&&!u.password)return u.href}catch{}}return null}
+function menuMatches(r,query){const normalize=value=>String(value||'').normalize('NFKC').toLowerCase().replace(/\bmbd-(?=\d)/g,'mdb-').trim();const haystack=normalize([r.mdb,r.mbd,r.mbdg,r.title,...ingredientLines(r)].join(' '));return normalize(query).split(/\s+/).filter(Boolean).every(word=>haystack.includes(word))}
+function shopping(recipes,quantities={},adults=1,children=2){
+ const K=globalThis.MBDKitchen,input=[];
+ for(const r of recipes){const factor=quantities[r.mdb]??guests(adults,children)/4;
+  for(const value of parsed(r)){
+   const x={...value};if(x.quantity!==null)x.quantity=Math.round(x.quantity*factor*1000000)/1000000;const oldKey=x.quantity===null?K.norm(x.raw||x.name):x.unit+'|'+K.norm(x.name);
+   if(x.quantity===null){const spice=K.norm(x.name).replace(/^een snuf(?:je)?\s+/,'').replace(/\s+naar smaak$/,'');
+    if(['zout','peper','peper en zout','zout en peper'].includes(spice)){for(const name of spice.split(' en '))input.push({name,quantity:null,unit:'onbekend',raw:name+' naar smaak',oldKey,mdb:r.mdb});continue}
+   }
+   if(x.unit==='stuk'&&/^snuf(?:je)?\s+(zout|peper)$/i.test(x.name)){x.name=x.name.replace(/^snuf(?:je)?\s+/i,'');x.unit='snuf'}
+   input.push({...x,oldKey,mdb:r.mdb});
+  }
+ }
+ return K.combine(input).map(x=>{
+  const known=x.quantity!==null,key=known?x.unit+'|'+K.norm(x.name):K.norm(x.raw||x.name);
+  const count=new Set(input.filter(y=>K.ingredientKey(y)===K.ingredientKey(x)).map(y=>y.mdb)).size;
+  const aliases=[...new Set(input.filter(y=>K.ingredientKey(y)===K.ingredientKey(x)).map(y=>y.oldKey))];return {...x,key,count,aliases,merged:known,line:known?String(Math.round(x.quantity*100)/100).replace('.',',')+' '+x.unit+' '+x.name:x.raw||x.name};
+ });
+}
+globalThis.MBDGourmet={sourceURL,menuMatches,shopping,people,prepPlan,legacyRatings,photoURL,groupNames,group,menus,proposal,assessment,scaledLines,guests};
 })();
