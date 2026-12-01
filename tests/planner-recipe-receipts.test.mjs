@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {recipeRoutingReceipt} from '../recipe-routing-receipt.js';
-import {applyRecipeReceipt} from '../integrations/life-planner/recipe-receipts.js';
+const {applyRecipeReceipt}=await import(process.env.MBD_PLANNER_RECEIPT_MODULE||'../integrations/life-planner/recipe-receipts.js');
 const apps=[{name:'MBD Recepten',url:'https://madebydian-recipes-dian.vercel.app'}];
 const digest='a'.repeat(64);
 const source={digest,origins:[{id:'record-1',source:'ChatGPT-data-export',sourceId:'conversation-1'}],content:{body:'Private source'}};

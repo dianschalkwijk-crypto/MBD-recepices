@@ -1,10 +1,10 @@
 # Receptenbewijzen voor de bestaande Planner
 
-Status: voorbereide ontvangmodule, nog niet in de Planner-site ingebouwd of gepubliceerd.
+Status: de ontvangmodule is ingebouwd in de bestaande Planner-bron (a732f1a); native privépublicatie aangevraagd. De Recepten-downloadbediening is aangesloten op bevestigde opslag. Zie docs/WORK_STATUS.md voor de actuele publicatie-uitkomst.
 
 `recipe-receipts.js` past bij de daadwerkelijk gelezen Planner-versie 11 en werkt op diens bestaande `workspace.registry`. Geen extra database. De tests voeren de echte receptenbewijsbouwer rechtstreeks door deze ontvangmodule. Alleen synthetische gegevens gebruikt.
 
-Zodra de Sites-sourcehelper beschikbaar is:
+Integratiecontract en gerichte controles (inbouw nu uitgevoerd):
 
 1. Open en ververs dezelfde bestaande Sites-checkout volgens de Sites-skill; behoud project-ID en publiek. Controleer uitsluitend of de importfunctie sinds versie 11 veranderd is.
 2. Voeg de module toe aan `dist/` en importeer `applyRecipeReceipt` in de bestaande `dist/app.js`.
