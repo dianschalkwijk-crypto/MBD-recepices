@@ -1,3 +1,4 @@
+import {recipeRoutingReceipt} from './recipe-routing-receipt.js';
 import {recipeCorrectionDialog} from './recipe-intake-ui.js';
 import {readPlannerPackage,plannerProposals,plannerSourceKey} from './planner-source-intake.js?v=2';
 import {validateRegister,deliveryPlan} from './import-register-core.js';
@@ -13,7 +14,21 @@ let recipes=[];const local=JSON.parse(localStorage.getItem('madebydian-recipes-f
 const report=await inventoryExport(input,{recipes,registerEntries:centralEntries,processedMessageFingerprints:[...processed,...reports.flatMap(r=>r.entries.map(e=>e.messageFingerprint))],offset});reports.push(report);offset=report.nextCursor;$('#download').disabled=false;$('#status').textContent=`${report.conversationsProcessed} gesprekken gelezen; ${report.entries.length} nieuwe fragmenten, ${report.duplicatesSkipped} dubbele fragmenten overgeslagen. ${report.exceptions.length} uitzonderingen. `+(offset===null?'Bestand uitgelezen.':'Volgende batch klaar.');for(const item of report.entries){const a=document.createElement('article');element('h2',item.conversationTitle,a);element('p','Routevoorstel: '+item.target+' · '+(item.role==='user'?'Jouw bericht':'Assistentvoorstel, niet automatisch goedgekeurd'),a);element('p',item.matchedRecipeIds.length?'Bestaand recept: '+item.matchedRecipeIds.join(', '):'Nog koppelen; geen nieuw receptnummer toegekend.',a);if(item.routeNeedsReview)element('p','Meerdere onderwerpen: één hoofdrecord kiezen; andere apps krijgen een verwijzing.',a);if(item.registerMatches.length)element('p','Bekende bron in centraal register: '+item.registerMatches.map(x=>x.targetRecord||x.sourceKey).join(', ')+'. Alleen unieke aanvullingen verwerken.',a);element('pre',item.originalText,a);if(item.relatedApps.includes('MBD Recepten')){const edit=element('button','Bestaand recept aanvullen',a);edit.onclick=()=>recipeCorrectionDialog(item,{api:recipeAPI,onSaved:receipt=>{item.applicationReceipts||=[];item.applicationReceipts.push(receipt);edit.textContent='Nog een receptonderdeel aanvullen';element('p','Onderdeel opgeslagen: '+receipt.fields.join(', ')+'. Overige broninformatie blijft een voorstel.',a)}});}if(item.nutritionInformationStatus)element('p','Voorkeur/allergie: expliciete bevestiging nodig; geen instelling gewijzigd.',a);if(item.sourceVerification==='social_content_unverified')element('p','Socialmedia-broninhoud onbevestigd.',a);if(item.attachmentsUnavailable)element('p','Bijlage genoemd; oorspronkelijke foto/video nog nodig.',a);$('#results').append(a)}for(const e of report.exceptions)element('p','Gesprek '+e.conversationIndex+': '+e.error,$('#results'));button.disabled=offset===null;}catch(e){$('#status').textContent=e.message;button.disabled=false}};
 $('#download').onclick=()=>{const blob=new Blob([JSON.stringify({schema:'mbd-source-intake-v1',fileFingerprint,sharedRegisterUpdated:reports.some(r=>r.entries.some(e=>e.applicationReceipts?.some(x=>x.registryPageId))),batches:reports,deliveryPlan:deliveryPlan(reports.flatMap(r=>r.entries))},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='MadeByDian-bronaanvullingen.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 
-let plannerItems=[];
+let plannerItems=[],plannerReceipts=[];
+$('#planner-receipt').onclick=()=>{
+ const value={format:'mbd-routing-receipt-v1',destination:'MBD Recepten',status:'partial',entries:plannerReceipts};
+ const blob=new Blob([JSON.stringify(value,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='MBD-Recepten-ontvangstbewijs.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+function rememberPlannerReceipt(item,receipt){
+ try{
+  const proof=recipeRoutingReceipt(item,receipt);
+  for(const entry of proof.entries)if(!plannerReceipts.some(old=>old.actionId===entry.actionId&&old.registryId===entry.registryId))plannerReceipts.push(entry);
+  $('#planner-receipt').disabled=!plannerReceipts.length;
+  $('#planner-receipt-status').textContent=plannerReceipts.length+' gedeeltelijke bevestigingen klaar. Bewaar dit bestand en open het in Life & Planner bij Import & register. Het bevat geen gesprekstekst. Bewaar het vóór je deze pagina sluit.';
+ }catch(error){$('#planner-receipt-status').textContent='Receptonderdeel opgeslagen. Ontvangstbestand niet beschikbaar: '+error.message;}
+}
+
 
 function renderPlannerProposals(){
  const results=$('#planner-results');
@@ -46,7 +61,7 @@ function renderPlannerProposals(){
   if(item.attachment)element('p','Bijlage in het originele overdrachtsbestand · '+item.attachment.name,card);
   if(!item.applied){
    const edit=element('button','Bestaand recept aanvullen',card);
-   edit.onclick=()=>recipeCorrectionDialog({sourceKey:plannerSourceKey(item),sourceVersionHash:item.digest,messageId:item.origins[0]?.sourceId||item.origins[0]?.id,matchedRecipeIds:item.matches.map(m=>m.targetRecord).filter(x=>/^MDB-\d{4,}$/.test(x)),recipeNumbers:(Object.values(item.content).join(' ').match(/\bMDB-\d{4,}\b/g)||[]),originalLinks:item.origins.map(o=>o.sourceUrl).filter(Boolean)},{api:recipeAPI,onSaved:receipt=>{centralEntries.push({sourceKey:receipt.sourceKey,contentHash:item.digest,primaryApp:'MBD Recepten',status:'applied',targetRecord:receipt.mdb,evidence:'Opslag en register teruggelezen: '+receipt.actionId});renderPlannerProposals()}});
+   edit.onclick=()=>recipeCorrectionDialog({sourceKey:plannerSourceKey(item),sourceVersionHash:item.digest,messageId:item.origins[0]?.sourceId||item.origins[0]?.id,matchedRecipeIds:item.matches.map(m=>m.targetRecord).filter(x=>/^MDB-\d{4,}$/.test(x)),recipeNumbers:(Object.values(item.content).join(' ').match(/\bMDB-\d{4,}\b/g)||[]),originalLinks:item.origins.map(o=>o.sourceUrl).filter(Boolean)},{api:recipeAPI,onSaved:receipt=>{rememberPlannerReceipt(item,receipt);centralEntries.push({sourceKey:receipt.sourceKey,contentHash:item.digest,primaryApp:'MBD Recepten',status:'applied',targetRecord:receipt.mdb,evidence:'Opslag en register teruggelezen: '+receipt.actionId});renderPlannerProposals()}});
   }
   results.append(card);
  }
