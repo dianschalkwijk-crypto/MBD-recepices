@@ -30,3 +30,19 @@ test('Planner overdracht blijft een bronvoorstel en leest bestaand bewijs',async
   await expect(page.locator('#planner-results')).toContainText('Al verwerkt volgens het centrale register · MDB-0001');
   expect(writes).toEqual([]);
 });
+
+test('Een oudere deelbevestiging sluit een nieuwe bronversie niet af',async({page})=>{
+ await page.route('https://cdn.jsdelivr.net/**',route=>route.fulfill({contentType:'text/javascript',body:'window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:{access_token:"fixture"}}})}})}'}));
+ let contentHash='a'.repeat(64);
+ await page.route('**/api/app?intake=registry',route=>route.fulfill({json:{schema:'mbd-central-import-register-v1',entries:[{sourceKey:'chatgpt:source-1::recipe:MDB-0001::fields:ingredients',contentHash,primaryApp:'MBD Recepten',status:'applied',targetRecord:'MDB-0001',evidence:'fixture readback'}]}}));
+ await page.goto('/chat-export.html');
+ await page.locator('#planner-file').setInputFiles({name:'overdracht.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({format:'mbd-routing-v1',destination:'MBD Recepten',items:[{record:{id:'fixture',app:'MBD Recepten',status:'Door te sturen',title:'Nieuwe bronversie',source:'ChatGPT-data-export',sourceId:'source-1',hash:'b'.repeat(64)},content:{body:'Nieuwe aanvulling'}}]}))});
+ await page.locator('#load-register').click();
+ await expect(page.locator('#register-status')).toContainText('bronversies');
+ await expect(page.locator('#planner-results')).not.toContainText('Receptonderdeel opgeslagen');
+ await expect(page.getByRole('button',{name:'Bestaand recept aanvullen'})).toBeEnabled();
+ contentHash='b'.repeat(64);
+ await page.locator('#load-register').click();
+ await expect(page.locator('#planner-results')).toContainText('Receptonderdeel opgeslagen; overige broninformatie blijft een voorstel.');
+ await expect(page.getByRole('button',{name:'Bestaand recept aanvullen'})).toBeEnabled();
+});
