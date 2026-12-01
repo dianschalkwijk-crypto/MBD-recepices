@@ -1,0 +1,10 @@
+(()=>{'use strict';
+const K=globalThis.MBDKitchen;
+function create(type,settings={}){return {id:crypto.randomUUID(),type,name:type==='camping'?'Mijn campingplan':'Samen aan tafel',date:K.dayLocal(),adults:settings.adults??1,children:settings.children??2,courses:3,items:[],packing:{},notes:'',extraShopping:''}}
+function courses(count){return count===3?['Voorgerecht','Hoofdgerecht','Nagerecht']:count===5?['Amuse','Voorgerecht','Tussengerecht','Hoofdgerecht','Nagerecht']:Array.from({length:count},(_,i)=>'Gang '+(i+1))}
+function shopping(plan,catalog){const quantities={},recipes=new Map();for(const item of plan.items){const recipe=catalog.find(r=>r.mdb===item.mdb&&!r.isTest&&r.recordStatus!=='archived-test'&&r.syncStatus!=='duplicate-quarantined');if(!recipe)throw Error('Recept '+item.mdb+' is niet beschikbaar. Controleer het plan.');if(!K.text(recipe.ingredients).trim())throw Error('Ingrediënten ontbreken bij '+item.mdb+'. Vul ze eerst aan.');recipes.set(item.mdb,recipe);quantities[item.mdb]=(quantities[item.mdb]||0)+item.batches}const input=globalThis.MBDGourmet.shopping([...recipes.values()],quantities,plan.adults,plan.children);const extra=String(plan.extraShopping||'').split('\n').map(s=>s.trim()).filter(Boolean);return K.combine([...input,...extra]).map(row=>({...row,key:K.ingredientKey(row),line:row.quantity===null?row.raw||row.name:String(Math.round(row.quantity*100)/100).replace('.',',')+' '+row.unit+' '+row.name}))}
+function packed(plan,row){const choice=plan.packing[row.key];return !!choice?.packed&&choice.quantity===row.quantity}
+function buyLines(plan,catalog){return shopping(plan,catalog).filter(row=>plan.packing[row.key]?.mode!=='take').map(({name,quantity,unit,raw})=>({name,quantity,unit,raw}))}
+function initialBatches(recipe,plan,settings={}){const base=globalThis.MBDWeekCore?.basePeople(recipe.portions);return base?Math.max(.05,Math.round((plan.adults+plan.children*(settings.childPortion??1))/base*100)/100):1}
+globalThis.MBDOccasions={create,courses,shopping,packed,buyLines,initialBatches};
+})();

@@ -19,8 +19,10 @@ function scaledLines(r,factor=1){return parsed(r).map(l=>l.quantity===null?l.raw
 
 function sourceLinks(r){return globalThis.MBDWeekCore?.sourceLinks(r)||[]}
 function sourceURL(r){return sourceLinks(r)[0]?.url||null}
-function classification(r,settings={}){const own=settings.recipeClassifications?.[r.mdb]||{};return Object.fromEntries(['cuisine','season'].map(key=>[key,typeof (own[key]??r[key])==='string'?(own[key]??r[key]):'']))}
-function menuMatches(r,query,labels={}){const normalize=value=>String(value||'').normalize('NFKC').toLowerCase().replace(/\bmbd-(?=\d)/g,'mdb-').trim();const haystack=normalize([r.mdb,r.mbd,r.mbdg,r.title,r.cuisine,r.season,labels.cuisine,labels.season,labels.season?labels.season+'gourmet':'',...ingredientLines(r)].join(' '));return normalize(query).split(/\s+/).filter(Boolean).every(word=>haystack.includes(word))}
+function classification(r,settings={}){const own=settings.recipeClassifications?.[r.mdb]||{},text=String(r.title||'').toLowerCase(),suggested=[];if(/queso|mexicaan|tex.mex|taco/.test(text))suggested.push('Mexicaans');if(/kaas|cheese|queso|brie|camembert|feta|halloumi|boursin/.test(text))suggested.push('Kaas');if(/dip/.test(text))suggested.push('Dip');if(/saus/.test(text))suggested.push('Saus');return {...Object.fromEntries(['cuisine','season'].map(key=>[key,typeof (own[key]??r[key])==='string'?(own[key]??r[key]):''])),tags:Array.isArray(own.tags)?own.tags:[...new Set([...(Array.isArray(r.tags)?r.tags.filter(x=>typeof x==='string'):[]),...suggested])]}}
+function suggestions(recipes,query,count,settings={},ratings={},person='Mama',eligible=()=>true){const unique=[...new Map(recipes.filter(eligible).map(r=>[r.mdb,r])).values()],ranked=unique.map((r,index)=>({r,index,match:menuMatches(r,query,classification(r,settings)),stars:Number(ratings[r.mdb]?.[person]?.stars)||0})).sort((a,b)=>Number(b.match)-Number(a.match)||b.stars-a.stars||a.index-b.index);const picked=[],counts={};for(const item of ranked){const g=group(item.r),limit={'Sauzen & dips':2,'Marinades & kruiden':1}[g]??3;if((counts[g]||0)>=limit)continue;picked.push(item.r);counts[g]=(counts[g]||0)+1;if(picked.length>=count)break}if(picked.length<count)for(const item of ranked){if(!picked.some(r=>r.mdb===item.r.mdb))picked.push(item.r);if(picked.length>=count)break}return picked}
+
+function menuMatches(r,query,labels={}){const normalize=value=>String(value||'').normalize('NFKC').toLowerCase().replace(/[,;]+/g,' ').replace(/\bmbd-(?=\d)/g,'mdb-').trim();const haystack=normalize([r.mdb,r.mbd,r.mbdg,r.title,r.cuisine,r.season,labels.cuisine,labels.season,...(labels.tags||[]),labels.season?labels.season+'gourmet':'',...ingredientLines(r)].join(' '));return normalize(query).split(/\s+/).filter(Boolean).every(word=>haystack.includes(word))}
 function shopping(recipes,quantities={},adults=1,children=2){
  const K=globalThis.MBDKitchen,input=[];
  for(const r of recipes){const factor=quantities[r.mdb]??guests(adults,children)/4;
@@ -39,5 +41,5 @@ function shopping(recipes,quantities={},adults=1,children=2){
   const aliases=[...new Set(input.filter(y=>K.ingredientKey(y)===K.ingredientKey(x)).map(y=>y.oldKey))];return {...x,key,count,aliases,merged:known,line:known?String(Math.round(x.quantity*100)/100).replace('.',',')+' '+x.unit+' '+x.name:x.raw||x.name};
  });
 }
-globalThis.MBDGourmet={sourceLinks,sourceURL,classification,menuMatches,shopping,people,prepPlan,legacyRatings,photoURL,groupNames,group,menus,proposal,assessment,scaledLines,guests};
+globalThis.MBDGourmet={suggestions,sourceLinks,sourceURL,classification,menuMatches,shopping,people,prepPlan,legacyRatings,photoURL,groupNames,group,menus,proposal,assessment,scaledLines,guests};
 })();
