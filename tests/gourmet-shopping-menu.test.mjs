@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
-await import('../kitchen-core.js');await import('../gourmet-core.js');const G=globalThis.MBDGourmet;
+await import('../kitchen-core.js');await import('../week-planning-core.js');await import('../gourmet-core.js');const G=globalThis.MBDGourmet;
 test('gourmet uses shared unit conversion, combines spice duplicates and retains omitted aliases',()=>{
  const recipes=[{mdb:'MDB-0001',ingredients:['1 kg tomaten','zout','peper en zout','1 tl zout','1 snuf zout']},{mdb:'MDB-0002',ingredients:['250 g tomaten','Zout naar smaak','een snufje peper','2 tl zout','2 snuf zout']}];
  const result=G.shopping(recipes,{'MDB-0001':1,'MDB-0002':1});
@@ -15,4 +15,12 @@ test('menu lookup accepts MBD spelling and ingredients without changing selectio
 test('source link preserves original social URL and rejects script or credential URLs',()=>{
  assert.equal(G.sourceURL({originalSourceURL:'https://www.instagram.com/reel/fixture/',sourceURL:'https://example.com/other'}),'https://www.instagram.com/reel/fixture/');
  assert.equal(G.sourceURL({sourceURL:'javascript:alert(1)'}),null);assert.equal(G.sourceURL({sourceURL:'https://user:secret@example.com'}),null);
+});
+
+test('gourmet reuses social-first links even when original source is a website',()=>{
+ const recipe={originalSourceURL:'https://example.com/recipe',sourceURL:'https://example.com/recipe/',socialURL:'https://www.instagram.com/reel/known/',socialSourceURL:'https://www.instagram.com/reel/known/'};
+ const before=structuredClone(recipe),links=G.sourceLinks(recipe);
+ assert.equal(links.length,2);assert.equal(links[0].label,'Social bekijken');assert.equal(G.sourceURL(recipe),recipe.socialURL);
+ assert.equal(links[1].label,'Website bekijken');assert.deepEqual(recipe,before);
+ assert.equal(G.sourceLinks({sourceURL:'https://example.com/recipe'})[0].social,false);
 });
