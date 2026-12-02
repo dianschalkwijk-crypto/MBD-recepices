@@ -46,3 +46,7 @@ Grijze knop bij ontbrekend/nog niet geladen profiel gericht hersteld: foto-invoe
 ## N-20261202-21 · Facebookbronbatch hervat
 
 Gebruiker meldt foto-bedieningsstappen uitgevoerd; niet opnieuw vragen diezelfde stappen te herhalen. Geen nieuw inhoudelijk herkennings-/retentiebewijs. Bestaande Facebookwachtrij: alleen nog ongeopende items4–6 benaderd,3/3 niet toegankelijk via web-open, inhoud onbevestigd/0import. Eerste3 niet herhaald.6/22 ooit benaderd;16 nog niet geopend. Checkpoint staat in oorspronkelijke Notionwachtrij en bestaande MBD Centraal-items; geen tweede register. Volgende ongeopende bron7 bij betrouwbare leesmogelijkheid;1–6 wachten op leesbare bron. Geen appcode/release/tests of bestaande recept-/fotocontroles herhaald.
+
+## N-20261202-22 · Facebookroute geparkeerd
+
+Alleen7–9 voor het eerst benaderd;3niet toegankelijk, exacte-ID-zoekopdracht geen resultaten.9/22 ooit benaderd met onbevestigde inhoud;10–22 (13) nog niet geopend.0import. Geen nieuwe toegangspogingreeks bij alleen ‘ga verder’: bronroute wacht op nieuwe leesbare bron of toegestane werkende toegang. Bewijs in bestaande Notionwachtrij/centrale bronitem/WORK_STATUS, geen extra register of exporttaak. Eerdere persoonlijke fotostappen niet opnieuw opdragen, afgeronde appwerkzaamheden behouden. Er is zonder nieuwe bron/toegang/concrete fout geen vrij technisch punt uit de huidige fase6-lijst; niets als fictief afgerond melden.
