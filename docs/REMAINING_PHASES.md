@@ -1,6 +1,6 @@
 # MadeByDian · resterende fases
 
-Hervatpunt 1 december 2026. Bestaande recepten/foto's/goedkeuringen niet opnieuw controleren. Laatste technische release PR47 gepubliceerd; bewijs in WORK_STATUS.md. Geen globaal voltooiingspercentage zonder afgebakende scope.
+Hervatpunt 1 december 2026. Bestaande recepten/foto's/goedkeuringen niet opnieuw controleren. Lees het laatste hervatpunt hieronder; oudere releaseverwijzingen zijn historie. Bewijs in WORK_STATUS.md. Geen globaal voltooiingspercentage zonder afgebakende scope.
 
 1. Voortgang ordenen — dit overzicht. Reeds gebouwd: dagelijkse ideeën, zes eetmomenten, mealprep, gezamenlijke boodschappen, voorraad/diepvries, collecties, gourmet/camping/etentjes, bronlinks, foto's/zoom en beperkte scores. Dit is geen herbevestiging van alle praktijktests.
 2. Gezinsrichtlijnen — actuele Schijf van Vijf2026-bronnen, persoonsprofielen Mama/Jake/Mace, passende dag-/weekhoeveelheden. Persoonlijke toepassing wacht op leeftijd, richtlijnprofiel, eetvoorkeur en relevante beperkingen. Geen allergieën of lichaamsgegevens afleiden.
@@ -29,3 +29,12 @@ N-20261202-16: technische synchronisatie-/accountwisselproeven uitgebreid. Geope
 ## Hervatpunt N-20261202-17
 
 Foto-eetinvoer nu gebouwd als expliciet te bevestigen voorstel in bestaande Mijn voedingsweek. Zie WORK_STATUS voor gericht test-/publicatiebewijs. Geen eetregistratie vanuit alleen een foto; hoeveelheden kunnen leeg blijven, bereid vlees/vis nooit automatisch naar winkelgewicht omgerekend. Foto niet in privé-eetdagboek opgeslagen. Daarna één eigen telefoonfoto praktisch proberen (niet vervangen door synthetische AI-test). Eetpatroon kinderen blijft dezelfde ene open profielkeuze; AH-import en Planner-praktijkblokkades ongewijzigd. ChatGPT-export blijft één open taak; geen herhaling van cataloguscontrole.
+
+
+## Actueel hervatpunt N-20261202-19
+
+- N-17 serviceworkertest en publicatie zijn **afgerond** via PR51; niet opnieuw plannen/testen. MBD Centraal fase6 wordt met dit bewijs bijgewerkt, geen tweede register of exporttaak.
+- Persoonlijk getest door gebruiker: eetfoto herkennen en bevestigen zichtbaar op telefoonscreenshot. Afwijking gevonden: onzekere dip als zuivel en samengesteld gerechtgewicht als groente. Geen bewijs voor correcte hoeveelheid/online retentie; proef niet geheel geslaagd noemen.
+- Gerichte reparatie **gebouwd en automatisch getest**, publicatiebewijs volgt in WORK_STATUS. Alleen testen zonder voedselregistratie; onzekere/menggerechten standaard niet meetellen; bekend groepsgewicht apart bevestigen; duidelijke opgeslagenmelding.
+- Na publicatie: gebruiker verwijdert eerdere twee testregels als die nog bestaan en probeert hetzelfde voorbeeld met Alleen testen. Geen nieuwe profielupdate of werkelijke eetregistratie nodig voor deze proef.
+- Daarna fase6: AH ondersteunde bulkroute blijft extern geblokkeerd; Planner beginscherm-/receipt-retentie blijft persoonlijke proef, Kids-ontvanger/automatische centrale terugmelding afhankelijk van oorspronkelijke werkruimte/API-toegang. Export/originele bronbeelden/NAS-items blijven bronafhankelijk. Geen ontbrekende bron ophalen door afgeronde controles te herhalen; geen vrij onafhankelijk technisch punt uit deze lijst verzinnen. Centraal checklist bijwerken met actuele bewijsstatus is de volgende onafhankelijke afronding.
