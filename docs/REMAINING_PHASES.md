@@ -19,3 +19,7 @@ Deze fases betreffen het huidige werk, geen volledige nieuwe cataloguscontrole. 
 - Fase4 gebouwd: weekhoeveelheden, bandbreedtes, percentage tot minimumadvies, maximumcontrole zonder tekortlabel, volledigheid per dag. Vergelijking gebruikt het huidige bevestigde profiel; geen retrospectieve leeftijdsbepaling.
 - Fase5 lokale gerichte checks afgerond; preview/livebewijs in WORK_STATUS.md. Echte aangemelde tweeapparatentest blijft apart open.
 - Scopegrens: maximaal3000 logregels in bestaande privéaggregate, niets stil verwijderen; uitbreiding/archief is later nodig bij die grens. Geen commerciële voedingsanalyse, calorie-/afvaldoelen of micronutriëntdiagnose gebouwd.
+
+## Hervatpunt N-20261202-15
+
+Persoonsdetails nu daadwerkelijk privé verwerkt met gerichte back-up, revisiecontrole, bestaande eigenaar-RPC en teruglees-/replaybewijs. Bestaand volwassenprofiel behouden. Kinderen gebruiken geboortedatum voor actuele leeftijd; geen werkelijke datums in Git. Hun eetpatroon blijft onbevestigd totdat de gebruiker kiest. Persoonlijke live-invoer-/tweeapparatenproef en latere foto-eetinvoer blijven open. Niet opnieuw vragen naar al opgeslagen geboortedata.
