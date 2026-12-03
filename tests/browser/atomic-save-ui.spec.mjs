@@ -7,10 +7,11 @@ test('uncertain claimed save preserves input and blocks another submission',asyn
  await page.route('**/api/recipes/import',r=>r.fulfill({json:{title_nl:'Technische controlesoep',ingredients:[{amount:'200',unit:'g',ingredient:'wortel'}],steps:['Kook de wortel.'],source_completeness:'complete',collections:['Overig']}}));
  await page.route('**/api/notion/save',r=>{saves++;return r.fulfill({status:409,json:{ok:false,code:'save_in_progress',reconciliationRequired:true,mdb:'MDB-0706',error:'Dit recept heeft al nummer MDB-0706. Controleer de bestaande opslag; er is geen nieuw nummer aangemaakt.'}});});
  await page.goto('/');await page.waitForFunction(()=>document.querySelector('#saveRecipeBtn')?.dataset.mbdNotionSync==='1');
+ const details=page.locator('details').filter({has:page.locator('#sourceText')});if(await details.count())await details.locator('summary').click();
  await page.locator('#sourceText').fill('Technische controlesoep\n200 g wortel\nKook de wortel.');
  await page.locator('#analyzeBtn').click();
  await expect(page.locator('#reviewTitle')).toHaveValue('Technische controlesoep');
- await page.locator('#saveRecipeBtn').click();await expect(page.locator('#importMessage')).toContainText('Controle nodig');await expect(page.locator('#importMessage')).toContainText('MDB-0706');
+ await page.locator('#importReviewed').check();await page.locator('#saveRecipeBtn').click();await expect(page.locator('#importMessage')).toContainText('Controle nodig');await expect(page.locator('#importMessage')).toContainText('MDB-0706');
  await expect(page.locator('#saveRecipeBtn')).toBeDisabled();await expect(page.locator('#reviewIngredients')).toHaveValue('200 g wortel');await expect(page.locator('#reviewSteps')).toHaveValue('1. Kook de wortel.');
  expect(saves).toBe(1);expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('madebydian-recipes-filled-copy-v0.5')).recipes.some(r=>r.mdb==='MDB-0706'))).toBe(false);
 });

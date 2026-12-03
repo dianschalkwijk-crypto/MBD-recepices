@@ -41,4 +41,18 @@ Foto-eetinvoer nu gebouwd als expliciet te bevestigen voorstel in bestaande Mijn
 
 ## N-20261202-20 · toegangsafwijking eetfoto
 
-Grijze knop bij ontbrekend/nog niet geladen profiel gericht hersteld: foto-invoer en test mogen zonder profiel open, geen ingevuld profiel verzinnen. Zonder profiel standaard Alleen testen; opslaan als werkelijk gegeten blijft beschermd met behoud van voorstel. Typecheck en4 nieuwe desktop/iPhonechecks geslaagd; publicatiebewijs in WORK_STATUS. Volgende gebruikersactie na release: app vernieuwen → Mijn voedingsweek → Eetfoto toevoegen → Alleen testen → foto kiezen. Automatische herkenning blijft aanmelding vereisen. Geen oudere controles of profielupdates herhalen.
+Grijze knop bij ontbrekend/nog niet geladen profiel gericht hersteld: foto-invoer en test mogen zonder profiel open, geen ingevuld profiel verzinnen. Zonder profiel standaard Alleen testen; opslaan als werkelijk gegeten blijft beschermd met behoud van voorstel. Typecheck en4 nieuwe desktop/iPhonechecks geslaagd; gepubliceerd via PR53 (merge edc4fe562cc6b7212e454fb3fffe21fbe9bb6093), productie READY/HTTPbewijs in WORK_STATUS. Persoonlijke herproef open. Volgende gebruikersactie na release: app vernieuwen → Mijn voedingsweek → Eetfoto toevoegen → Alleen testen → foto kiezen. Automatische herkenning blijft aanmelding vereisen. Geen oudere controles of profielupdates herhalen.
+
+## N-20261202-21 · Facebookbronbatch hervat
+
+Gebruiker meldt foto-bedieningsstappen uitgevoerd; niet opnieuw vragen diezelfde stappen te herhalen. Geen nieuw inhoudelijk herkennings-/retentiebewijs. Bestaande Facebookwachtrij: alleen nog ongeopende items4–6 benaderd,3/3 niet toegankelijk via web-open, inhoud onbevestigd/0import. Eerste3 niet herhaald.6/22 ooit benaderd;16 nog niet geopend. Checkpoint staat in oorspronkelijke Notionwachtrij en bestaande MBD Centraal-items; geen tweede register. Volgende ongeopende bron7 bij betrouwbare leesmogelijkheid;1–6 wachten op leesbare bron. Geen appcode/release/tests of bestaande recept-/fotocontroles herhaald.
+
+## N-20261202-22 · Facebookroute geparkeerd
+
+Alleen7–9 voor het eerst benaderd;3niet toegankelijk, exacte-ID-zoekopdracht geen resultaten.9/22 ooit benaderd met onbevestigde inhoud;10–22 (13) nog niet geopend.0import. Geen nieuwe toegangspogingreeks bij alleen ‘ga verder’: bronroute wacht op nieuwe leesbare bron of toegestane werkende toegang. Bewijs in bestaande Notionwachtrij/centrale bronitem/WORK_STATUS, geen extra register of exporttaak. Eerdere persoonlijke fotostappen niet opnieuw opdragen, afgeronde appwerkzaamheden behouden. Er is zonder nieuwe bron/toegang/concrete fout geen vrij technisch punt uit de huidige fase6-lijst; niets als fictief afgerond melden.
+
+Planner persoonlijke proef N-23: tweede screenshot toont3 Recepten-verwijzingen, geen TEST-record in die ongezochte/allestatussen-weergave. Oorzaak/opslagcontext onbekend; niets als verdwenen of gesynchroniseerd claimen. Bestaand één-recordtestbestand gecontroleerd en opnieuw beschikbaar gemaakt; volgende gebruikersstap één import in dezelfde beginscherm-app en, zodra TEST zichtbaar is, sluiten/heropenen via hetzelfde icoon. Niet tegelijk herstellen, resetten of naar andere browser wisselen. Huidige Planner-UI heeft nieuwere filters dan lokale broncheckout; geen oude bron publiceren. Facebook blijft N-22 geparkeerd.
+
+## Actief N-20261203-24 · nieuwe AI-importfout
+
+Echte Vercel-logs bevestigen401 expired_secret_key. Online herstel wacht op geldige OPENAI_API_KEY direct in bestaande Vercel-config (één vraag open). Intussen import/fallback/concept/retry/kwaliteit/foto-route gericht herstellen, testen en gecontroleerd uitrollen. Bronkopieën/MDB's/Notion/Supabase-relaties behouden; geen echte save tijdens importtests. Werkstatus bevat testfailures en huidig hervatpunt. Online AI pas afgerond bij echte geslaagde providerproef na credentialupdate, geen succesvolle socialbronlezing claimen bij ontoegankelijke bron.

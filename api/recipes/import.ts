@@ -1,3 +1,7 @@
+import {readRecipeSource} from './source.js';
+import {aiImportError} from '../../lib/ai-import-errors.js';
+// @ts-ignore Shared browser/server import quality check.
+import '../../recipe-import-core.js';
 import OpenAI from "openai";
 import { z } from "zod";
 
@@ -59,30 +63,18 @@ async function ensureDutch(ai:OpenAI,model:string,result:z.infer<typeof Recipe>)
 }
 
 export default async function handler(req: any, res: any) {
+  res.setHeader("Cache-Control","private, no-store");
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
   const parsed = Request.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Ongeldige of ontbrekende recepttekst." });
-  if (!process.env.OPENAI_API_KEY) return res.status(503).json({ error: "Receptimport is niet geconfigureerd." });
-  const {sourceURL,sourceAuthor} = parsed.data;
+  let {sourceURL,sourceAuthor} = parsed.data;
   let sharedText=parsed.data.sharedText.trim();
-  if(!sharedText && sourceURL){
-    try{
-      const u=new URL(sourceURL);
-      const allowed=["instagram.com","www.instagram.com","tiktok.com","www.tiktok.com","facebook.com","www.facebook.com"];
-      if(!allowed.includes(u.hostname.toLowerCase()))return res.status(422).json({error:"Deze bron wordt nog niet automatisch ondersteund."});
-      const response=await fetch(u.toString(),{headers:{"User-Agent":"Mozilla/5.0","Accept":"text/html"},signal:AbortSignal.timeout(12000),redirect:"error"});
-      if(response.ok){
-        const html=(await response.text()).slice(0,400000);
-        const meta=html.match(/<meta[^>]+(?:og:description|twitter:description|name="description")[^>]*>/gi)||[];
-        const descriptions=meta.map(tag=>(tag.match(/content=["']([^"']+)["']/i)||[])[1]||"");
-        sharedText=descriptions.sort((a,b)=>b.length-a.length)[0]||"";
-        sharedText=sharedText.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&");
-      }
-    }catch(e){console.warn("Social source metadata unavailable",e);}
-  }
-  if(sharedText.length<10)return res.status(422).json({error:"Instagram geeft geen recepttekst vrij voor deze reel. Deel de caption of voeg een video toe; de bronlink blijft bewaard."});
+  let sourceExtraction='provided-text';
+  if(!sharedText&&sourceURL){try{const source=await readRecipeSource(sourceURL);sharedText=source.text;sourceExtraction=source.extraction;sourceAuthor=sourceAuthor||source.sourceAuthor}catch(e:any){const timedOut=e?.name==='AbortError',unsafe=String(e?.message||'').includes('Niet ondersteunde');return res.status(timedOut?504:unsafe?400:e?.status||422).json({code:timedOut?'SOURCE_TIMEOUT':unsafe?'SOURCE_INVALID':e?.code||'SOURCE_UNAVAILABLE',error:'Brontekst kon niet worden opgehaald. Plak de caption of transcriptie, of voeg een receptfoto toe. De bronlink blijft in je concept.'})}}
+  if(sharedText.length<10)return res.status(422).json({code:'SOURCE_TEXT_REQUIRED',error:'Voeg leesbare recepttekst, een caption of transcriptie toe. Een bronlink alleen bevat niet altijd het recept.'});
+  if(!process.env.OPENAI_API_KEY)return res.status(503).json({code:'AI_NOT_CONFIGURED',error:'De AI-import is niet geconfigureerd. Je concept blijft behouden.',sourceText:sharedText,sourceExtraction});
   try {
-    const ai = new OpenAI({apiKey:process.env.OPENAI_API_KEY});
+    const ai = new OpenAI({apiKey:process.env.OPENAI_API_KEY,timeout:20000,maxRetries:0});
     const completion = await ai.chat.completions.create({
       model:process.env.OPENAI_MODEL || "gpt-4.1-mini",
       response_format:{type:"json_object"},
@@ -100,9 +92,10 @@ export default async function handler(req: any, res: any) {
     if(looksEnglish(readable))result=normalizeIngredientLines(await ensureDutch(ai,process.env.OPENAI_MODEL || "gpt-4.1-mini",result));
     result.source_url=sourceURL||null;
     result.source_author=sourceAuthor||result.source_author||null;
-    return res.status(200).json(result);
+    const q=(globalThis as any).MBDRecipeImport.quality(result);if(q.blocking){result.source_completeness='insufficient';result.warnings.push('Ontbreekt: '+q.missing.join(', ')+'. Alleen als concept controleren.')}else if(result.source_completeness!=='complete')result.warnings.push('De bron is niet volledig. Controleer ontbrekende onderdelen.');
+    return res.status(200).json({...result,reviewRequired:true,sourceExtraction});
   } catch(e) {
     console.error("Recipe import failed",{status:(e as any)?.status,code:(e as any)?.code});
-    return res.status(502).json({error:"Recept kon niet betrouwbaar worden verwerkt."});
+    const failure=aiImportError(e);return res.status(failure.status).json({...failure,sourceText:sharedText,sourceExtraction});
   }
 }

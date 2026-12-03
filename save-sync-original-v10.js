@@ -165,6 +165,7 @@
       if(typeof showMessage==="function"&&msg)showMessage(msg,"Nog niet opgeslagen: de recepttekst lijkt nog grotendeels Engels. Laat de vertaling opnieuw uitvoeren of corrigeer de tekst eerst.","warn");
       return;
     }
+    if(typeof importReviewReady==="function"&&!importReviewReady())return;
     const duplicate=localDuplicate(title,ingredients,sourceURL);
 
     if(duplicate){
@@ -197,7 +198,8 @@
           sourceAuthor:author,
           method:currentDraft.method||"",
           category:currentDraft.category||"",
-          portions
+          portions,
+          importReview:currentDraft.importReview
         }
       });
 
@@ -258,6 +260,7 @@
         }
       }catch(_){}
 
+      window.MBDRecipeImportDraft?.clear();
       currentDraft=null;
       pendingPhoto=null;
 

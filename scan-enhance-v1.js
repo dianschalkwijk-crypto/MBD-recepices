@@ -71,7 +71,8 @@ function convert(file){return new Promise((resolve,reject)=>{
 async function recognize(file,hint="auto"){
  const image=await convert(file);
  const h=handoff();
- const r=await fetch("/api/recipes/recognize-photo",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({image,hint,sourceURL:h.sourceURL||el("mbdSourceUrl")?.value.trim()||"",sourceContext:String(h.sourceText||"").slice(0,12000),sourceAuthor:h.sourceAuthor||el("author")?.value.trim()||""})});
+ if(image.length>4200000)throw Error("De verwerkte foto is te groot. Kies een kleinere of scherper uitgesneden foto.");
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),55000);let r;try{r=await fetch("/api/recipes/recognize-photo",{method:"POST",headers:{"Content-Type":"application/json"},signal:controller.signal,body:JSON.stringify({image,hint,sourceURL:h.sourceURL||el("mbdSourceUrl")?.value.trim()||"",sourceContext:String(h.sourceText||"").slice(0,12000),sourceAuthor:h.sourceAuthor||el("author")?.value.trim()||""})});}finally{clearTimeout(timer)}
  const d=await r.json().catch(()=>({error:"De herkenningsdienst gaf geen geldig antwoord."}));
  if(!r.ok)throw Error(d.error||"Herkenning mislukt. Probeer een scherpere foto of vul het recept handmatig in.");
  return d;
@@ -169,14 +170,14 @@ async function autoScan(){
   setStatus("Kies alleen nog hoe de foto’s bij elkaar horen; de inhoud is al uitgelezen.");
  }catch(e){
   const message=String(e?.message||"Foto niet herkend");
-  const serviceUnavailable=/tijdelijk|tegoed|gekoppeld|druk|beschikbaar/i.test(message);
+  const serviceUnavailable=/tijdelijk|tegoed|gekoppeld|druk|beschikbaar|sleutel|verlopen|ongeldig/i.test(message);
   setStatus((serviceUnavailable?"Automatisch uitlezen is nu niet beschikbaar. ":"Niet goed genoeg herkend. ")+message+" De geselecteerde foto blijft staan en er is niets opgeslagen.");
   const choices=[
+   {label:"Opnieuw proberen",action:()=>autoScan()},
    {label:"✍️ Zelf invullen of corrigeren",action:()=>{clearChoices();el("title")?.focus();setStatus("Vul alleen aan wat je op de foto kunt controleren. De foto en brongegevens blijven staan.")}}
   ];
   if(!serviceUnavailable){
    choices.push({label:"📖 Als receptpagina lezen",action:()=>files()[0]&&one(files()[0],"recipe_page").catch(x=>setStatus(x.message))});
-   choices.push({label:"🍽️ Als gerechtfoto lezen",action:()=>files()[0]&&one(files()[0],"food_photo").catch(x=>setStatus(x.message))});
   }
   choices.push({label:"📷 Andere foto kiezen",action:()=>{photo.value="";photo.click()}});
   makeChoices("Kies een vervolgstap:",choices.slice(0,4));
