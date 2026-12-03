@@ -1,3 +1,5 @@
+// @ts-ignore Shared import quality checks; no changes to existing records.
+import '../../recipe-import-core.js';
 import {createHash} from 'node:crypto';
 const V='2026-03-11';
 const R='9573eb17-06e1-49a7-80a9-aa03755ee3d3';
@@ -198,6 +200,8 @@ export default async function handler(req:any,res:any){
     const sourcePlatform=sourceURL?platform(sourceURL):(sourceKind==='Social / link'?'':sourceKind);
     if(!title)return res.status(400).json({ok:false,error:'Titel ontbreekt'});
     if(!ingredients||!steps)return res.status(400).json({ok:false,error:'Ingrediënten en bereidingsstappen zijn verplicht.'});
+    const importQuality=(globalThis as any).MBDRecipeImport.quality({title,ingredients,steps});if(importQuality.blocking)return res.status(400).json({ok:false,code:'incomplete_recipe',error:'Ontbreekt: '+importQuality.missing.join(', ')+'. Je concept blijft behouden.'});
+    if(extra.importReview?.required&&extra.importReview?.confirmed!==true)return res.status(400).json({ok:false,code:'import_review_required',error:'Controleer en bevestig het geïmporteerde recept vóór opslaan.'});
     if(title.length>1000||ingredients.length>60000||steps.length>60000)return res.status(400).json({ok:false,error:'Recept is te groot'});
     if(sourceURL){try{const u=new URL(sourceURL);if(u.protocol!=='https:'&&u.protocol!=='http:')throw 0}catch{return res.status(400).json({ok:false,error:'Bronlink is ongeldig'})}}
 
@@ -244,6 +248,7 @@ export default async function handler(req:any,res:any){
       book:(sourceKind==='Kookboek'&&sourceAuthor)?sourceAuthor:book.name,bookNo:sourceKind==='Kookboek'?null:book.number,bookPage,sourceNotes,notionBook:book.name,notionBookNo:book.number,
       portions,time:'',collections,warnings,seeded:false,
       contentSynced:!!(ingredients&&steps),hasPhoto:false,createdAt:new Date().toISOString(),
+      ...(extra.importReview?.confirmed===true?{importAudit:{reviewedByUser:true,method:extra.importReview.mode==='local'?'local':'ai',sourceCompleteness:safeText(extra.importReview.sourceCompleteness,30),at:new Date().toISOString()}}:{}),
       syncedFrom:'App → Notion → Supabase'
     };
 

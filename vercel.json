@@ -6,6 +6,9 @@
     },
     "api/app.ts": {
       "maxDuration": 60
+    },
+    "api/recipes/recognize-photo.ts": {
+      "maxDuration": 60
     }
   },
   "rewrites": [

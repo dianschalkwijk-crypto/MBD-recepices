@@ -3,7 +3,7 @@
  const load=(src,onload)=>{
   const s=document.createElement('script');s.async=false;s.src=src;if(onload)s.onload=onload;document.body.append(s);
  };
- load('/save-sync-original-v10.js?v=37',()=>{
+ load('/save-sync-original-v10.js?v=38',()=>{
   const files=[
    '/allergy-integration-v2.js?v=37',
    '/main-preferences-v1.js?v=38',
