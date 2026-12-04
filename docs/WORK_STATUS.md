@@ -590,3 +590,5 @@ Centraal bestaande fase6-punt gericht bijgewerkt naar N-24 (sequence14): code/pu
 ## UX-20261204-25 · Recepten zoeken bovenaan
 
 Gerichte schermverbetering op gebruikersverzoek: zoekbalk direct onder kop, compact actueel receptenaantal, filters/ingrediënten, dagelijkse ideeën en extra functies inklapbaar. Dubbele boodschappenstrip alleen op receptenscherm verborgen; bestaande productroute behouden. Geen recept-, foto-, profiel- of databasewijzigingen. Typecheck en JS-syntax geslaagd. Twee gerichte Playwrightchecks geslaagd (desktop en iPhoneformaat): zoekpositie, gesloten secties/openen, MDB/naamzoeken, actueel aantal, geen horizontale overflow en productknop naar weekboodschappen. Publicatie volgt via deze wijziging; persoonlijke beoordeling nog open. N-24 verlopen AI-sleutel blijft afzonderlijk open.
+
+UX-25 publicatiebewijs: PR56 gemerged als6b4dbffe9b8896c37c0976392c153e758ba3bd64. Vercelpreviewcontrole geslaagd; productie HTTP200 met nieuwe zoekbalk en kitchen-app v85 bevestigd. Productiedeployment dpl_6BEMHyVy8U14KFkw6tJ3puQzS46p. Persoonlijke schermbeoordeling blijft open. PRbijlage geprobeerd; app-tool heeft geen handler.
