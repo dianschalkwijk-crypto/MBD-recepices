@@ -1,10 +1,10 @@
-# MBD drukopmaak 1.0 · nieuwe uitgaven vanaf 6 december 2026
+# MBD drukopmaak 1.1 · oorspronkelijke reeksstijl hergebruiken
 
-Dit is een nieuwe uniforme uitvoerstandaard. Het document verklaart niet dat historische, niet-beschikbare druk-PDF's hier al aan voldoen. Receptnummers, goedgekeurde inhoud en foto's worden hergebruikt.
+Correctie op de eerdere bronuitzondering: de oorspronkelijke A5-eindset is teruggevonden in Notion en Dropbox. Versie1.1 gebruikt de geverifieerde basisstijl van Borrel en Salades: crème, gekleurde zijstrook/cirkels, DejaVu Sans/Serif en een receptenbadge. De19bestanden zijn geïnventariseerd; niet alle19boeken zijn opnieuw inhoudelijk of visueel gecontroleerd. Receptnummers, goedgekeurde inhoud en foto’s worden hergebruikt.
 
 - A5 staand:148×210mm;12mm binnenmarge; vaste kopregel, voettekst en paginanummer.
 - Kaft: MadeByDian, herkenbare titel, boeknummer, accent, aantal geselecteerde recepten, datum en versiecode. Geen nieuwe gegenereerde foto's.
-- Titels: Georgia/serif, lopende tekst: Arial/sans-serif. Binnen elke nieuwe drukuitgave identieke hiërarchie en plaatsing.
+- Titels: DejaVu Serif, lopende tekst: DejaVu Sans, als lokale WOFF-fonts met licentie. Dit zijn dezelfde fontfamilies als in de bekeken oorspronkelijke PDFs. Binnen elke nieuwe drukuitgave identieke hiërarchie en plaatsing.
 - Inhoudsopgave: MDB-code, titel, daadwerkelijk berekend eerste paginanummer en interne link.
 - Recept: titel, vaste MDB-code, bekende porties/tijd, bestaande foto uit lokale bibliotheek of bestaande Notion-fotokoppeling indien beschikbaar, ingrediënten, bereiding en QR naar stabiele app-/bronroute. Alleen geregistreerde gegevens; geen ontbrekende waarden verzonnen.
 - Lange tekst loopt door op extra pagina's. Geen afgesneden tekst of verkleinde onleesbare lettertjes om een recept op één pagina te persen.
@@ -19,7 +19,7 @@ Na private voorafkopie van drie boekrecords is de primaire bestaande pagina hern
 
 ## Open bronafhankelijk deel
 
-Historische druk-PDF's zijn niet beschikbaar gevonden. Daarom kunnen maat, kaft/rug, lettertypen en paginamapping daarvan niet worden vergeleken of vervangen. De bestaande UX-26-bronuitzondering blijft hiervoor gelden; geen dubbele taak. Lege toekomstige boeken33–40 houden hun bestaande titels tot concrete inhoud/thema's beschikbaar zijn; de titel van elke nieuwe printuitgave is zelf aanpasbaar. Geen fictieve themabesluiten of drukgoedkeuringen.
+Deze aanvankelijke beperking is voor de oorspronkelijke19 A5-eindbestanden opgelost: stabiele Notionbijlagen en Dropboxbestanden gevonden; Borrel/Salades en het afdrukoverzicht daadwerkelijk geopend. De latere Library-PDF’s23–30 staan in het bronregister genoemd, maar zijn nog niet alle direct geopend. De bestaande bronuitzondering is gericht bijgewerkt; geen dubbele taak. Oudere goedkeuringen en fysieke paginanummers blijven behouden. Lege toekomstige boeken33–40 houden hun bestaande titels tot concrete inhoud/thema's beschikbaar zijn; de titel van elke nieuwe printuitgave is zelf aanpasbaar. Geen fictieve themabesluiten of drukgoedkeuringen.
 
 ## Uitgevoerd vervolg
 
