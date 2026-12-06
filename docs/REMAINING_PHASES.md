@@ -59,3 +59,6 @@ Echte Vercel-logs bevestigen401 expired_secret_key. Online herstel wacht op geld
 
 UX-20261204-25: zoekbalk bovenaan en compacte inklapbare receptentools gebouwd; typecheck/syntax en2 gerichte desktop/iPhone-browsertests geslaagd. Publicatiecheck volgt. Persoonlijke beoordeling open; geen eerdere cataloguscontroles herhaald. N-24 credentialblokkade ongewijzigd.
 UX-25 gepubliceerd viaPR56; productie HTTP200 nieuwe assets bevestigd. Volgende actie gebruiker: app vernieuwen en Recepten openen. Geen technische layouttaak meer open; N-24 wacht op geldige AI-sleutel.
+
+N-24 update6dec: sleutel vervangen en productie READY opnieuw gepubliceerd. Echte caption/fototests beide429; log credit_balance_exhausted. Open: eigenaar API-tegoed/billing controleren; mapping van deze code naar AI_QUOTA_EXHAUSTED; daarna echte twee AI-proeven. Geen succesvolle AI-import claimen en geen nieuwe taak aanmaken.
+N-24 na betaling: echte productiecaption en recepttekstfoto beide200 met correcte broninhoud; AI-koppeling hersteld voor deze routes. Persoonlijke telefoonproef open. Eventuele toekomstige credit_balance_exhausted foutmapping blijft gerichte afwijking; geen blokkade voor huidige imports.
