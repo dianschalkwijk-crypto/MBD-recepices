@@ -62,3 +62,4 @@ UX-25 gepubliceerd viaPR56; productie HTTP200 nieuwe assets bevestigd. Volgende 
 
 N-24 update6dec: sleutel vervangen en productie READY opnieuw gepubliceerd. Echte caption/fototests beide429; log credit_balance_exhausted. Open: eigenaar API-tegoed/billing controleren; mapping van deze code naar AI_QUOTA_EXHAUSTED; daarna echte twee AI-proeven. Geen succesvolle AI-import claimen en geen nieuwe taak aanmaken.
 N-24 na betaling: echte productiecaption en recepttekstfoto beide200 met correcte broninhoud; AI-koppeling hersteld voor deze routes. Persoonlijke telefoonproef open. Eventuele toekomstige credit_balance_exhausted foutmapping blijft gerichte afwijking; geen blokkade voor huidige imports.
+N-24 Familieoverdekook: Cloudflare403 vanuit productie bewezen. Duidelijke bronweigeringmelding gebouwd/getest; externe directe toegang nog open. Tekst/fotoinvoer en AI wel bewezen werkend. Geen toegangscontrole omzeilen, geen nieuwe registertaak.
