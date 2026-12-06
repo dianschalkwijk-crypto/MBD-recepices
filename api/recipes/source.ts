@@ -88,7 +88,7 @@ function socialAuthor(text:string){
 }
 export async function readRecipeSource(raw:string){
  const start=new URL(raw);const {response,url,html}=await fetchSafe(start);
- if(!response.ok)throw Object.assign(Error('Bron geeft geen leesbare recepttekst vrij. Voeg de caption, transcriptie of een receptfoto toe.'),{status:422,code:'SOURCE_UNAVAILABLE'});
+ if(!response.ok){console.error('Recipe source fetch refused',{host:url.hostname,status:response.status,server:response.headers.get('server'),contentType:response.headers.get('content-type')});throw Object.assign(Error('Bron geeft geen leesbare recepttekst vrij. Voeg de caption, transcriptie of een receptfoto toe.'),{status:422,code:'SOURCE_UNAVAILABLE'});}
  const ld=parseLdRecipe(html);
  if(ld&&(ld.ingredients.length||ld.instructions.length)){const text=[ld.title,ld.ingredients.length?'Ingrediënten:\n'+ld.ingredients.join('\n'):'',ld.instructions.length?'Bereiding:\n'+ld.instructions.join('\n'):''].filter(Boolean).join('\n\n');return {sourceURL:url.toString(),sharedText:text.slice(0,60000),sourceAuthor:ld.author||null,text:text.slice(0,60000),author:ld.author||null,extraction:'recipe-jsonld'}}
  const description=meta(html,'og:description')||meta(html,'description')||meta(html,'twitter:description'),title=meta(html,'og:title')||meta(html,'twitter:title')||dec((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)||[])[1]||'');
