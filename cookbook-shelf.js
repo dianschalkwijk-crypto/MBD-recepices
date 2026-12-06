@@ -1,4 +1,4 @@
-import {recipeCorrectionDialog} from './recipe-intake-ui.js?v=2';
+import {recipeCorrectionDialog} from './recipe-intake-ui.js?v=3';
 const $=s=>document.querySelector(s),el=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n},recipes=()=>typeof state==='undefined'?[]:state.recipes;
 function session(){return window.supabase?window.supabase.createClient('https://ywsdubincfabjhvjqkot.supabase.co','sb_publishable_sIPgFRcpRiszmq8vuWLkAg_K-C0gzfF').auth.getSession():Promise.resolve({data:{session:null}})}
 async function api(method,body,mdb){const {data:{session:s}}=await session();if(!s?.access_token)throw Error('Log in via Mijn account om een bestaand recept aan te passen.');const r=await fetch('/api/app?intake=recipe'+(method==='GET'?'&mdb='+encodeURIComponent(mdb):''),{method,headers:{Authorization:'Bearer '+s.access_token,'Content-Type':'application/json'},...(body?{body:JSON.stringify({...body,syncNotion:true})}:{})});const d=await r.json();if(!r.ok)throw Error(d.error||'Aanpassen niet gelukt.');return d}
