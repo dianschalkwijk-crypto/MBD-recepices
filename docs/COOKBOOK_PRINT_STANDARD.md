@@ -6,10 +6,10 @@ Dit is een nieuwe uniforme uitvoerstandaard. Het document verklaart niet dat his
 - Kaft: MadeByDian, herkenbare titel, boeknummer, accent, aantal geselecteerde recepten, datum en versiecode. Geen nieuwe gegenereerde foto's.
 - Titels: Georgia/serif, lopende tekst: Arial/sans-serif. Binnen elke nieuwe drukuitgave identieke hiërarchie en plaatsing.
 - Inhoudsopgave: MDB-code, titel, daadwerkelijk berekend eerste paginanummer en interne link.
-- Recept: titel, vaste MDB-code, bekende porties/tijd, bestaande foto indien lokaal beschikbaar, ingrediënten, bereiding en QR naar stabiele app-/bronroute. Alleen geregistreerde gegevens; geen ontbrekende waarden verzonnen.
+- Recept: titel, vaste MDB-code, bekende porties/tijd, bestaande foto uit lokale bibliotheek of bestaande Notion-fotokoppeling indien beschikbaar, ingrediënten, bereiding en QR naar stabiele app-/bronroute. Alleen geregistreerde gegevens; geen ontbrekende waarden verzonnen.
 - Lange tekst loopt door op extra pagina's. Geen afgesneden tekst of verkleinde onleesbare lettertjes om een recept op één pagina te persen.
 - QR wordt lokaal op de server gegenereerd, niet door een externe QR-service. /r/MDB-xxxx blijft naar de actuele appversie verwijzen; bron/social staat daar aanklikbaar. Papieren tekst is een vaste kopie.
-- Versie: MBD-B<boeknummer>-<inhoudshash>; datum staat afzonderlijk. Hash omvat gekozen titel, accent, inhoud en verwijzingen, niet de latere aanmaaktijd. Bewaren als PDF via afdrukken; JSON-uitgavebestand voor exact opnieuw opbouwen. Bij terugopenen wordt de inhoudshash gecontroleerd.
+- Versie: MBD-B<boeknummer>-<inhoudshash>; datum staat afzonderlijk. Hash omvat gekozen titel, accent, inhoud en verwijzingen, niet de latere aanmaaktijd. Bewaren als PDF via afdrukken; JSON-uitgavebestand voor opnieuw opbouwen van dezelfde tekst en verwijzingen. Foto’s blijven bronlinks; voor onveranderlijke foto’s/layout is de PDF leidend. Bij terugopenen wordt de inhoudshash gecontroleerd.
 - Testrecords en tekstueel onvolledige records zijn standaard niet aangevinkt. De gebruiker kiest bewust de afdrukselectie; dit wijzigt geen goedkeuring, recept of boekrelatie.
 - Vanaf boek31 max30 reguliere recepten volgens bestaand registerbeleid. Boek30 houdt alle tips bij elkaar; geen automatische30limiet voor tips. Broninhoud die alleen in oude PDF's/tiparchief staat kan niet uit lege digitale relaties worden gereconstrueerd.
 
