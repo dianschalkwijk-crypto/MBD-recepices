@@ -20,3 +20,9 @@ Na private voorafkopie van drie boekrecords is de primaire bestaande pagina hern
 ## Open bronafhankelijk deel
 
 Historische druk-PDF's zijn niet beschikbaar gevonden. Daarom kunnen maat, kaft/rug, lettertypen en paginamapping daarvan niet worden vergeleken of vervangen. De bestaande UX-26-bronuitzondering blijft hiervoor gelden; geen dubbele taak. Lege toekomstige boeken33–40 houden hun bestaande titels tot concrete inhoud/thema's beschikbaar zijn; de titel van elke nieuwe printuitgave is zelf aanpasbaar. Geen fictieve themabesluiten of drukgoedkeuringen.
+
+## Uitgevoerd vervolg
+
+Boeken33–40 heten nu Oker editie, Petrolblauwe editie, Terracotta editie, Aubergine editie, Lichtblauwe editie, Koraal editie, Olijfgroene editie en Framboos editie, steeds met hetzelfde boeknummer. Dit zijn herkenbare nieuwe kleureditietitels, geen bewering dat een inhoudelijk thema al is vastgesteld. Alle acht waren leeg; oorspronkelijke metadata vooraf privé bewaard en oude titel in de notitie behouden. Kern/categorieën/aantallen/relaties blijven gelijk.
+
+Werkelijk printvoorbeeld boek32: MBD-B32-db9c90accf14,12 A5-pagina's,5 bestaande recepten,2 bestaande Notionfoto's. Testrecord standaard uitgesloten. Kaft visueel bekeken. QR uit de daadwerkelijke PDF teruggelezen naar /r/MDB-0853; die bestemming geeft200 met de BigMac-bowl en originele Familieoverdekook-bron. Geen persoonlijke telefoon-/papierproef fictief uitgevoerd.
