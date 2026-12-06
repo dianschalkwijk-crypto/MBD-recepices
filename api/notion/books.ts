@@ -13,9 +13,15 @@ export default async function handler(req:any,res:any){
  res.setHeader('Cache-Control','no-store, no-cache, must-revalidate');
  if(req.method!=='GET')return res.status(405).json({ok:false,error:'Method not allowed'});
  try{
+  if(req.query?.bookId){
+   const id=String(req.query.bookId);if(!/^[a-f0-9-]{32,36}$/i.test(id))return res.status(400).json({ok:false,error:'Ongeldig kookboek'});
+   let recipes:any[]=[],cursor:any;
+   do{const q=await queryDS('9573eb17-06e1-49a7-80a9-aa03755ee3d3',{page_size:100,filter:{property:'Kookboek',relation:{contains:id}},...(cursor?{start_cursor:cursor}:{})});recipes.push(...(q.results||[]).filter((p:any)=>!p.in_trash).map((p:any)=>({id:p.id,title:plain(p.properties?.Recept),mdb:plain(p.properties?.['MDB-ID']),sourceURL:p.properties?.['Oorspronkelijke bron']?.url||'',page:num(p.properties?.Pagina)})));cursor=q.has_more?q.next_cursor:undefined;if(q.has_more&&!cursor)throw Error('Boekinhoud onvolledig');}while(cursor);
+   return res.status(200).json({ok:true,recipes});
+  }
   let all:any[]=[],cursor:any;
   do{const body:any={page_size:100,sorts:[{property:'Boeknr.',direction:'ascending'}]};if(cursor)body.start_cursor=cursor;const q=await queryDS(COOKBOOK_DS,body);all=all.concat(q.results||[]);cursor=q.has_more?q.next_cursor:undefined;}while(cursor);
-  const books=all.map((p:any)=>{const rel=p.properties?.Recepten;return{id:p.id,name:plain(p.properties?.Kookboek),number:num(p.properties?.['Boeknr.']),status:sel(p.properties?.Status),storedCount:num(p.properties?.['Aantal recepten'])||0,relationVisible:Array.isArray(rel?.relation)?rel.relation.length:0,relationHasMore:!!rel?.has_more}});
+  const books=all.map((p:any)=>{const rel=p.properties?.Recepten;return{id:p.id,name:plain(p.properties?.Kookboek),number:num(p.properties?.['Boeknr.']),status:sel(p.properties?.Status),core:plain(p.properties?.Kern),notes:plain(p.properties?.Opmerking),storedCount:num(p.properties?.['Aantal recepten'])||0,relationVisible:Array.isArray(rel?.relation)?rel.relation.length:0,relationHasMore:!!rel?.has_more}});
   return res.status(200).json({ok:true,books});
  }catch(e:any){return res.status(e?.status&&e.status<500?e.status:500).json({ok:false,error:e?.message||String(e),code:e?.code||null})}
 }
