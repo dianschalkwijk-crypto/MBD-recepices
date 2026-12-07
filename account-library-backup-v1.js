@@ -13,7 +13,7 @@ async function enableDaily(){
  const remote=await remoteCopy(user),backup=makeBackup();
  if(!remote?.updated_at||remote.backup?.storage?.[LIB]!==backup.storage[LIB])return autoStatus('Bewaar eerst je huidige accountkopie met de knop hierboven en zet daarna automatisch bijwerken aan.');
  const recipes=JSON.parse(backup.storage[LIB]||'{}').recipes;if(!Array.isArray(recipes)||!recipes.length)throw Error('Geen geldige lokale recepten om automatisch te bewaren.');
- saveConfig({enabled:true,owner:user.id,revision:remote.updated_at,lastSuccess:new Date().toISOString()});
+ saveConfig({enabled:true,owner:user.id,revision:remote.updated_at,lastSuccess:remote.updated_at});
 }
 async function daily(){
  const c=config();if(busy||!c?.enabled||!due(c)||Date.now()<retryAfter||document.hidden||!navigator.onLine)return;
