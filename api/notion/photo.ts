@@ -1,3 +1,4 @@
+import {offlinePhotoSource} from '../../lib/offline-photo-source.js';
 const V='2026-03-11';
 const R='9573eb17-06e1-49a7-80a9-aa03755ee3d3';
 const DB='https://ywsdubincfabjhvjqkot.supabase.co';
@@ -148,6 +149,7 @@ export default async function handler(req:any,res:any){
   let url=first?.file?.url||first?.external?.url||'';
   if(!url){const row=await catalogCurrent(mdb),ah=row?.recipe?.ahPhotoURL;if(typeof ah==='string'){try{const u=new URL(ah);if(u.protocol==='https:'&&u.hostname==='static.ah.nl'&&!u.port&&!u.username&&!u.password)url=ah}catch{}}}
   if(!url)return res.status(404).json({message:'Geen foto opgeslagen.'});
+  if(requestUrl.searchParams.get('offlineSource')==='1'){const image=await offlinePhotoSource(url);res.setHeader('Content-Type',image.type);return res.status(200).send(image.body);}
   res.setHeader('Location',url);
   return res.status(302).end();
  }catch(e:any){
