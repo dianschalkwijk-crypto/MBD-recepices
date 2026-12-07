@@ -12,6 +12,10 @@ function makeBackup(){
  const storage={};for(const k of [LIB,...PREFS,...Object.keys(localStorage).filter(k=>k.startsWith('mbd_kitchen_'))]){const v=localStorage.getItem(k);if(v!==null)storage[k]=v}
  return {schema:'mbd-account-backup-v1',createdAt:new Date().toISOString(),storage}
 }
+function uniqueAdditions(existing,incoming){
+ const ids=new Set(existing.map(r=>String(r.id))),codes=new Set(existing.map(r=>String(r.mdb||'').toUpperCase()).filter(Boolean));
+ return incoming.filter(r=>{if(!r||!r.id)return false;const id=String(r.id),code=String(r.mdb||'').toUpperCase();if(ids.has(id)||(code&&codes.has(code)))return false;ids.add(id);if(code)codes.add(code);return true});
+}
 async function upload(){
  const user=await auth();if(!user)return;
  const backup=makeBackup(),count=(JSON.parse(backup.storage[LIB]||'{}').recipes||[]).length;
@@ -29,15 +33,14 @@ async function inspect(){
  const remote=data.backup?.storage;const from=JSON.parse(remote?.[LIB]||'{}'),rr=Array.isArray(from.recipes)?from.recipes:[];
  const local=JSON.parse(localStorage.getItem(LIB)||'{}'),lr=Array.isArray(local.recipes)?local.recipes:[];
  const IDs=new Set(lr.map(r=>String(r.id))),MDBs=new Set(lr.map(r=>String(r.mdb||'').toUpperCase()).filter(Boolean));
- const additions=rr.filter(r=>!IDs.has(String(r.id))&&(!r.mdb||!MDBs.has(String(r.mdb).toUpperCase())));
+ const additions=uniqueAdditions(lr,rr);
  const conflicts=rr.filter(r=>!IDs.has(String(r.id))&&r.mdb&&MDBs.has(String(r.mdb).toUpperCase()));
  msg('Accountkopie van '+new Date(data.updated_at).toLocaleDateString('nl-NL')+': '+rr.length+' recepten. Op dit apparaat '+lr.length+'. '+additions.length+' toe te voegen zonder nummerconflict; '+conflicts.length+' nummerconflicten blijven ter beoordeling.');
  const b=$('#mbdCloudMerge');if(!b)return;b.hidden=!additions.length;
  b.onclick=()=>{
  if(!confirm('Voeg '+additions.length+' ontbrekende accountrecepten toe aan dit apparaat? Bestaande recepten en voorkeuren blijven behouden.'))return;
  const now=JSON.parse(localStorage.getItem(LIB)||'{}');if(!Array.isArray(now.recipes)){msg('De lokale bibliotheek is niet geldig. Er is niets gewijzigd.');return}
- const ids=new Set(now.recipes.map(r=>String(r.id))),codes=new Set(now.recipes.map(r=>String(r.mdb||'').toUpperCase()).filter(Boolean));
- const safe=additions.filter(r=>!ids.has(String(r.id))&&(!r.mdb||!codes.has(String(r.mdb).toUpperCase())));
+ const safe=uniqueAdditions(now.recipes,additions);
  now.recipes.push(...safe);localStorage.setItem(LIB,JSON.stringify(now));
  if(typeof state!=='undefined'){state=now;renderAll()}
  msg(safe.length+' accountrecepten toegevoegd. Bestaande recepten, beoordelingen en voorkeuren zijn behouden. Herlaad de app indien nodig.');b.hidden=true;

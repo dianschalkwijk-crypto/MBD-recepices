@@ -9,8 +9,8 @@
    '/main-preferences-v1.js?v=38',
    '/week-select-fix-v1.js?v=38',
    '/friend-watch-v2.js?v=37',
-   '/library-phase1-v1.js?v=37',
-   '/account-library-backup-v1.js?v=37'
+   '/library-phase1-v1.js?v=38',
+   '/account-library-backup-v1.js?v=38'
   ];
   let i=0;const next=()=>{if(i>=files.length)return;load(files[i++],next)};next();
  });
