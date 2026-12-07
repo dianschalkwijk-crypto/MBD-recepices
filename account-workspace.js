@@ -20,6 +20,22 @@ const run=fn=>async()=>{try{await fn()}catch(e){say(e.message,true)}};
 $('signin').onclick=run(async()=>{const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await load()});
 $('signup').onclick=run(async()=>{const {error}=await sb.auth.signUp({email:$('email').value.trim(),password:$('password').value,options:{emailRedirectTo:location.origin+'/account.html'+location.search}});if(error)throw error;say('Account aangevraagd. Bevestig je e-mailadres als dat gevraagd wordt. Activeer daarna je persoonlijke uitnodiging.');await load()});
 $('signout').onclick=run(async()=>{const {error}=await sb.auth.signOut();if(error)throw error;user=null;await load()});
+$('change-password').onsubmit=async event=>{
+  event.preventDefault();
+  const form=event.currentTarget,button=form.querySelector('button'),status=$('password-status');
+  const password=$('new-password').value;
+  if(password!==$('confirm-password').value){status.textContent='De twee wachtwoorden verschillen.';return;}
+  button.disabled=true;
+  try{
+    const {data:{user:current},error:sessionError}=await sb.auth.getUser();
+    if(sessionError||!current){status.textContent='Open Recepten opnieuw in de browser waarin je al bent ingelogd.';return;}
+    const {error}=await sb.auth.updateUser({password});
+    if(error){status.textContent='Het nieuwe wachtwoord kon niet worden ingesteld. Je bestaande aanmelding is niet afgemeld.';return;}
+    form.reset();
+    status.textContent='Nieuw wachtwoord opgeslagen. Gebruik het ook om in Kids in te loggen.';
+  }catch{status.textContent='De verbinding is onderbroken. Probeer het opnieuw.';}
+  finally{button.disabled=false;}
+};
 $('redeem').onclick=run(async()=>{const {data,error}=await sb.rpc('redeem_access_code',{input_code:$('code').value.trim()});if(error)throw error;if(!data)throw Error('Code ongeldig, verlopen of volledig gebruikt.');say('Toegang geactiveerd. Je eigen recepten staan klaar.');await load()});
 $('save').onclick=run(async()=>{if(!user||!active)throw Error('Log in met een actief account.');const title=$('title').value.trim(),ingredients=$('ingredients').value.split('\n').map(x=>x.trim()).filter(Boolean),instructions=$('steps').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!title||!ingredients.length||!instructions.length)throw Error('Vul titel, ingrediënten en bereiding in.');const source=$('sourceurl').value.trim(),image=$('photo').value.trim();if(source&&!/^https?:\/\//i.test(source)||image&&!/^https?:\/\//i.test(image))throw Error('Gebruik een volledige http- of https-link.');const {error}=await sb.from('recipes').insert({owner_id:user.id,title,ingredients,instructions,image_url:image||null,source_kind:$('sourcekind').value,source_url:source||null});if(error)throw error;say('Je eigen recept is opgeslagen. Andere gebruikers zien dit pas als jij het deelt. Dian kan het als beheerder bekijken.');$('title').value='';$('ingredients').value='';$('steps').value='';await refresh()});
 $('dashboard').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{
