@@ -1,0 +1,20 @@
+import {test,expect} from '@playwright/test';
+import {PNG} from 'pngjs';
+const png=new PNG({width:1400,height:1000});for(let i=0;i<png.data.length;i+=4){png.data[i]=80;png.data[i+1]=160;png.data[i+2]=60;png.data[i+3]=255}const picture=PNG.sync.write(png);
+test.use({serviceWorkers:'allow'});
+test('compact public photo survives offline restart, remains small and can be removed without recipe loss',async({page,context})=>{
+ let sourceReads=0;
+ await page.route('https://**/*',r=>r.fulfill({contentType:'text/javascript',body:'[]'}));
+ await page.route('**/api/**',r=>{if(r.request().url().includes('/notion/photo?')){if(r.request().url().includes('offlineSource=1'))sourceReads++;if(r.request().url().includes('MDB-9997'))return r.fulfill({status:404,json:{message:'Geen foto'}});return r.fulfill({contentType:'image/png',body:picture})}return r.fulfill({json:{ok:true,items:[],recipes:[]}})});
+ await page.goto('/?kitchenTest=1');await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ await page.evaluate(()=>{state.recipes=[{id:'one',mdb:'MDB-9998',title:'Groene soep',ingredients:'200 g courgette',steps:'Kook.',favourite:true},{id:'missing',mdb:'MDB-9997',title:'Geen foto',ingredients:'1 appel',steps:'Snijd.'},{id:'private',mdb:'MDB-9999',privateRecipe:true,title:'Privé',ingredients:'1 appel',steps:'Snijd.'}];localStorage.setItem('madebydian-recipes-filled-copy-v0.5',JSON.stringify(state));renderAll();showRecipeDetails('one')});
+ await expect.poll(()=>page.evaluate(async()=>window.MBDOfflinePhotos&&(await MBDOfflinePhotos.stats()).count)).toBe(1);
+ const result=await page.evaluate(async()=>{const r=await (await caches.open('mbd-compact-photos-v1')).match(new URL('/__offline_recipe_photo__/MDB-9998',location.origin));const blob=await r.blob(),bitmap=await createImageBitmap(blob);const output={bytes:blob.size,type:blob.type,width:bitmap.width,height:bitmap.height};bitmap.close();return output});expect(result.type).toBe('image/jpeg');expect(result.bytes).toBeLessThanOrEqual(200*1024);expect(result.width).toBeLessThanOrEqual(960);
+ expect(await page.evaluate(()=>MBDOfflinePhotos.save('MDB-9999'))).toMatchObject({saved:false});
+ await page.locator('#closeRecipeModal').click();await page.locator('[data-target=settings]').click();await page.getByRole('button',{name:'Download compacte foto’s',exact:true}).click();await expect(page.locator('#mbdOfflinePhotoStatus')).toContainText('1 niet beschikbaar in deze beurt.');
+ await context.setOffline(true);await page.close();page=await context.newPage();await page.goto('/?kitchenTest=1');await page.evaluate(()=>showRecipeDetails('one'));
+ await expect(page.locator('#mbd-detail-photo')).toHaveAttribute('data-offline-compact','1');expect(await page.locator('#mbd-detail-photo').evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+ expect(sourceReads).toBe(2);
+ await context.setOffline(false);await page.locator('#closeRecipeModal').click();await page.locator('[data-target=settings]').click();page.on('dialog',d=>d.accept());await page.getByRole('button',{name:'Wis alleen offlinefoto’s',exact:true}).click();await expect.poll(()=>page.evaluate(async()=>(await MBDOfflinePhotos.stats()).count)).toBe(0);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('madebydian-recipes-filled-copy-v0.5')).recipes.find(r=>r.id==='one').favourite)).toBe(true);
+});
