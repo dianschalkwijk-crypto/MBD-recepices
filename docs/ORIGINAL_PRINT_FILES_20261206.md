@@ -21,3 +21,9 @@ De nieuwe v1.0-proef gebruikte Georgia/Arial en een lijnkaft en week dus visueel
 ## Grenzen
 
 Niet verklaren dat alle19boeken visueel identiek gecontroleerd zijn:2stijlsteekproeven + bestaand afdrukoverzicht. Latere23–30-PDF's zijn in het Library-bronregister bevestigd; directe bestanden daarvan nog niet alle toegankelijk gevonden. Geen herupload vragen voor de nu teruggevonden19set. Eerdere geverifieerde receptgoedkeuringen niet herhalen.
+
+## Gerichte vervolgstap 8 december 2026 · boeken23–30
+
+Bestaande bronpagina https://app.notion.com/p/3d6486648ea98157bb14c8d39c5f5755 gericht gelezen op de nog open Library-bestanden. Register noemt MadeByDian_Kookboek_23.pdf en definitieve PDFs24/25/26/27/29/30. De aanvankelijke tekst ‘Boek28 niet definitief gevonden’ wordt op dezelfde pagina expliciet opgevolgd door29september2026: MadeByDian_Kookboek_28_DEFINITIEF.pdf aangemaakt/inLibrary,44bronrecepten,A5,62pagina's. Dit is historisch registerbewijs, geen nieuwe download-/rendercontrole. Geen oude ontbrekendstatus28 als actueel herhalen.
+
+Dropbox-bestandsnaamzoekopdrachten MadeByDian Library / MadeByDian23 / Kookboek en beperkte maplisting Kookboeken&print (has_morefalse) leveren geen directe23–30-bestanden op. Zoeken opMadeByDian leverde oudere bestanden; die niet opnieuw geopend/gecontroleerd. Dit bewijst uitsluitend nietgevonden via deze verbonden zoek-/maproute, niet algemene afwezigheid. Geen links verzinnen of oude19set opnieuw uploaden/keuren. ChatGPT Library-bestanden hebben in deze bronpagina geen downloadbare bestandsreferenties; direct bronherstel blijft geblokkeerd zonder zo'n bereikbare referentie. Geen tweede export-/registertaak aangemaakt.
