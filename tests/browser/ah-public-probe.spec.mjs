@@ -1,0 +1,5 @@
+import {test,expect} from '@playwright/test';
+test('AH probe exposes only three demo ingredients anonymously without script execution or login',async({browser})=>{
+ const context=await browser.newContext({javaScriptEnabled:false,serviceWorkers:'allow'});
+ try{const p=await context.newPage();const response=await p.goto('/ah-import-proef.html');expect(response.status()).toBe(200);expect(new URL(p.url()).pathname).toBe('/ah-import-proef.html');await expect(p.locator('main')).toContainText('drie voorbeeldproducten');const schema=JSON.parse(await p.locator('script[type="application/ld+json"]').textContent());expect(schema['@type']).toBe('Recipe');expect(schema.recipeIngredient).toHaveLength(3);expect(schema.url).toBe('https://madebydian-recipes-dian.vercel.app/ah-import-proef.html');expect(await p.locator('script[src]').count()).toBe(0);expect(await p.locator('input').count()).toBe(0);expect(JSON.stringify(schema)).not.toMatch(/token|_vercel_share|owner_id|auth/i)}finally{await context.close()}
+});

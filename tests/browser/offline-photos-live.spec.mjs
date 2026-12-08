@@ -1,0 +1,22 @@
+import {test,expect} from '@playwright/test';
+test.use({serviceWorkers:'allow'});
+test('live photo is compacted, survives worker update and opens cold offline',async({page,context})=>{
+ test.skip(process.env.MBD_LIVE_PHOTO_TEST!=='1','Explicit opt-in: one public live photo, isolated local state, no server writes.');
+ await context.route('**/api/**',route=>{const r=route.request(),u=new URL(r.url());if(r.method()!=='GET')return route.abort();if(u.pathname==='/api/notion/photo')return route.continue();return route.fulfill({json:{ok:true,items:[],recipes:[]}})});
+ await context.route('**/rest/v1/mbd_catalog**',r=>r.fulfill({json:[]}));
+ await page.goto('/?kitchenTest=1');await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ const sourceResponse=page.waitForResponse(r=>r.url().includes('offlineSource=1'),{timeout:30000});
+ await page.evaluate(()=>{state.recipes=[{id:'live-photo-fixture',mdb:'MDB-0853',title:'Live fototechniekproef',ingredients:'Lokale testtekst, geen serverrecept.',steps:'Alleen geïsoleerde browserproef.',favourite:true}];localStorage.setItem('madebydian-recipes-filled-copy-v0.5',JSON.stringify(state));renderAll();showRecipeDetails('live-photo-fixture')});
+ const source=await sourceResponse;expect(source.status()).toBe(200);const originalBytes=(await source.body()).length;
+ await expect.poll(()=>page.evaluate(async()=>window.MBDOfflinePhotos&&(await MBDOfflinePhotos.stats()).count),{timeout:30000}).toBe(1);
+ const compact=await page.evaluate(async()=>{const r=await(await caches.open('mbd-compact-photos-v1')).match(new URL('/__offline_recipe_photo__/MDB-0853',location.origin));const blob=await r.blob(),bitmap=await createImageBitmap(blob);const out={bytes:blob.size,type:blob.type,width:bitmap.width,height:bitmap.height};bitmap.close();return out});
+ expect(compact.bytes).toBeLessThanOrEqual(200*1024);expect(Math.max(compact.width,compact.height)).toBeLessThanOrEqual(960);expect(compact.type).toBe('image/jpeg');
+ await page.evaluate(async()=>{await navigator.serviceWorker.register('/service-worker.js?photo-retention-check=1');await navigator.serviceWorker.ready});
+ await page.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL.includes('photo-retention-check=1'),{timeout:30000});
+ expect(await page.evaluate(async()=>(await MBDOfflinePhotos.stats()).count)).toBe(1);
+ await page.close();await context.setOffline(true);page=await context.newPage();const cdp=await context.newCDPSession(page);await cdp.send('Network.enable');await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});
+ await page.goto('/?kitchenTest=1');await page.evaluate(()=>showRecipeDetails('live-photo-fixture'));
+ await expect(page.locator('#mbd-detail-photo')).toHaveAttribute('data-offline-compact','1');await expect.poll(()=>page.locator('#mbd-detail-photo').evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('madebydian-recipes-filled-copy-v0.5')).recipes.find(r=>r.id==='live-photo-fixture').favourite)).toBe(true);
+ console.log(JSON.stringify({livePhoto:'MDB-0853',originalBytes,compact,updateRetained:true,coldOffline:true}));
+});
