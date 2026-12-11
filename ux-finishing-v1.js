@@ -213,6 +213,7 @@ const searchSynonyms=[
 const searchNorm=s=>String(s||"").toLocaleLowerCase("nl").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
 function searchVariants(t){const n=searchNorm(t);const group=searchSynonyms.find(g=>g.includes(n));return group||[n]}
 function smartRecipeMatch(r,query){
+ const ids=globalThis.MBDRecipeStructure?.numbers(query);if(ids)return ids.includes(MBDRecipeStructure.number(r?.mdb));
  const words=searchNorm(query).split(/\s+/).filter(Boolean);if(!words.length)return true;
  const hay=searchNorm([r?.mdb,r?.title,r?.originalTitle,r?.category,r?.cuisine,r?.ingredients,r?.steps,r?.book,r?.bookPage,(r?.collections||[]).join(" ")].filter(Boolean).join(" "));
  return words.every(w=>searchVariants(w).some(v=>hay.includes(v)));

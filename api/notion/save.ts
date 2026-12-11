@@ -122,7 +122,7 @@ async function readAllBooks(){let all:any[]=[],cursor:string|undefined;do{const 
 
 export async function activeBook(){
   const all=await readAllBooks(),nextNumber=Math.max(FIRST_NEW_BOOK-1,...all.map((p:any)=>num(p.properties?.['Boeknr.'])||0))+1;
-  const active=all.filter((p:any)=>p.properties?.Status?.select?.name==='Actief'&&!/^AH\s*[–-]\s*Allerhande\s*[·-]\s*Deel\s+[1-9]\d*$/i.test(plain(p.properties?.Kookboek))).sort((a:any,b:any)=>(num(b.properties?.['Boeknr.'])||0)-(num(a.properties?.['Boeknr.'])||0));
+  const active=all.filter((p:any)=>p.properties?.Status?.select?.name==='Actief'&&!plain(p.properties?.Kern)&&!/^AH\s*[–-]\s*Allerhande\s*[·-]\s*Deel\s+[1-9]\d*$/i.test(plain(p.properties?.Kookboek))).sort((a:any,b:any)=>(num(b.properties?.['Boeknr.'])||0)-(num(a.properties?.['Boeknr.'])||0));
   if(!active.length)return{createNumber:nextNumber};
   const highest=num(active[0].properties?.['Boeknr.'])||FIRST_NEW_BOOK,candidates=active.filter((p:any)=>(num(p.properties?.['Boeknr.'])||FIRST_NEW_BOOK)===highest);
   const counted=await Promise.all(candidates.map(async(p:any)=>({p,count:await bookCount(p.id)})));counted.sort((a,b)=>b.count-a.count);const {p,count}=counted[0];
@@ -134,6 +134,18 @@ export async function materializeBook(plan:any){
   if(!plan.createNumber)return plan;
   if(plan.closeId)await notion('/pages/'+plan.closeId,{method:'PATCH',body:JSON.stringify({properties:{'Status':{select:{name:'Vol / gereed'}},'Aantal recepten':{number:plan.count}}})});
   return createBook(plan.createNumber);
+}
+export async function dishBook(dishType:string){
+ const requestId=crypto.randomUUID();
+ const all=await readAllBooks(),norm=(s:string)=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^boek\s+\d+\s*[·:–-]\s*/i,'').trim();
+ const existing=all.find((p:any)=>norm(plain(p.properties?.Kern))===norm(dishType)||norm(plain(p.properties?.Kookboek))===norm(dishType));
+ const minimum=Math.max(41,...all.map((p:any)=>num(p.properties?.['Boeknr.'])||0))+1;
+ const call=async(extra:any={})=>{const response=await fetch(DB+'/rest/v1/rpc/mbd_dish_book_v2',{method:'POST',headers:{apikey:PUB,'Content-Type':'application/json'},body:JSON.stringify({p_secret:process.env.MBD_SUPABASE_WRITE_SECRET?.trim(),p_type:dishType,p_lease:requestId,p_minimum_number:minimum,...(existing?{p_existing_number:num(existing.properties?.['Boeknr.']),p_notion_id:existing.id}:{}),...extra})});if(!response.ok)throw Error('Kookboekindeling kon niet veilig worden vastgelegd');return response.json()};
+ let b=await call();if(b.notion_id)return{id:b.notion_id,name:'Boek '+b.book_number+' · '+b.dish_type,number:b.book_number,count:await bookCount(b.notion_id)};
+ if(b.lease!==requestId)throw Error('Dit soort gerecht krijgt al een kookboek. Probeer later opnieuw; je concept blijft behouden.');
+ let page=all.find((p:any)=>plain(p.properties?.Kern).toLowerCase()===dishType.toLowerCase()&&num(p.properties?.['Boeknr.'])===b.book_number);
+ if(!page)page=await notion('/pages',{method:'POST',body:JSON.stringify({parent:{type:'data_source_id',data_source_id:B},properties:{Kookboek:{title:tt('Boek '+b.book_number+' · '+dishType)},'Boeknr.':{number:b.book_number},Kern:{rich_text:rt(dishType)},Status:{select:{name:'Actief'}},'Aantal recepten':{number:0}}})});
+ b=await call({p_notion_id:page.id});return{id:b.notion_id,name:'Boek '+b.book_number+' · '+b.dish_type,number:b.book_number,count:await bookCount(b.notion_id)};
 }
 async function supabaseWrite(mdb:string,recipe:any){
   const secret=process.env.MBD_SUPABASE_WRITE_SECRET&&process.env.MBD_SUPABASE_WRITE_SECRET.trim();
@@ -191,10 +203,12 @@ export default async function handler(req:any,res:any){
     const sourceKind=allowedKinds.has(String(extra.sourceKind||''))?String(extra.sourceKind):'Social / link';
     const sourceAuthor=safeText(extra.sourceAuthor||author,500);
     const method=safeText(extra.method,120);
-    const category=safeText(extra.category,200);
+    const dishType=safeText(extra.dishType||(extra.category!=='Overig'?extra.category:''),200);
+    const mealMoment=safeText(extra.mealMoment,100),cuisine=safeText(extra.cuisine,200);
+    const category=dishType||safeText(extra.category,200);
     const mainIngredient=safeText(extra.mainIngredient,300);
     const portions=safeText(extra.portions,100);
-    const sourceNotes=safeText(extra.sourceNotes,2000);
+    const sourceNotes=safeText(extra.sourceNotes,30000);
     const bookPageRaw=safeText(extra.bookPage,30);
     const bookPage=/^\d+(?:\s*[-–,]\s*\d+)*$/.test(bookPageRaw)?bookPageRaw:'';
     const sourcePlatform=sourceURL?platform(sourceURL):(sourceKind==='Social / link'?'':sourceKind);
@@ -212,7 +226,7 @@ export default async function handler(req:any,res:any){
     const duplicate=findDuplicate(await readCatalog(),{title,ingredients,steps,sourceURL});
     if(duplicate)return res.status(409).json({ok:false,code:'duplicate_recipe',mdb:duplicate.mdb,
       notionURL:duplicate.recipe.notionURL||'',error:'Dit recept bestaat al als '+duplicate.mdb+'. Er is geen nieuw nummer aangemaakt.'});
-    const bookPlan=await activeBook();
+    const bookPlan=dishType?await dishBook(dishType):await activeBook();
     const claim=await reserveMDB({title,ingredients,steps,sourceURL});
     const mdb=claim.mdb;
     if(claim.status!=='claimed')return res.status(409).json({ok:false,code:claim.status==='stored'?'duplicate_recipe':'save_in_progress',mdb,
@@ -232,6 +246,10 @@ export default async function handler(req:any,res:any){
     };
     if(sourceURL){props['Oorspronkelijke bron']={url:sourceURL};props['Inhoudsbron']={url:sourceURL}}
     if(sourcePlatform)props['Bronplatform']={rich_text:rt(sourcePlatform)};
+    if(sourceAuthor)props['Bronmaker']={rich_text:rt(sourceAuthor)};
+    if(sourceNotes)props['Opmerkingen']={rich_text:rt(sourceNotes)};
+    if(mealMoment)props['Eetmoment']={rich_text:rt(mealMoment)};
+    if(cuisine)props['Keuken']={rich_text:rt(cuisine)};
     if(category)props['Categorie']={rich_text:rt(category)};
     if(portions)props['Porties']={rich_text:rt(portions)};
     if(bookPage&&/^\d+$/.test(bookPage))props['Pagina']={number:Number(bookPage)};
@@ -244,8 +262,8 @@ export default async function handler(req:any,res:any){
     const recipe={
       id:mdb,mdb,title,originalTitle:title,author:sourceAuthor||author,ingredients,steps,
       sourceURL,contentURL:sourceURL,notionURL,
-      sourceKind,sourceAuthor,platform:sourcePlatform,method,category,cuisine:'',mainIngredient,
-      book:(sourceKind==='Kookboek'&&sourceAuthor)?sourceAuthor:book.name,bookNo:sourceKind==='Kookboek'?null:book.number,bookPage,sourceNotes,notionBook:book.name,notionBookNo:book.number,
+      sourceKind,sourceAuthor,platform:sourcePlatform,method,category,dishType,mealMoment,cuisine,mainIngredient,...(dishType?{classificationVersion:'dish-type-v1',notionBookId:book.id}:{}),
+      book:(!dishType&&sourceKind==='Kookboek'&&sourceAuthor)?sourceAuthor:book.name,bookNo:!dishType&&sourceKind==='Kookboek'?null:book.number,bookPage,sourceNotes,notionBook:book.name,notionBookNo:book.number,
       portions,time:'',collections,warnings,seeded:false,
       contentSynced:!!(ingredients&&steps),hasPhoto:false,createdAt:new Date().toISOString(),
       ...(extra.importReview?.confirmed===true?{importAudit:{reviewedByUser:true,method:extra.importReview.mode==='local'?'local':'ai',sourceCompleteness:safeText(extra.importReview.sourceCompleteness,30),at:new Date().toISOString()}}:{}),

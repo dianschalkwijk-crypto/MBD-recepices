@@ -194,6 +194,7 @@
         collections:typeof selectedCollections!=="undefined"?[...selectedCollections]:[],
         warnings:currentDraft.warnings||[],
         extra:{
+          dishType:$("#reviewDishType")?.value||"",mealMoment:$("#reviewMealMoment")?.value||"",cuisine:$("#reviewCuisine")?.value||"",sourceNotes:$("#reviewNotes")?.value||"",
           sourceKind:currentDraft.sourceKind||sourceKindFromUrl(sourceURL),
           sourceAuthor:author,
           method:currentDraft.method||"",
@@ -241,8 +242,7 @@
             sourceURL,
             contentURL:sourceURL,
             notionURL,
-            category:currentDraft?.category||"",
-            cuisine:"",
+            dishType:$("#reviewDishType")?.value||"",mealMoment:$("#reviewMealMoment")?.value||"",cuisine:$("#reviewCuisine")?.value||"",sourceNotes:$("#reviewNotes")?.value||"",category:$("#reviewDishType")?.value||currentDraft?.category||"",
             portions,
             time:"",
             book:bookName,

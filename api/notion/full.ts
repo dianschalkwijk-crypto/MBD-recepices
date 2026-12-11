@@ -33,7 +33,7 @@ export default async function handler(req:any,res:any){
     return res.status(200).json({ok:true,duplicateCount:pages.length,recipe:{
       id:mdb,mdb,title,originalTitle:read(q['Recept'])||title,ingredients,steps,
       sourceURL,sourcePlatform:read(q['Bronplatform']),originalSourceRef:sourceURL,
-      contentSourceURL,notionURL:p.url||'',category:read(q['Categorie']),
+      contentSourceURL,notionURL:p.url||'',category:read(q['Categorie']),dishType:read(q['Categorie']),mealMoment:read(q['Eetmoment']),sourceAuthor:read(q['Bronmaker']),sourceNotes:read(q['Opmerkingen']),cuisine:read(q['Keuken']),
       portions:read(q['Porties']),time:read(q['Tijd']),
       photoURL:files.length?('/api/notion/photo?mdb='+encodeURIComponent(mdb)):'',
       hasPhoto:files.length>0,contentSynced:!!(ingredients&&steps)

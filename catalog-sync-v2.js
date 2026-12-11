@@ -5,7 +5,7 @@ function loadPreferenceIntegration(){
  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadPreferenceIntegration,{once:true});return}
  try{
   if(window.__mbdAllergyIntegrated||document.querySelector('script[data-mbd-preferences]'))return;
-  const s=document.createElement('script');s.src='/allergy-integration-v2.js?v=58';s.dataset.mbdPreferences='1';
+  const s=document.createElement('script');s.src='/allergy-integration-v2.js?v=59';s.dataset.mbdPreferences='1';
   s.onerror=()=>console.warn('Allergie/eetvoorkeur-integratie kon niet worden geladen');
   document.head.appendChild(s);
  }catch(e){console.warn('Voorkeur-integratie',e)}
@@ -45,7 +45,7 @@ try {
  preSyncState=JSON.parse(JSON.stringify(state));
  if(!preSyncState||!Array.isArray(preSyncState.recipes))throw Error('snapshot verification failed');
 }catch(e){tell('Synchronisatie gestopt: veilige tijdelijke back-up niet mogelijk ('+e.message+').',true);return}
-window.MBDCatalogTotal=server.length;if(window.MBDCatalogReconcile)window.MBDCatalogSummary=MBDCatalogReconcile.summary(server);let add=0,fill=0,repair=0,changed=false;const serverIds=new Set(server.map(x=>String(x.mdb||'').toUpperCase()));
+window.MBDCatalogLocalBefore=state.recipes.length;window.MBDCatalogTotal=server.length;if(window.MBDCatalogReconcile)window.MBDCatalogSummary=MBDCatalogReconcile.summary(server);let add=0,fill=0,repair=0,changed=false;const serverIds=new Set(server.map(x=>String(x.mdb||'').toUpperCase()));
 
 // Quarantined catalog rows are preserved but must not pollute the visible recipe library.
 // Only move a local copy when its core content still exactly matches the quarantined server row.
@@ -72,6 +72,7 @@ const id=String(r.mdb||'').toUpperCase();if(!/^MDB-\d{4,}$/.test(id)||!present(r
 const old=by.get(id);
 if(old){
  let c=false,seedRepair=false;
+ if(r.classificationVersion&&r.classificationVersion!==old.classificationVersion){for(const k of ['dishType','mealMoment','category','cuisine','book','bookNo','notionBook','notionBookNo','notionBookId','classificationVersion'])if(k in r)old[k]=r[k];c=true;}
  if(window.MBDCatalogReconcile){const fresh=MBDCatalogReconcile.reconcile(old,r);if(fresh.changed){Object.assign(old,fresh.recipe);c=true;}if(fresh.conflicts.length)console.warn('Lokale receptwijziging behouden; online correctie controleren',id,fresh.conflicts.join(', '));}
 
  if(window.MBDRecipeReview){const reviewed=MBDRecipeReview.apply(old,r);if(reviewed.changed)c=true;}
