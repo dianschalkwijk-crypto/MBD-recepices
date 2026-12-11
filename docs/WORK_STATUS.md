@@ -728,3 +728,82 @@ Nieuweconcrete diagnose oudeproefURL: geautoriseerdeVercelwebfetch HTTP200 metRe
 Concreetherstel voorbereid: statische openbare /ah-import-proef.html met exactbestaandedemoLines/RecipeJSONLD/3voorbeeldproducten, zichtbaretestmelding, geen gebruikersdata/tokens/cookies/login/JavaScript. Privéexport-GET/POSTproductie503guard/onbewezenimportknoppen ongewijzigd. Dit is een publieke technischebronproef, geen publicatie van automatischeAH-import. Bestandsnaam ah-import-proef.html, bronlib/shopping-export.js+demoLines, SHA256cc58f16851ef4777068a1b0ae24d474ff725769e5760fd154f7508d14b42adde, repo-root; geplande permanenteURL https://madebydian-recipes-dian.vercel.app/ah-import-proef.html. Geen nieuwe recepten/boeknummers of persoonlijke lijstmutaties.
 
 Twee nieuwebrowserchecks desktop/iPhone metJavaScriptuit (status/directepad/3ingrediënten/canonical/geeninvoer/externeJS/credentials). Eerste poging had geen lokale testserver (ERR_CONNECTION_REFUSED); herstart via bestaandePlaywrightwebServer. Uitkomst/publicatie volgt. Geheleboodschappenoverdracht blijft onbewezen totwerkelijkeAHacceptatie; geen verplichte herhaalde gebruikerproef van oudepreviewlink.
+
+## Receptstructuur en Sushi & Poké Bowl · 11 december 2026
+
+Op expliciet verzoek alleen gewijzigde import-/recept-/zoek-/kookboekfuncties gecontroleerd; geen herkeuring van goedgekeurde foto's/recepten. AH-bulk geparkeerd volgens gebruiker, mail/agenda hoort bij Life en is hier niet uitgevoerd.
+
+Daadwerkelijke gegevenswijziging: boek 42 · Sushi & Poké Bowl (Notion 43348664-8ea9-819c-83ea-e05895c773fe), 22 unieke gerechten MDB0122,0188,0195,0216,0226,0247,0284,0323,0324,0325,0326,0328,0337,0374,0420,0441,0515,0520,0539,0679,0856,0857. Gerichte titel/typezoekopdracht op sushi/poké/onigiri/maki/nigiri/sashimi/chirashi/gimbap/kimbap vond geen extra kandidaten. Historische boekrelaties en collecties behouden, nieuwe relatie toegevoegd. 857 eetmoment Amuse; oorspronkelijke caption bewaard, expliciete ingrediënten/stappen/verhaal gescheiden, geen ontbrekende hoeveelheden verzonnen. 856 type Sushi & Poké Bowl, eetmoment Voorgerecht op basis van bestaande titel. Beide centrale bronnen (Notion en mbd_catalog) bijgewerkt en boekrelatie via live bestaande API teruggelezen:22.
+
+Gerichte back-up vóór mutatie: private RLS-tabel public.mbd_structure_backup_20261211 met22 oorspronkelijke catalogusrecords; /workspace/scratch/recipe-structure-20261211/catalog-before.json SHA256 d85781bc61b8b6eb7995d7417044bb7497f82da88ee0163162924a500be3c22d; notion-before.json cb8ef916b2b647ec7dc8a5b5a4f3961a22ec1f67f62efd6823c72e8af606b0c2; books-before.json 1f1fb273aac14d3dc9ab38ac6d9ad7ffa565ef00c537ea37555856510340d0e9. Uitgevoerde patch catalog-patches.json ce60056b33a90bca7e490ef587974e342f74239d766818490c7659e1cb4d7fbe; boek-readback book42-readback.json 3f909083c3fbad95eb7f14dc0f083df4f190887398d8cc9bde257ec51fd2c15c; codeback-up vóór release pre-release.bundle bb4502d76b306255dc6666c9945f057c6a5e7a61c21180e52908eda522393735. Alle bestanden daadwerkelijk aanwezig onder bovengenoemde map, geen tijdelijke downloadlinks als archief. Catalogus totaal854 ongewijzigd; laatste accountkopie851 van7dec,5 apart gehouden dubbels. Geen aantallen gelijkgetrokken/records verwijderd. Fysieke iPhone-opslag niet toegankelijk; geen persoonlijke lokale telling geclaimd. SQL readback22/22 behoud collections/sourceURL/hasPhoto/photoURL/rating.
+
+Implementatie: aparte soort/eetmoment/keuken/maker/verhaal; lokaal opnieuw uitlezen, bevestiging altijd bewust; iPhone tekstselectie; uniforme compacte kaarten met Meer opties; meerdere MDB-nummers als OR met bestaande tekstzoekfunctie; responsive vergelijking van bestaande informatie en expliciete tekstuele verschillen. Allergieën onderaan en standaard dicht, alle filters behouden. Nieuwe soort gebruikt bestaand passend boek of reserveert volgend nummer atomair, Notion-paginering en maximum meegenomen, lease en herstel bij onderbreking. mbd_dish_book_v2 secretcontrole; tabel alleen veilige publieke kolommen leesbaar. Versievelden plus database-trigger beschermen tegen oude sync die nieuwe indeling of gescheiden857tekst terugdraait; echte transactieproef met oude gegevens uitgevoerd en teruggedraaid. Geen testrecept aangemaakt. Geen nieuwe AI-dienst; bestaande AI-schema's uitgebreid, onbekende informatie blijft leeg.
+
+Validatie:40 gerichte domein/APIchecks,6 browserchecks desktop/iPhone-formaat (323/441 vergelijken,856/857 compact, allergieonderaan, opnieuwuitlezen onbevestigd, fotovelden apart), relevante bestaande8 browserchecks en6 opslaan/importchecks uit voorgaande runs geslaagd; typecheck/syntax/diffcheck geslaagd. Browser-API's in lokale proeven gemockt; geen fysieke Safari-proef en geen externe AI-providerrespons geclaimd. Serviceworker0.14.39 en versienummers bijgewerkt. Publicatie en echte productiecontrole volgen hieronder.
+
+Bestandsregister release11dec: onderstaande bestaande/nieuwe bronbestanden bevinden zich in /workspace/MBD-save-atomic (alias gelijk aan bestandsnaam), rol appbron/test/migratie, versie gitfeature recipe-structure-20261211; geen beeldbestanden vervangen. WORK_STATUS zelf is het veranderlijke bewijsregister.
+
+`migrations/20261211_existing_dish_books.sql` SHA256 `6f7e3661f2b32779a253fac09e8a523732a6e5727b133497a2315f4925dbb283`
+
+`migrations/20261211_recipe_structure.sql` SHA256 `1ce273284288801f6f976d5e6c8bcacf78dc72460cdc84e731a4f433ba3509da`
+
+`migrations/20261211_recipe_structure_guard.sql` SHA256 `08297162a7f2f33221ea51c354729b871cb331da4d39ce813f77451e0e39f76b`
+
+`recipe-structure-core.js` SHA256 `2ca671bfac88544b8d64074b62b23b077b70e4fb59512f301307fd388dee87c9`
+
+`recipe-structure-ui.js` SHA256 `5ae45904d34d8d16797d1fe8c85acec9efe7143f5824ca850a890fef7467d74d`
+
+`tests/browser/recipe-structure-live.spec.mjs` SHA256 `51529cad5f9300931c067b948caa923d69edffafb90379918d258dfe0650874f`
+
+`tests/browser/recipe-structure.spec.mjs` SHA256 `406120a51eb7ebe5fc3d6e6ed1b49385545d7c87b68f1d59cbdf1cc9d331c336`
+
+`tests/dish-book.test.mjs` SHA256 `c8668db229b4167d1411fda98c6b57c208fc49b31977361d9d533dae0658b871`
+
+`tests/fixtures/recipe-structure.json` SHA256 `0b30f28dad5248b859a148befa6f5a54973877fdcae688dc447963be3b40450f`
+
+`tests/recipe-structure.test.mjs` SHA256 `39e6d7125931281062bb2f4a8f53ad025b96595d582e7b1bf5f1e6b8a1146d0d`
+
+`allergy-integration-v2.js` SHA256 `7034a9e098eea0d5bd8d8fac0113eede93a0580119186267d4e9dc5909908a8f`
+
+`api/app.ts` SHA256 `4e0262cbad89c61a5adb9e47d5fbfdd299766c450321e2c9f5596905f1332d05`
+
+`api/notion/full.ts` SHA256 `22537deb882b025a3ad427db532e1a31cf230873da6fc36f76654c36da7924c6`
+
+`api/notion/save.ts` SHA256 `df4c65426db01fb242e6af55ca17215600e62cf1304d5035336a8f3168470d8d`
+
+`api/recipes/import.ts` SHA256 `4131c284b147fac194b221885630a6d8814e118834ad27cd9a66b1c73d01e1b1`
+
+`api/recipes/recognize-photo.ts` SHA256 `2dac8646e042e8962536cbd3667b909f7baf5f4f424f508c00a2e738423f6075`
+
+`catalog-reconcile-core.js` SHA256 `1228eb9e032480b09574dcf25a85e16529a6d0c50914bad69f8fc67655d782eb`
+
+`catalog-sync-v2.js` SHA256 `022542c01f648e567fcacbab8802d7765cd55e47c5bfa65b779a55a028d1dbba`
+
+`cookbook-shelf.js` SHA256 `4cc72df0f7e19e85050fa79080a16c64b61e02dd565a9184cf83c3b2d4741f42`
+
+`index.html` SHA256 `e71aaa01803be6b11383feb399d899faf4ff60a3148128aa59c7ba66c230328e`
+
+`lib/recipe-intake-api.ts` SHA256 `4d856034ed0bd5ca6d4ef75978167a47a6edae17d8a46bca0eacbd3b3b74e195`
+
+`photo-fix-v10.js` SHA256 `b59dc98eec4849cf9869efafc87ab2f490ee854b663410fe5324bc04163eb522`
+
+`recipe-import-core.js` SHA256 `90b7af4f32452773a6ef20a58c71d85c99827ba3abb1d98b51594df3a3d9f7bc`
+
+`recipe-intake-core.js` SHA256 `1dba1e22548551fe0f6769a894a3b39366168ae9bd2124d0d0d90d1c0d88d133`
+
+`recipe-intake-ui.js` SHA256 `c372f95d9a28bbdefaf8066769e0b35db337d35e39315e5abc379cd2432706e2`
+
+`save-sync-original-v10.js` SHA256 `1d42366c0c6699b5089a4a8ed33b2bf3e8d4752eee87e49375322d27206dcff2`
+
+`save-sync-v10.js` SHA256 `3db6372ee2ff782dde363bd4ce01c12ed88029e566d490a768e3e10e9ff926cc`
+
+`scan-enhance-v1.js` SHA256 `30ee182fcf1c10fb1e2a715fca59ddb1425686965ac85044f91c8a5c0371fa40`
+
+`scan.html` SHA256 `6020ea9d30020905e1f8d29108f6ea58c5a70dc5f311b450e28eb7495e4a7ab7`
+
+`service-worker.js` SHA256 `962a6b04547d20d8d955cbc71e9c35795ebb13d4a53c15d84c06920ed96e1c8c`
+
+`tests/ai-import-recovery.test.mjs` SHA256 `31d5f10a0d924b361b8b0c91dc8de94a0a973d3fdd7a512d34f7329e38909054`
+
+`ux-finishing-v1.js` SHA256 `2a85d66c7e8dae193ac23f19a23e8d08dfe3c6d51b62965e56ad051d4f117df6`
+

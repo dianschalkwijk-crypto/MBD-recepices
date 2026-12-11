@@ -1,7 +1,7 @@
 (()=>{
 if(window.__mbdPhotoFixV10)return;window.__mbdPhotoFixV10=true;
 const $=s=>document.querySelector(s),idOf=s=>(String(s||"").match(/MDB-[0-9]{4,}/i)||[])[0]?.toUpperCase()||"";
-const categories=["Gezin","Airfryer","Borrel","Zomer","Seizoens","Lunch","Camping 1pans","Mealprep","Easy oven","Ontbijt","Vegetarisch","Aziatisch","Little Kids","Salades","Protein","Wraps","Toetjes","BBQ","Diepvries","Pasta","Overig"];
+const categories=["Gezin","Airfryer","Borrel","Zomer","Seizoens","Lunch","Camping 1pans","Mealprep","Easy oven","Ontbijt","Vegetarisch","Aziatisch","Little Kids","Salades","Protein","Wraps","Toetjes","BBQ","Diepvries","Pasta","Sushi & Poké Bowl","Overig"];
 const selected=new Set();let timer,allTerms=true;
 function recipes(){try{return typeof state!=="undefined"&&Array.isArray(state.recipes)?state.recipes:[]}catch(e){return []}}
 const norm=s=>String(s??"").toLocaleLowerCase("nl").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
@@ -69,7 +69,7 @@ const q=words.length?"":norm($("#recipeSearch")?.value||""),queryWords=q.split(/
 const cards=[...list.querySelectorAll(".recipe-card")];
 for(const card of cards){const localId=card.querySelector("[data-view]")?.getAttribute("data-view")||"";const r=byLocalId.get(String(localId))||byId.get(idOf(card.querySelector(".mdb-badge")?.textContent));const cats=[...(window.MBDTimeCore?MBDTimeCore.collections(r):(r?.collections||[])),r?.category||""].map(norm);const categoryOk=!selected.size||[...selected].some(c=>cats.includes(norm(c)));
 const hay=norm(ingredientText(r));const ingredientsOk=!words.length||(allTerms?words.every(w=>hasTerm(hay,w)):words.some(w=>hasTerm(hay,w)));
-const fullHay=norm(searchableText(r));const queryOk=!queryWords.length||queryWords.every(w=>hasTerm(fullHay,w));
+const fullHay=norm(searchableText(r));const numberQuery=globalThis.MBDRecipeStructure?.numbers(q);const queryOk=numberQuery?numberQuery.includes(MBDRecipeStructure.number(r?.mdb)):!queryWords.length||queryWords.every(w=>hasTerm(fullHay,w));
 const ok=categoryOk&&ingredientsOk&&queryOk; if(card.hidden!==!ok)card.hidden=!ok;const display=ok?"":"none";if(card.style.display!==display)card.style.display=display}
 const count=cards.filter(c=>!c.hidden).length;
 const rawIngredientMatches=words.length?all.filter(r=>allTerms?words.every(w=>hasTerm(ingredientText(r),w)):words.some(w=>hasTerm(ingredientText(r),w))).length:0;

@@ -86,7 +86,7 @@ function fill(d){
  el("ingredients").value=(d.ingredients||[]).join("\n");
  el("steps").value=(d.steps||[]).join("\n");
  el("method").value=["Airfryer","Oven","Pan","Koken"].includes(d.method)?d.method:"Overig";
- el("category").value=["Ontbijt","Lunch","Avondeten","Snack","Bijgerecht"].includes(d.category)?d.category:"Overig";
+ el("category").value=["Ontbijt","Lunch","Amuse","Voorgerecht","Diner","Avondeten","Snack","Bijgerecht"].includes(d.mealMoment||d.category)?(d.mealMoment||d.category):"Overig";if(el("dishType"))el("dishType").value=d.dishType||"";if(el("cuisine"))el("cuisine").value=d.cuisine||"";if(el("creatorNotes"))el("creatorNotes").value=d.creatorNotes||"";
  el("mainIngredient").value=d.mainIngredient||"";if(el("portions"))el("portions").value=d.portions||"";el("ack").checked=false;
  const nowLinked=el("mbdSourceUrl")?.value.trim(),current=el("kind").value;
  if(nowLinked&&["Instagram","TikTok","Facebook","Pinterest","Website","Anders"].includes(current)){}
@@ -124,7 +124,7 @@ function combine(results){
   ingredients:results.flatMap(x=>x.ingredients||[]),
   steps:results.flatMap(x=>x.steps||[]),
   method:results.find(x=>x.method&&x.method!=="Overig")?.method||"Overig",
-  category:results.find(x=>x.category&&x.category!=="Overig")?.category||"Overig",
+  dishType:results.find(x=>x.dishType)?.dishType||"",mealMoment:results.find(x=>x.mealMoment)?.mealMoment||"",cuisine:results.find(x=>x.cuisine)?.cuisine||"",creatorNotes:results.map(x=>x.creatorNotes||"").filter(Boolean).join("\n"),category:results.find(x=>x.category&&x.category!=="Overig")?.category||"Overig",
   mainIngredient:results.find(x=>x.mainIngredient)?.mainIngredient||"",
   portions:results.find(x=>x.portions)?.portions||"",
   bookPage:results.map(x=>x.bookPage).filter(Boolean).join(", "),
