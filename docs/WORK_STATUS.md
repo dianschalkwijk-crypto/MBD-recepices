@@ -819,3 +819,9 @@ Vervangt releasehash voor `recipe-structure-ui.js` (zelfde repopad,11dec,afrondi
 Vervangt releasehash voor `service-worker.js` (zelfde repopad,11dec,afronding) SHA256 `94147db4545f5bef4ffe03e2b801154a76eabc627b0197dde22afdf55933e554`.
 
 Vervangt releasehash voor `tests/browser/recipe-structure.spec.mjs` (zelfde repopad,11dec,afronding) SHA256 `db9a708f5703074b2cc0285323514d672295f22cd8e9a03020a586c11992de85`.
+
+Afronding daadwerkelijk gepubliceerd: PR73 https://github.com/dianschalkwijk-crypto/MBD-recepices/pull/73, mergec7e9914ad4e69a733de641ab097882f112a29361, productie dpl_2wYf5zsdZjHeUwvzpuiXnedSBHhS READY. NaREADY echte HTTPS200inhoudchecks rootUIv2/SW0.14.40/gewijzigdeUI geslaagd. Live boek42 opnieuw22 uniekeMDB's. Bijlage PR73 geprobeerd maar tool bleef hangen en na circa30sec beëindigd; PR72 wel succesvol gekoppeld. Geen automatischegoedkeuringsrejectie.
+
+Afwijking apart, geen herkeuring: gerichte beschikbaarheidstest van vier gevraagde receptfoto-endpoints:0323/0856/0857 HTTP200 image/jpeg,0441 HTTP404. Catalogus0441 heeft reeds hasPhoto=false en alleen dezelfde nietbeschikbare endpoint; geen bestaand beeld verwijderd of vervangend beeld gegenereerd. Ontbrekende441bronfoto blijft open. Oude accountkopie851 vs catalogus854 blijft historisch verschil; persoonlijke telefoonlokaleopslag niet gelezen. AH-route blijft op verzoek geparkeerd.
+
+Ook definitieve SW0.14.40/UIv2 productieversie: twee live browserchecks desktop/iPhoneformaat opnieuw geslaagd (6,5sec), echte actuele323/441/856/857 in geïsoleerde lokale staat, geen serverwrites. Werk voltooid behoudens expliciet bovengenoemde bron-/persoonlijke apparaatgrenzen.
