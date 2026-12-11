@@ -807,3 +807,15 @@ Bestandsregister release11dec: onderstaande bestaande/nieuwe bronbestanden bevin
 
 `ux-finishing-v1.js` SHA256 `2a85d66c7e8dae193ac23f19a23e8d08dfe3c6d51b62965e56ad051d4f117df6`
 
+
+Publicatie PR72 https://github.com/dianschalkwijk-crypto/MBD-recepices/pull/72 (bijlage gekoppeld), merge54836b8bcef1f58ee0f16409cb29aa2a234aae21. Preview dpl_97AAp7YziniHBJ6Un6rK34Ft5YmP READY, productie dpl_7PkEUUREqacCuXxXm84hX5EFBosB READY. Drie echte HTTPS200inhoudchecks voor root/SW/core geslaagd. Twee echte productiebrowserchecks desktop/iPhoneformaat met actuele publieke323/441/856/857, vergelijking/compacte kaarten/Amuse/allergieplaatsing geslaagd; geïsoleerde lokale browserstate, GET-only, geen serverwrites. Eerste NodeHTTPpoging zonder omgevingsproxy gaf ECONNREFUSED; normale proxy en TLS daarna geslaagd, geen bypass. Browser gebruikt bestaand gedocumenteerd beperkt NSSschrijfrecht. Fysieke iPhone/Safari en persoonlijke lokale telling blijven niet geclaimd.
+
+Kleine gerichte afronding: ook later door extensies toegevoegde bron-/socialcontroleknoppen gaan naar Meer opties; alleen de primaire Social en Bekijken blijven buiten. Lege Social heeft expliciete marker. Twee extra gerichte desktop/iPhone-regressies voor laat toegevoegde Broncontroleknop geslaagd. SW0.14.40/UIv2; afzonderlijke afrondingspublicatie volgt.
+
+Vervangt releasehash voor `index.html` (zelfde repopad,11dec,afronding) SHA256 `0085cc29ea3d264eec18134ebe4c38871b45a0795e83ee6664b2f6aed427dc0a`.
+
+Vervangt releasehash voor `recipe-structure-ui.js` (zelfde repopad,11dec,afronding) SHA256 `e38ef823ee6bd2a94d32ffdc81f9d761293fd28d235868465d1375da095df886`.
+
+Vervangt releasehash voor `service-worker.js` (zelfde repopad,11dec,afronding) SHA256 `94147db4545f5bef4ffe03e2b801154a76eabc627b0197dde22afdf55933e554`.
+
+Vervangt releasehash voor `tests/browser/recipe-structure.spec.mjs` (zelfde repopad,11dec,afronding) SHA256 `db9a708f5703074b2cc0285323514d672295f22cd8e9a03020a586c11992de85`.

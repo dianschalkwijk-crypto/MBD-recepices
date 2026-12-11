@@ -13,7 +13,7 @@ function decorate(){const list=document.querySelector('#recipeList');if(!list)re
  for(const card of list.querySelectorAll('.recipe-card')){const id=card.querySelector('[data-view]')?.dataset.view;const r=recipes().find(x=>String(x.id)===id);if(!r)continue;if(!card.hidden&&card.style.display!=='none')visible.push(r);
  let more=card.querySelector('.recipe-more');if(!more){more=make('details');more.className='recipe-more';more.append(make('summary','Meer opties'));card.querySelector('.recipe-actions')?.append(more)}
  // Extensions may add action buttons after the initial render; keep them accessible here.
- for(const b of card.querySelectorAll('button,a'))if(!b.matches('[data-view],[data-open],[data-primary-social],.mbd-compare-input')&&!more.contains(b)&&!/^(Social|Website|Bron)/i.test(b.textContent))more.append(b);
+ for(const b of card.querySelectorAll('button,a'))if(!b.matches('[data-view],[data-open],[data-primary-social],.mbd-compare-input')&&!more.contains(b))more.append(b);
  for(const e of card.querySelectorAll('.recipe-meta'))if(e.textContent.length>220)more.append(e);
  if(!card.querySelector('.mbd-compare-select')){const label=make('label',' Selecteer voor vergelijking');label.className='mbd-compare-select';const c=make('input');c.type='checkbox';c.checked=selected.has(r.mdb||r.id);c.onchange=()=>{c.checked?selected.add(r.mdb||r.id):selected.delete(r.mdb||r.id);update()};label.prepend(c);more.append(label)}
  }

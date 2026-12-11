@@ -418,7 +418,7 @@ function renderRecipes(){
       <span class="mdb-badge">${esc(r.mdb||'NIEUW')}</span>
       <div class="recipe-title">${esc(r.title||r.originalTitle||'Naamloos recept')}</div>
       <div class="recipe-meta">${esc(r.dishType||r.category||'Soort gerecht nog onbekend')} · ${esc(r.mealMoment||'Eetmoment nog onbekend')}</div>
-      <div class="recipe-actions"><button data-view="${esc(r.id)}">Bekijken</button>${/^https?:\/\//i.test(directSource)?`<a href="${esc(directSource)}" target="_blank" rel="noopener noreferrer" data-primary-social>Social</a>`:'<button disabled>Social</button>'}
+      <div class="recipe-actions"><button data-view="${esc(r.id)}">Bekijken</button>${/^https?:\/\//i.test(directSource)?`<a href="${esc(directSource)}" target="_blank" rel="noopener noreferrer" data-primary-social>Social</a>`:'<button disabled data-primary-social>Social</button>'}
       <details class="recipe-more"><summary>Meer opties</summary><div class="recipe-extra-actions">
       ${window.MBDWeekCore?.whatsappHTML(r)||''}${r.notionURL?`<button data-notion="${esc(r.id)}">Notion</button>`:''}
       <button data-plan="${esc(r.id)}">📅 Voeg toe</button><button data-copy="${esc(r.id)}">Kopieer</button><button data-delete="${esc(r.id)}">Verwijder</button>
@@ -938,5 +938,5 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 </script>
 <script src='/ah-app-verify.js?v=52'></script><script src='/photo-fix-v10.js?v=61'></script><script src='/save-sync-v10.js?v=42'></script><script src='/catalog-sync-v2.js?v=66'></script><script src='/week-planning-core.js?v=53'></script><script src='/allergy-integration-v2.js?v=59'></script><script src='/push-notifications-v1.js?v=37'></script><script src='/ux-finishing-v1.js?v=40'></script><script src='/scan-enhance-v1.js?v=39'></script><script src='/social-checks.js?v=50'></script><script src='/account-router.js?v=50'></script><script src='/incomplete-review-v1.js?v=63'></script><script src="/gourmet-planner.js?v=69"></script><script src="/occasion-core.js?v=1"></script><script src="/occasion-planner.js?v=1"></script>
 <script type="module" src="/cookbook-shelf.js?v=5"></script>
-<script src="/offline-photos.js?v=1"></script><script src="/recipe-structure-ui.js?v=1"></script></body>
+<script src="/offline-photos.js?v=1"></script><script src="/recipe-structure-ui.js?v=2"></script></body>
 </html>
