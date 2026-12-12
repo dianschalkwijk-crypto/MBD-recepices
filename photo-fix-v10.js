@@ -1,7 +1,7 @@
 (()=>{
 if(window.__mbdPhotoFixV10)return;window.__mbdPhotoFixV10=true;
 const $=s=>document.querySelector(s),idOf=s=>(String(s||"").match(/MDB-[0-9]{4,}/i)||[])[0]?.toUpperCase()||"";
-const categories=["Gezin","Airfryer","Borrel","Zomer","Seizoens","Lunch","Camping 1pans","Mealprep","Easy oven","Ontbijt","Vegetarisch","Aziatisch","Little Kids","Salades","Protein","Wraps","Toetjes","BBQ","Diepvries","Pasta","Sushi & Poké Bowl","Overig"];
+const categories=["Gezin","Airfryer","Borrel","Zomer","Seizoens","Lunch","Camping 1pans","Mealprep","Easy oven","Ontbijt","Vegetarisch","Aziatisch","Kids","Snack","Salades","Protein","Wraps","Toetjes","BBQ","Diepvries","Pasta","Sushi & Poké Bowl","Overig"];
 const selected=new Set();let timer,allTerms=true;
 function recipes(){try{return typeof state!=="undefined"&&Array.isArray(state.recipes)?state.recipes:[]}catch(e){return []}}
 const norm=s=>String(s??"").toLocaleLowerCase("nl").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();

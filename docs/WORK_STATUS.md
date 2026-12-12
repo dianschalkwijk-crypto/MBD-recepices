@@ -819,3 +819,24 @@ Vervangt releasehash voor `recipe-structure-ui.js` (zelfde repopad,11dec,afrondi
 Vervangt releasehash voor `service-worker.js` (zelfde repopad,11dec,afronding) SHA256 `94147db4545f5bef4ffe03e2b801154a76eabc627b0197dde22afdf55933e554`.
 
 Vervangt releasehash voor `tests/browser/recipe-structure.spec.mjs` (zelfde repopad,11dec,afronding) SHA256 `db9a708f5703074b2cc0285323514d672295f22cd8e9a03020a586c11992de85`.
+
+
+## Kids en Snack · 12 december 2026
+
+Op verzoek Little Kids gewijzigd naar Kids in collectiepicker, collectieoverzicht en categoriefilter; Snack toegevoegd. Bestaande Little Kids blijft als achterwaarts compatibele alias gelezen, ook bij oud importconcept/AH-collectiebeleid; geen centrale of lokale receptgegevens gemigreerd/verwijderd. Bestaande selectie behouden. AH-bulk niet geactiveerd. Geen database-/fotoaudit of nieuwe beelden. Voorafcodebasis origin/main c7e9914 en alle oude labels staan ongewijzigd in Git als terugval; er zijn geen gegevensmutaties waarvoor databaseback-up nodig is. Vier gerichte collectietests plus typecheck geslaagd. Browserchecks desktop/iPhone volgen in publicatiebewijs. SW0.14.41 en modules62.
+
+Bestanden, rol bestaande appbron/gerichte test, alias gelijk naam, versie12dec, onder /workspace/MBD-save-atomic:
+
+`index.html` SHA256 `41cd3b5417869cd1f3f3a56814d9496c42eedda30d21a7e6b82a64340fac1089`
+
+`recipe-time-core.js` SHA256 `d790bb649996b19f131343c761fb255c389aa3cc90d9fdc48ca4c6281681cb70`
+
+`photo-fix-v10.js` SHA256 `16190d605fbb65ad8d7f095e475c160629bf7e15fabe8cb63147fb67c2b1e856`
+
+`lib/ah-source.ts` SHA256 `115114c0fb2aebf23c49a608d07b09542a62f84a6776cd4196d18802842c2e0e`
+
+`service-worker.js` SHA256 `69c7185131c2204f25c9c76c88494dfb26746b84eec760fa9a7aada810dde10d`
+
+`tests/ah-collection-policy.test.mjs` SHA256 `7a5a216d34a4378c95fb6fcf005b7c30b08c1fef2f078832d69960f7b2cd9ab0`
+
+`tests/browser/kids-snack.spec.mjs` SHA256 `65ef0a9f401a4fdd81d4875aad8f4964c217a77b4f8b37057de61b7949b0455a`
