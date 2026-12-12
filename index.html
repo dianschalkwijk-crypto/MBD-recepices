@@ -196,7 +196,7 @@ button{cursor:pointer}.primary,.secondary,.ghost{width:100%;border:0;border-radi
       <button class="tab" data-target="settings"><span>⚙️</span>Meer</button>
     </nav>
   </div>
-  <script src="/recipe-time-core.js?v=61"></script><script src="/recipe-review-core.js?v=58"></script><script src="/person-ratings-core.js?v=59"></script><script src="/catalog-reconcile-core.js?v=66"></script><script src="/gourmet-core.js?v=68"></script>
+  <script src="/recipe-time-core.js?v=62"></script><script src="/recipe-review-core.js?v=58"></script><script src="/person-ratings-core.js?v=59"></script><script src="/catalog-reconcile-core.js?v=66"></script><script src="/gourmet-core.js?v=68"></script>
   <script>
 const APP_VARIANT = 'GEVULDE KOPIE v0.7 HTTPS';
 const LIBRARY_SEED_VERSION = 'MRB-2026-09-10';
@@ -206,7 +206,7 @@ const STORAGE_KEY = 'madebydian-recipes-filled-copy-v0.5';
 const COLLECTIONS = [
   ['Uit kookboeken','📚'],['HelloFresh','🥗'],['AH','🛒'],['Gezin','👨‍👩‍👦'],['Airfryer','⚡'],['Borrel','🥂'],['Zomer','☀️'],['Seizoens','🍂'],['Lunch','🥪'],
   ['Camping 1pans','⛺'],['Mealprep','🧊'],['Easy oven','🔥'],['Ontbijt','🥣'],['Vegetarisch','🥬'],['Aziatisch','🍜'],
-  ['Little Kids','🧒'],['Salades','🥗'],['Protein','💪'],['Wraps','🌯'],['Pasta','🍝'],['Toetjes','🍰'],['BBQ','♨️'],['Diepvries','❄️'],['Feestdagen','🎄'],['Gourmet','🍽️'],['Overig','📌']
+  ['Kids','🧒'],['Snack','🥨'],['Salades','🥗'],['Protein','💪'],['Wraps','🌯'],['Pasta','🍝'],['Toetjes','🍰'],['BBQ','♨️'],['Diepvries','❄️'],['Feestdagen','🎄'],['Gourmet','🍽️'],['Overig','📌']
 ];
 
 function recipeCollections(r){return window.MBDTimeCore?MBDTimeCore.collections(r):(r.collections||[])}
@@ -225,7 +225,7 @@ const collectionRules = {
   'Ontbijt': /ontbijt|oat|havermout|pannenkoek|yoghurt|granola|ei/i,
   'Vegetarisch': /vegetar|tofu|tempeh|linzen|kikkererwt|halloumi/i,
   'Aziatisch': /soja|soy|miso|gochujang|noodle|ramen|gyoza|teriyaki|wok|sesam|sushi/i,
-  'Little Kids': /kids|kind|peuter|kleuter|mini|lunchbox/i,
+  'Kids': /kids|kind|peuter|kleuter|mini|lunchbox/i,
   'Salades': /salade|sla|couscoussalade|pastasalade/i,
   'Protein': /protein|eiwit|kwark|cottage cheese|kipfilet|tonijn|skyr/i,
   'Wraps': /wrap|tortilla|quesadilla|burrito|taco/i,
@@ -339,7 +339,7 @@ function fillReview(){
   document.querySelector('#reviewIngredients').value=d.ingredients.join('\n');
   document.querySelector('#reviewSteps').value=d.steps.map((s,i)=>`${i+1}. ${s}`).join('\n');
   document.querySelector('#completenessBadge').textContent=d.mode==='local'?'Lokaal concept — controleren':d.completeness==='insufficient'?'Onvolledig AI-concept':'AI-concept — controleren';
-  selectedCollections=new Set(d.collections);
+  selectedCollections=new Set((d.collections||[]).map(x=>x==='Little Kids'?'Kids':x));
   renderCollectionPicker();
   const warningsBox=document.querySelector('#warningsBox');
   if(d.warnings.length&&!d.warningsDismissed){warningsBox.innerHTML='<button type="button" id="dismissWarningsBtn" aria-label="Waarschuwingen sluiten" style="float:right;width:auto;padding:8px 14px;margin:0 0 8px 12px">✕</button>'+d.warnings.map(w=>`⚠️ ${esc(w)}`).join('<br>');warningsBox.classList.remove('hidden');warningsBox.querySelector('#dismissWarningsBtn').onclick=()=>{d.warningsDismissed=true;warningsBox.classList.add('hidden');};}
@@ -936,7 +936,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 }
 
 </script>
-<script src='/ah-app-verify.js?v=52'></script><script src='/photo-fix-v10.js?v=61'></script><script src='/save-sync-v10.js?v=42'></script><script src='/catalog-sync-v2.js?v=66'></script><script src='/week-planning-core.js?v=53'></script><script src='/allergy-integration-v2.js?v=59'></script><script src='/push-notifications-v1.js?v=37'></script><script src='/ux-finishing-v1.js?v=40'></script><script src='/scan-enhance-v1.js?v=39'></script><script src='/social-checks.js?v=50'></script><script src='/account-router.js?v=50'></script><script src='/incomplete-review-v1.js?v=63'></script><script src="/gourmet-planner.js?v=69"></script><script src="/occasion-core.js?v=1"></script><script src="/occasion-planner.js?v=1"></script>
+<script src='/ah-app-verify.js?v=52'></script><script src='/photo-fix-v10.js?v=62'></script><script src='/save-sync-v10.js?v=42'></script><script src='/catalog-sync-v2.js?v=66'></script><script src='/week-planning-core.js?v=53'></script><script src='/allergy-integration-v2.js?v=59'></script><script src='/push-notifications-v1.js?v=37'></script><script src='/ux-finishing-v1.js?v=40'></script><script src='/scan-enhance-v1.js?v=39'></script><script src='/social-checks.js?v=50'></script><script src='/account-router.js?v=50'></script><script src='/incomplete-review-v1.js?v=63'></script><script src="/gourmet-planner.js?v=69"></script><script src="/occasion-core.js?v=1"></script><script src="/occasion-planner.js?v=1"></script>
 <script type="module" src="/cookbook-shelf.js?v=5"></script>
 <script src="/offline-photos.js?v=1"></script><script src="/recipe-structure-ui.js?v=2"></script></body>
 </html>
