@@ -898,3 +898,21 @@ BestandsregisterAanTafel12dec,aliasgelijkbestandsnaam,rolappbron/gerichtefixture
 `/workspace/scratch/fubz-quiche-20261212/public-recipe.json` SHA256 `b9d221c4024ef335ad7428e26d10706ea064e8912d2369858f2e4781fdcc6c44` (daadwerkelijkontvangen/gegenereerdonderzoek;geenvervangendbeeld).
 
 `/workspace/scratch/fubz-quiche-20261212/extraction-after.json` SHA256 `d7e1bb658a5a09c0ea4c7940d10e2205870759667318522b3c1dcb171157cda4` (daadwerkelijkontvangen/gegenereerdonderzoek;geenvervangendbeeld).
+
+AanTafelbronreparatie gepubliceerd PR76 https://github.com/dianschalkwijk-crypto/MBD-recepices/pull/76, merge66b7ec6ec12001c00618ba78258e3a5fef74237b, previewdpl_E2mMUdevPkAhcbpcXUEDoXPhEc8a READY, productiedpl_86o14Kd2sdxCAubznhdz7nBQRWh5 READY. Echte productiePOSTmetexactgebruikerslink:HTTP200,aan-tafel-public-recipe,Quichecaprese,10ingrediënten,9stappen,porties4,SandraWaterschoot,reviewRequiredtrue. Geenreceptopslag. PRbijlageaanroepbleefhangen,isbeëindigd;geengegevensschrijffout.
+
+GerichteUIopvolging: eerstevolledigeproductiebrowserproef timeoutomdatdegeïsoleerdetestAPIstub/sourceleegmaakte;directeAPIproefslaagde. BijonderzoekvandezetussenstapookeenwerkelijkeoudeUXfoutgevonden:apartecapturehandlerhaaldebronvoorafen melddeiedercomplete-antwoordalsgedeeltelijkdoortoetsop'compleet'inplaatsvan'complete';kondroloverbronmakerverliezenenbeeldmetbronURLvoorranggevenaanlink. Capturehandlerdelegeertnuuitsluitendaandebestaandehoofdimporter,diedata/auteur/fouten/conceptbehoudbeheert;fotofallbackalleenbijaantoonbaarontbrekendevelden. GeplaktbeeldmetbronURLgaatnaarbestaandebeeldherkenning. BackendondersteuninguitPR76behouden,geenrecords/foto'sgewijzigd.
+
+Viernieuwe/gewijzigdegerichtebrowserchecksdesktop/iPhoneformaatgeslaagd:linkvultingrediënten/stappen/porties/bronmaker,geenfoutievegedeeltelijkmelding,geenextra/sourcepreflight,enbeeldmetlinkblijftbeeldherkenning. Typecheck/3offlinecachechecks/diffcheckgeslaagd. UX41/SW0.14.43,publicatieenfinalevolledigeproductiebrowserproefvolgen.
+
+Bestand `/workspace/MBD-save-atomic/ux-finishing-v1.js`, aliasgelijknaam,rolappbron/test,versie12decUX41/SW0.14.43,SHA256 `b6c1d72cd25bc8dd8af5670ba40cb0e096d5e00724d2cb3b3a19d5a7a417bc43`.
+
+Bestand `/workspace/MBD-save-atomic/index.html`, aliasgelijknaam,rolappbron/test,versie12decUX41/SW0.14.43,SHA256 `873167bca19590e3805797d4702d090aa05e6a7ee5422a6ef494dafde6957da6`.
+
+Bestand `/workspace/MBD-save-atomic/service-worker.js`, aliasgelijknaam,rolappbron/test,versie12decUX41/SW0.14.43,SHA256 `9c3d8eb5ccd5f660f488e77475d0c3d4c07ee0dad47d0f303d9dbf7d9d38f87d`.
+
+Bestand `/workspace/MBD-save-atomic/tests/browser/aan-tafel-import.spec.mjs`, aliasgelijknaam,rolappbron/test,versie12decUX41/SW0.14.43,SHA256 `f506a516204aa2371b969524b8581b84cb99f485055c300443864ab445e699b6`.
+
+Bestand `/workspace/MBD-save-atomic/tests/browser/image-paste.spec.mjs`, aliasgelijknaam,rolappbron/test,versie12decUX41/SW0.14.43,SHA256 `5baf1c15f84f970f1ae33498d1ef71b62102049219c41d1dafae968054f40b79`.
+
+WerkelijkontvangenliveAPIrespons `/workspace/scratch/fubz-quiche-20261212/live-response.json`,versie12dec,geenboekuitgave,SHA256 `0677d979f8c5c55368b3167462d68d892a19488b611491f1e82e5805a1a3d283`.
