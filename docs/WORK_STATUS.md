@@ -840,3 +840,5 @@ Bestanden, rol bestaande appbron/gerichte test, alias gelijk naam, versie12dec, 
 `tests/ah-collection-policy.test.mjs` SHA256 `7a5a216d34a4378c95fb6fcf005b7c30b08c1fef2f078832d69960f7b2cd9ab0`
 
 `tests/browser/kids-snack.spec.mjs` SHA256 `65ef0a9f401a4fdd81d4875aad8f4964c217a77b4f8b37057de61b7949b0455a`
+
+Publicatie Kids/Snack voltooid: 2 desktop/iPhone-browserchecks geslaagd (11,4sec), inclusief behoudoudeLittleKidsleden enconceptselectie plusSnackselectie/filter. PR74 https://github.com/dianschalkwijk-crypto/MBD-recepices/pull/74, merge3e621f7be82d4e9fcdf4656b3e8cba7a1f654254; previewdpl_4WpWAZDrxcHLDMMoChqk81Tx9RaL READY, productiedpl_mucaR6fNYc6kJzfNuHccwsg6vQdG READY. NaREADYdrieechteHTTPS200checksrootKids/Snack,core62enSW0.14.41geslaagd. EerstechecktijdensBUILDINGzagoudeversie, nietalsgeslaagdgeteld. PRbijlageaanroepgeenhandler; geenproductblokkade. Geendata-/fotomutatiesofnieuwebeelden. Taakafgerond.
