@@ -840,3 +840,37 @@ Bestanden, rol bestaande appbron/gerichte test, alias gelijk naam, versie12dec, 
 `tests/ah-collection-policy.test.mjs` SHA256 `7a5a216d34a4378c95fb6fcf005b7c30b08c1fef2f078832d69960f7b2cd9ab0`
 
 `tests/browser/kids-snack.spec.mjs` SHA256 `65ef0a9f401a4fdd81d4875aad8f4964c217a77b4f8b37057de61b7949b0455a`
+
+## Beeld plakken en linkuitlezen · 12 december 2026
+
+Gebruiker meldt lege ingrediënten/bereiding na linkimport en vraagt beeldplakken (screenshot controlekaart). Exacte foutlink via één vraag gevraagd, nog niet ontvangen. Geen claim dat de specifieke bron al gereproduceerd is. Gerichte codeanalyse toont twee reproduceerbare extractietekorten: korte meegedeelde titel blokkeerde linkophalen; bij ontbreken RecipeJSONLD werd alleen SEOmetadata gelezen, ook als ingrediënten en stappen zichtbaar in pagina stonden. Beide routes hersteld: incomplete meegedeelde tekst aanvullen vanuit veilig opgehaalde bron; daadwerkelijke zichtbare receptsecties lezen. 403/aanmeldmuren blijven beschermd/onbevestigd; niets verzonnen. Onvolledig resultaat niet meer als groene succesmelding, met uitleg wanneer alleen paginabeschrijving beschikbaar is. Bronlink en bestaand concept blijven behouden.
+
+Nieuw beeldplakken in Start (knop, native plakvak, ook afbeelding in recepttekstvak), receptfoto en scanner. Klembordknop met native iPhone-plakvakfallback bij geweigerde/toegang ontbrekende ClipboardAPI; clipboard-items én files ondersteund. Geselecteerde scannerpagina's blijven bij volgende geplakte foto behouden. Receptbeeld via bestaande herkenningsroute (geen nieuwe betaaldeAI-koppeling), automatisch ingevulde ingrediënten/bereiding alleen uit zichtbare bron, bevestiging blijft uitgevinkt. Losse gerechtfoto zonder recepttekst levert geen verzonnen recept. Receptfoto blijft expliciete bijlage via bestaande opslagroute; vóór conversiegereed geen opslag zonder bedoelde foto, late callbacks van oudere selectie genegeerd. Geen database-/recept-/fotohercontrole, geen bestaande gegevens gewijzigd; voorafcodeversie origin/main3e621f7 is terugval/back-up.
+
+Testbewijs:10 gerichte API/domeinchecks incl. korte titel + link, zichtbareHTMLsecties zonderschema, geweigerdebron/credentials/onvolledig-nietopslaan;3offline-cachechecks, typecheck/syntax/diffcheck geslaagd.8beeldplakbrowserchecks desktop/iPhoneformaat incl. echtefoto-uploadpayload naar gemockteNotionroute alleen na bewuste bevestiging;2bestaandeonzekere-opslagregressies en6bestaandestructuurchecks geslaagd. Bron-/AI-/Notionresponses in lokale browserproeven gemockt; echte productiecontrole volgt. Twee eerste plakproeven faalden doordat test in ingeklapt formuliervak plakte; test opent nu dezelfde bestaande formulierdetails als gebruiker. Bestaande opslagtestsummaryselector aangepast voor nieuw genest afbeeldingsvak; offlinefixture gebruikt actuelecacheversie, compactefotocache/andereapps blijven beschermd. Geen productfouten verdoezeld. Logsquery1h faalde door retentie; juiste30m-query gaf geenRecipeerrors, geen bewijs voor ontbreken gebruikersprobleem.
+
+Bestandsregister releasebeeld/link12dec, rolappbron/test, aliasgelijknaam, onder/workspace/MBD-save-atomic, versieSW0.14.42/imageinput1/save43/original40:
+
+`image-input.js` SHA256 `dd4a4749b8fd6438b9d02ffc880dbdea4377a2ca6a127c327a07b1cfc9c77144`
+
+`tests/browser/image-paste.spec.mjs` SHA256 `0f41d92f88c94b25e66a34d6915492e50e7c9d61f0760fa1908a51b9b7bf392d`
+
+`api/recipes/import.ts` SHA256 `81623a4ac25982d77f23e0a8f76d92e0cc826d09c70cbc0eb4e6dead6dd504c6`
+
+`api/recipes/source.ts` SHA256 `10951f97f1fef6e4ee7ac8c5aa078ea52a36f4f2fbef1e75da9c821049f41303`
+
+`index.html` SHA256 `e3e44e57e06e642fe269ed413a1dc2f7b40dd112d0ee4a30a95db4bebfe0250c`
+
+`save-sync-original-v10.js` SHA256 `8c8c587634d7e29806a22d8f3b44584206bcefc7aa9fb520731d853bed8a11a3`
+
+`save-sync-v10.js` SHA256 `48e90da4d4d0ad273709602a68128991d321d3bcdc44fd7150b5c639cc830843`
+
+`scan.html` SHA256 `494b76b7b5b32168c6836e9a0988990fda526e6fc1eafd010e84996ce3530e06`
+
+`service-worker.js` SHA256 `4e15ef8d1f97b862253e34ccb39c45701495ceebee60a727ed81ebdcb9fbbd7b`
+
+`tests/ai-import-recovery.test.mjs` SHA256 `db21d99aa583a374a328e99cf02921d87afa095d4ff4e59b4448aae6bb5b0565`
+
+`tests/browser/atomic-save-ui.spec.mjs` SHA256 `e4ece54c89434294c65e999346c9d5a425563f1540c3972175ddcdf96ec8633e`
+
+`tests/offline-cache.test.mjs` SHA256 `9c42af9a34ba9d5205b044cdcc61a3a97c5e271b1a794374a15a7fd9eb450a30`

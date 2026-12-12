@@ -72,7 +72,10 @@ export default async function handler(req: any, res: any) {
   let {sourceURL,sourceAuthor} = parsed.data;
   let sharedText=parsed.data.sharedText.trim();
   let sourceExtraction='provided-text';
-  if(!sharedText&&sourceURL){try{const source=await readRecipeSource(sourceURL);sharedText=source.text;sourceExtraction=source.extraction;sourceAuthor=sourceAuthor||source.sourceAuthor}catch(e:any){const timedOut=e?.name==='AbortError',unsafe=String(e?.message||'').includes('Niet ondersteunde');return res.status(timedOut?504:unsafe?400:e?.status||422).json({code:timedOut?'SOURCE_TIMEOUT':unsafe?'SOURCE_INVALID':e?.code||'SOURCE_UNAVAILABLE',error:e?.code==='SOURCE_ACCESS_DENIED'?e.message:'Brontekst kon niet worden opgehaald. Plak de caption of transcriptie, of voeg een receptfoto toe. De bronlink blijft in je concept.'})}}
+  const sourceWarnings:string[]=[];
+  const supplied=(globalThis as any).MBDRecipeImport.parse(sharedText);
+  const hasRecipeText=!(globalThis as any).MBDRecipeImport.quality(supplied).blocking;
+  if(sourceURL&&(!sharedText||!hasRecipeText)){try{const source=await readRecipeSource(sourceURL);sharedText=[sharedText,source.text].filter(Boolean).join('\n\n').slice(0,60000);sourceExtraction=source.extraction;sourceAuthor=sourceAuthor||source.sourceAuthor}catch(e:any){const timedOut=e?.name==='AbortError',unsafe=String(e?.message||'').includes('Niet ondersteunde');if(sharedText.length>=10&&!unsafe)sourceWarnings.push(e.message||'De link kon niet worden gelezen; alleen de meegedeelde tekst is verwerkt.');else return res.status(timedOut?504:unsafe?400:e?.status||422).json({code:timedOut?'SOURCE_TIMEOUT':unsafe?'SOURCE_INVALID':e?.code||'SOURCE_UNAVAILABLE',error:e?.code==='SOURCE_ACCESS_DENIED'?e.message:'Brontekst kon niet worden opgehaald. Plak de caption of transcriptie, of voeg een receptfoto toe. De bronlink blijft in je concept.'})}}
   if(sharedText.length<10)return res.status(422).json({code:'SOURCE_TEXT_REQUIRED',error:'Voeg leesbare recepttekst, een caption of transcriptie toe. Een bronlink alleen bevat niet altijd het recept.'});
   if(!process.env.OPENAI_API_KEY)return res.status(503).json({code:'AI_NOT_CONFIGURED',error:'De AI-import is niet geconfigureerd. Je concept blijft behouden.',sourceText:sharedText,sourceExtraction});
   try {
@@ -94,7 +97,8 @@ export default async function handler(req: any, res: any) {
     if(looksEnglish(readable))result=normalizeIngredientLines(await ensureDutch(ai,process.env.OPENAI_MODEL || "gpt-4.1-mini",result));
     result.source_url=sourceURL||null;
     result.source_author=sourceAuthor||result.source_author||null;
-    const q=(globalThis as any).MBDRecipeImport.quality(result);if(q.blocking){result.source_completeness='insufficient';result.warnings.push('Ontbreekt: '+q.missing.join(', ')+'. Alleen als concept controleren.')}else if(result.source_completeness!=='complete')result.warnings.push('De bron is niet volledig. Controleer ontbrekende onderdelen.');
+    result.warnings.push(...sourceWarnings);
+    const q=(globalThis as any).MBDRecipeImport.quality(result);if(q.blocking){result.source_completeness='insufficient';result.warnings.push('Ontbreekt: '+q.missing.join(', ')+'. Alleen als concept controleren. Voeg de volledige recepttekst toe of plak een screenshot van ingrediënten en bereiding.')}else if(result.source_completeness!=='complete')result.warnings.push('De bron is niet volledig. Controleer ontbrekende onderdelen.');
     return res.status(200).json({...result,reviewRequired:true,sourceExtraction});
   } catch(e) {
     console.error("Recipe import failed",{status:(e as any)?.status,code:(e as any)?.code});
