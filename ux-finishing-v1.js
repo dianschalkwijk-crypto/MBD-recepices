@@ -261,25 +261,18 @@ function installAutoLinkImport(){
  const btn=q("#analyzeBtn");if(!btn||btn.dataset.mbdAutoLink==="1")return;btn.dataset.mbdAutoLink="1";
  btn.addEventListener("click",async e=>{
   const url=q("#sourceUrl")?.value.trim()||"",text=q("#sourceText")?.value.trim()||"";
-  if(!url||text)return;
+  if(!url||text||q("#sourceImage")?.files?.length)return;
   e.preventDefault();e.stopImmediatePropagation();
-  const msg=q("#importMessage");q("#mbd-link-photo-fallback")?.remove();
-  if(msg){msg.textContent="⏳ Bronlink automatisch uitlezen…";msg.className="message ok"}
-  btn.disabled=true;
+  q("#mbd-link-photo-fallback")?.remove();
   try{
-   const r=await fetch("/api/recipes/source",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url})});
-   const d=await r.json().catch(()=>({}));
-   if(!r.ok)throw Error(d.message||"Link kon niet worden uitgelezen");
-   const found=String(d.sharedText||d.text||"").trim();if(found.length<10)throw Error("Geen bruikbare recepttekst gevonden");
-   q("#sourceText").value=found;
+   // The main importer owns source fetching, author preservation, errors and draft safety.
    if(typeof window.analyze==="function")await window.analyze();else if(typeof analyze==="function")await analyze();
    const draft=(typeof currentDraft!=="undefined")?currentDraft:null;
-   if(draft&&(draft.completeness!=="compleet"||!draft.ingredients?.length||!draft.steps?.length)){
-    showPhotoFallback(url,"De link kon maar gedeeltelijk worden uitgelezen. De bronlink en gevonden tekst blijven bewaard; voeg een screenshot of foto toe zodat de app ontbrekende zichtbare informatie kan proberen te lezen.",String(d.author||d.sourceAuthor||""));
+   if(draft&&window.MBDRecipeImport?.quality(draft).blocking){
+    const reason=q("#importMessage")?.textContent||"De link kon niet volledig worden uitgelezen.";
+    showPhotoFallback(url,reason,String(draft.author||""));
    }
-  }catch(err){
-   showPhotoFallback(url,"Deze link kon niet volledig worden uitgelezen. De bronlink blijft bewaard; voeg een screenshot of foto toe zodat de app die kan uitlezen.");
-  }finally{btn.disabled=false}
+  }catch(err){showPhotoFallback(url,"Deze link kon niet volledig worden uitgelezen. De bronlink blijft bewaard; voeg de recepttekst of een screenshot toe.")}
  },true);
 }
 
