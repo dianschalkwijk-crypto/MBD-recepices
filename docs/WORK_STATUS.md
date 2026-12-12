@@ -874,3 +874,27 @@ Bestandsregister releasebeeld/link12dec, rolappbron/test, aliasgelijknaam, onder
 `tests/browser/atomic-save-ui.spec.mjs` SHA256 `e4ece54c89434294c65e999346c9d5a425563f1540c3972175ddcdf96ec8633e`
 
 `tests/offline-cache.test.mjs` SHA256 `9c42af9a34ba9d5205b044cdcc61a3a97c5e271b1a794374a15a7fd9eb450a30`
+
+## Exacte Aan Tafel-link · 12 december 2026
+
+Gebruiker leverde https://aantafel.fubz.fyi/recept/9b643c26-371c-4232-bb7a-e35939629cad/quiche-caprese. Fout werkelijk gereproduceerd via productie /api/recipes/import:HTTP200maarpage-metadata, ingrediënten[]/stappen[],insufficient,reviewRequiredtrue. PubliekeHTML2580tekensbevatintro/legeReactroot,geenreceptsectiesofJSONLD. DaaromlostdealgemeneHTMLverbeteringditJavaScriptreceptnietop. Publiekescriptbronindex-DHw7xUho.jsbenoemtdaadwerkelijkeanoniemeGET/API;uitsluitendexactbekendeuuidgelezenviahttps://atfl-api.fubz.fyi/api/recipes/9b643c26-371c-4232-bb7a-e35939629cad:HTTP200zondercookies/tokens/login.11bronregels(inclusiefbenodigdheidquichevorm),9stappen,4porties,bronmakerSandraWaterschoot. Geenandereidsopgevraagd,geenprivéofschrijfroutesgebruikt.
+
+GerichteAanTafel-uitlezerinbestaandesource.ts:alleenexacthostname/receptUUIDpad,vastepubliekeAPIorigin,HTTPS/DNS/redirectbeveiliginghergebruikt,ontvangenUUIDmoetovereenkomen,geenmetadatafallbackalsAPIprivé/verkeerd/onvolledigis. Source_text/description/servingsrechtstreeksuitbron,geenhoeveelheidofstapverzonnen. Oorspronkelijkdoor gebruiker gegevendeeladresblijftsource_url,zichtbarebronmakerapart. Alleeningangsbronextractiegewijzigd;AI/provider/model/controlebevestiging/opslagbeveiligingongewijzigd. Geendatabase-/foto-/receptmutatieofheraudit. Voorafcodebasisorigin/main191d3c1alsGitback-up.
+
+12gerichteAPI/domeintestsgeslaagd,waarbijnieuwefixturebewijstallegegeveningrediënten/stappeninAIinputenklaarantwoord,4porties/bronmaker/deelURLbehoudenenprivate/mismatch/incompleteresponsgeenverzonnenreceptoplevert. Typecheck/diffcheckgeslaagd. Gerichteechtebronextractie/publicatie/liveAIreadbackvolgenhieronder.
+
+BestandsregisterAanTafel12dec,aliasgelijkbestandsnaam,rolappbron/gerichtefixture/onderzoek,geenboekuitgave:
+
+`/workspace/MBD-save-atomic/api/recipes/source.ts` SHA256 `e5e943cc515b848371a4f7c6ad568df9b884aa94e0ab849c8640d093858e4a47`
+
+`/workspace/MBD-save-atomic/tests/ai-import-recovery.test.mjs` SHA256 `cbe91df7096a5996d5af27c233d75c13d191062b8dc73b4436149464434b7ef0`
+
+`/workspace/MBD-save-atomic/tests/fixtures/fubz-quiche.json` SHA256 `620a5eeb3bec0e93b14a7bb8f3f54278f5e805892aa6015f86a178f4cc4976c7`
+
+`/workspace/scratch/fubz-quiche-20261212/source.html` SHA256 `bd6180f1557d1b7c92d8a5798e57a71f3fccd5d10e107679ad814efa36e7059f` (daadwerkelijkontvangen/gegenereerdonderzoek;geenvervangendbeeld).
+
+`/workspace/scratch/fubz-quiche-20261212/public-app.js` SHA256 `936610dee713e91e2cd89b35028363d01bbf60dc6be102ee87c10896f121e3ee` (daadwerkelijkontvangen/gegenereerdonderzoek;geenvervangendbeeld).
+
+`/workspace/scratch/fubz-quiche-20261212/public-recipe.json` SHA256 `b9d221c4024ef335ad7428e26d10706ea064e8912d2369858f2e4781fdcc6c44` (daadwerkelijkontvangen/gegenereerdonderzoek;geenvervangendbeeld).
+
+`/workspace/scratch/fubz-quiche-20261212/extraction-after.json` SHA256 `d7e1bb658a5a09c0ea4c7940d10e2205870759667318522b3c1dcb171157cda4` (daadwerkelijkontvangen/gegenereerdonderzoek;geenvervangendbeeld).

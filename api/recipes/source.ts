@@ -98,8 +98,26 @@ function visibleRecipe(html:string){
 function socialAuthor(text:string){
  return (text.match(/- ([a-z0-9_.]+) on (?:January|February|March|April|May|June|July|August|September|October|November|December)/i)||[])[1]||null;
 }
+async function aanTafelRecipe(start:URL){
+ if(start.hostname!=='aantafel.fubz.fyi')return null;
+ const match=start.pathname.match(/^\/recept\/([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})(?:\/[^/]+)?\/?$/i);if(!match)return null;
+ // This is the same anonymous, read-only endpoint used by the public recipe page.
+ // No account cookies, API keys, JavaScript execution or collection enumeration.
+ const {response,html}=await fetchSafe(new URL('https://atfl-api.fubz.fyi/api/recipes/'+match[1]));
+ if(!response.ok)throw Object.assign(Error('Aan Tafel geeft dit recept niet openbaar vrij. Voeg de recepttekst of een screenshot toe.'),{status:422,code:response.status===401||response.status===403?'SOURCE_ACCESS_DENIED':'SOURCE_UNAVAILABLE'});
+ let recipe:any;try{recipe=JSON.parse(html).recipe}catch{throw Object.assign(Error('De openbare receptgegevens van Aan Tafel zijn niet leesbaar.'),{status:422,code:'SOURCE_UNAVAILABLE'})}
+ if(!recipe||String(recipe.id).toLowerCase()!==match[1].toLowerCase())throw Object.assign(Error('De ontvangen receptgegevens horen niet bij deze link.'),{status:422,code:'SOURCE_UNAVAILABLE'});
+ const ingredients=Array.isArray(recipe.ingredients)?recipe.ingredients.map((x:any)=>x?.source_text).filter((x:any)=>typeof x==='string'&&x.trim()):[];
+ const instructions=Array.isArray(recipe.instructions)?recipe.instructions.map((x:any)=>x?.description).filter((x:any)=>typeof x==='string'&&x.trim()):[];
+ if(typeof recipe.title!=='string'||!recipe.title.trim()||!ingredients.length||!instructions.length)throw Object.assign(Error('Het openbare recept mist ingrediënten of bereidingsstappen.'),{status:422,code:'SOURCE_TEXT_REQUIRED'});
+ const author=typeof recipe.source?.author==='string'?recipe.source.author:null;
+ const servings=recipe.yield?.source_text??recipe.yield?.servings;
+ const text=[recipe.title,typeof recipe.description==='string'?recipe.description:'',servings?'Porties: '+String(servings):'','Ingrediënten:\n'+ingredients.join('\n'),'Bereiding:\n'+instructions.join('\n')].filter(Boolean).join('\n\n').slice(0,60000);
+ return {sourceURL:start.toString(),sharedText:text,sourceAuthor:author,text,author,extraction:'aan-tafel-public-recipe'};
+}
 export async function readRecipeSource(raw:string){
- const start=new URL(raw);const {response,url,html}=await fetchSafe(start);
+ const start=await safeUrl(raw);const aanTafel=await aanTafelRecipe(start);if(aanTafel)return aanTafel;
+ const {response,url,html}=await fetchSafe(start);
  if(!response.ok){console.error('Recipe source fetch refused',{host:url.hostname,status:response.status,server:response.headers.get('server'),contentType:response.headers.get('content-type')});throw Object.assign(Error(response.status===403?'Deze website weigert de aanvraag vanuit de appserver (403). Voeg de recepttekst of een receptfoto toe; je bronlink blijft behouden.':'Bron geeft geen leesbare recepttekst vrij. Voeg de caption, transcriptie of een receptfoto toe.'),{status:422,code:response.status===403?'SOURCE_ACCESS_DENIED':'SOURCE_UNAVAILABLE'});}
  const ld=parseLdRecipe(html);
  if(ld&&(ld.ingredients.length||ld.instructions.length)){const text=[ld.title,ld.ingredients.length?'Ingrediënten:\n'+ld.ingredients.join('\n'):'',ld.instructions.length?'Bereiding:\n'+ld.instructions.join('\n'):''].filter(Boolean).join('\n\n');return {sourceURL:url.toString(),sharedText:text.slice(0,60000),sourceAuthor:ld.author||null,text:text.slice(0,60000),author:ld.author||null,extraction:'recipe-jsonld'}}

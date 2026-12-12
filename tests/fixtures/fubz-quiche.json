@@ -1,0 +1,134 @@
+{
+  "recipe": {
+    "id": "9b643c26-371c-4232-bb7a-e35939629cad",
+    "title": "Quiche caprese",
+    "description": "Deze quiche viel heel goed in de smaak toen mijn nicht en haar vriend kwamen lunchen bij ons thuis. Ik maakte de quiche caprese de dag van tevoren, zodat ik hem op de dag zelf alleen nog hoefde op te warmen. Dat scheelt een hoop stress en is wel zo handig als je gasten hebt. De krokante bladerdeeg bodem smaakt heerlijk met de romige vulling van mozzarella en de zoete tomaatjes en hartige pesto.",
+    "source": {
+      "platform": "overig",
+      "url": "https://www.leukerecepten.nl/recepten/quiche-caprese-tomaat-mozzarella/",
+      "author": "Sandra Waterschoot",
+      "domain": "leukerecepten.nl"
+    },
+    "yield": {
+      "servings": 4,
+      "source_text": "4"
+    },
+    "ingredients": [
+      {
+        "name": "bol mozzarella",
+        "source_text": "1 bol mozzarella",
+        "amount": 1,
+        "unit": null,
+        "notes": null
+      },
+      {
+        "name": "pijnboompitten",
+        "source_text": "30 g pijnboompitten",
+        "amount": 30,
+        "unit": null,
+        "notes": null
+      },
+      {
+        "name": "cherrytomaatjes (of snoeptomaatjes)",
+        "source_text": "400 g cherrytomaatjes (of snoeptomaatjes)",
+        "amount": 400,
+        "unit": null,
+        "notes": null
+      },
+      {
+        "name": "eieren",
+        "source_text": "5 eieren",
+        "amount": 5,
+        "unit": null,
+        "notes": null
+      },
+      {
+        "name": "crème fraîche",
+        "source_text": "125 g crème fraîche",
+        "amount": 125,
+        "unit": null,
+        "notes": null
+      },
+      {
+        "name": "peper en zout",
+        "source_text": "1 snufje peper en zout",
+        "amount": 1,
+        "unit": null,
+        "notes": null
+      },
+      {
+        "name": "pesto",
+        "source_text": "50 g pesto",
+        "amount": 50,
+        "unit": null,
+        "notes": null
+      },
+      {
+        "name": "bladerdeeg",
+        "source_text": "6 vellen bladerdeeg",
+        "amount": 6,
+        "unit": null,
+        "notes": null
+      },
+      {
+        "name": "oregano",
+        "source_text": "1 tl oregano",
+        "amount": 1,
+        "unit": "theelepel",
+        "notes": null
+      },
+      {
+        "name": "paneermeel",
+        "source_text": "1 el paneermeel",
+        "amount": 1,
+        "unit": "eetlepel",
+        "notes": null
+      },
+      {
+        "name": "Quichevorm (24-26 cm)",
+        "source_text": "Quichevorm (24-26 cm)",
+        "amount": null,
+        "unit": null,
+        "notes": null
+      }
+    ],
+    "instructions": [
+      {
+        "step": 1,
+        "description": "Verwarm de oven voor op 200 °C."
+      },
+      {
+        "step": 2,
+        "description": "Laat de bladerdeegvellen iets ontdooien. Bekleed een ingevette quichevorm of springvorm ermee en druk de randen goed aan."
+      },
+      {
+        "step": 3,
+        "description": "Bestrooi de bodem met het paneermeel."
+      },
+      {
+        "step": 4,
+        "description": "Halveer de cherrytomaatjes en verdeel ze over de bodem."
+      },
+      {
+        "step": 5,
+        "description": "Snijd de mozzarella in dunne plakken en vervolgens in kleinere stukjes. Verdeel die ook over de bodem."
+      },
+      {
+        "step": 6,
+        "description": "Klop in een kom de eieren los met crème fraîche, pesto, oregano, peper en zout. Giet dit mengsel over de quichevulling."
+      },
+      {
+        "step": 7,
+        "description": "Strooi de pijnboompitten erover en verdeel eventueel nog een beetje extra pesto bovenop."
+      },
+      {
+        "step": 8,
+        "description": "Bak de quiche caprese in het midden van de oven in ca. 35 min goudbruin en gaar."
+      },
+      {
+        "step": 9,
+        "description": "Laat de quiche even afkoelen voor je hem aansnijdt, dan snijdt hij mooier. Ik gebruik zelf altijd een kartelmes, dat gaat net wat makkelijker bij een bladerdeegkorst."
+      }
+    ]
+  }
+}
