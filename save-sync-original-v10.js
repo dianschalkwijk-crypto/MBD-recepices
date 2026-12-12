@@ -3,6 +3,7 @@
   window.__mbdSaveSyncV10=true;
 
   let pendingPhoto=null;
+  let photoRequest=0;
   let busy=false;
   const $=s=>document.querySelector(s);
   function sourceKindFromUrl(raw){
@@ -37,12 +38,15 @@
     box.innerHTML=
       "<label for='mbdPhotoInput' style='display:block;font-weight:700'>Receptfoto</label>"+
       "<input id='mbdPhotoInput' type='file' accept='image/*' style='display:block;width:100%;margin-top:8px'>"+
+      "<button type='button' id='mbdPhotoPasteBtn' class='secondary'>Plak beeld</button><div id='mbdPhotoPasteZone' contenteditable='true' role='textbox' aria-label='Receptfoto plakken' style='padding:12px;border:1px dashed #bdb0a5;border-radius:9px;margin-top:8px'>Houd hier ingedrukt en kies Plak</div>"+
       "<img id='mbdPhotoPreview' alt='Voorbeeld receptfoto' style='display:none;width:112px;height:112px;object-fit:cover;border-radius:12px;margin-top:8px'>"+
       "<div id='mbdPhotoStatus' style='font-size:12px;margin-top:6px'>Optioneel · wordt opgeslagen in Notion → Foto.</div>";
 
     btn.before(box);
+    window.MBDImageInput?.bind($("#mbdPhotoInput"),{button:$("#mbdPhotoPasteBtn"),zone:$("#mbdPhotoPasteZone"),status:$("#mbdPhotoStatus")});
 
     $("#mbdPhotoInput").addEventListener("change",function(){
+      const request=++photoRequest;
       const file=this.files&&this.files[0];
       const status=$("#mbdPhotoStatus");
       const preview=$("#mbdPhotoPreview");
@@ -62,12 +66,15 @@
         return;
       }
 
+      status.textContent="Foto wordt verwerkt…";
       const reader=new FileReader();
       reader.onerror=()=>status.textContent="Foto kon niet worden gelezen.";
       reader.onload=()=>{
+        if(request!==photoRequest)return;
         const image=new Image();
         image.onerror=()=>status.textContent="Foto kon niet worden verwerkt.";
         image.onload=()=>{
+          if(request!==photoRequest)return;
           const scale=Math.min(1,1600/Math.max(image.width,image.height));
           const canvas=document.createElement("canvas");
           canvas.width=Math.max(1,Math.round(image.width*scale));
@@ -106,6 +113,7 @@
     b.onclick=()=>{
       try{currentDraft=null}catch(_){}
       pendingPhoto=null;
+      if($("#sourceImage")){$("#sourceImage").value="";$("#sourceImage").dispatchEvent(new Event("change"));}
       if($("#sourceUrl"))$("#sourceUrl").value="";
       if($("#sourceText"))$("#sourceText").value="";
       if($("#reviewTitle"))$("#reviewTitle").value="";
@@ -152,6 +160,7 @@
     if(typeof currentDraft==="undefined"||!currentDraft)return;
 
     event.preventDefault();
+    if($("#mbdPhotoInput")?.files?.length&&!pendingPhoto){showMessage($("#importMessage"),"De gekozen foto is nog niet klaar. Wacht tot het voorbeeld zichtbaar is, of kies de foto opnieuw.");return;}
     event.stopImmediatePropagation();
 
     const title=($("#reviewTitle")?.value||currentDraft.title||"").trim();

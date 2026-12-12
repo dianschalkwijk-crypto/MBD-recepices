@@ -83,6 +83,18 @@ function parseLdRecipe(html:string){
  }
  return null;
 }
+// Some recipe sites publish the complete recipe in the page, without Recipe JSON-LD.
+// Read actual visible recipe sections rather than sending only a short SEO summary.
+function visibleRecipe(html:string){
+ const clean=html.replace(/<(script|style|noscript|nav|header|footer|svg)\b[^>]*>[\s\S]*?<\/\1>/gi,' ');
+ const blocks=[...clean.matchAll(/<(?:article|main)\b[^>]*>([\s\S]*?)<\/(?:article|main)>/gi)].map(m=>m[1]);
+ for(const block of [...blocks,clean]){
+  const text=dec(block.replace(/<(?:br|\/p|\/div|\/li|\/h[1-6]|\/section|\/ul|\/ol)\b[^>]*>/gi,'\n').replace(/<[^>]*>/g,' ')).replace(/\u00a0/g,' ').split('\n').map(s=>s.replace(/[ \t]+/g,' ').trim()).filter(Boolean).join('\n');
+  const start=text.search(/(?:^|\n)(?:Ingredi[eë]nten|Ingredients?)\b/i),steps=text.search(/(?:^|\n)(?:Bereiding(?:swijze)?|Instructions?|Directions?|Method|Hoe maak je)\b/i);
+  if(start>=0&&steps>start&&/\d|[¼½¾⅓⅔]/.test(text.slice(start,steps)))return text.slice(Math.max(0,start-350),start+55000);
+ }
+ return '';
+}
 function socialAuthor(text:string){
  return (text.match(/- ([a-z0-9_.]+) on (?:January|February|March|April|May|June|July|August|September|October|November|December)/i)||[])[1]||null;
 }
@@ -92,8 +104,8 @@ export async function readRecipeSource(raw:string){
  const ld=parseLdRecipe(html);
  if(ld&&(ld.ingredients.length||ld.instructions.length)){const text=[ld.title,ld.ingredients.length?'Ingrediënten:\n'+ld.ingredients.join('\n'):'',ld.instructions.length?'Bereiding:\n'+ld.instructions.join('\n'):''].filter(Boolean).join('\n\n');return {sourceURL:url.toString(),sharedText:text.slice(0,60000),sourceAuthor:ld.author||null,text:text.slice(0,60000),author:ld.author||null,extraction:'recipe-jsonld'}}
  const description=meta(html,'og:description')||meta(html,'description')||meta(html,'twitter:description'),title=meta(html,'og:title')||meta(html,'twitter:title')||dec((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)||[])[1]||'');
- const text=[title,description].map(x=>String(x||'').replace(/\s+/g,' ').trim()).filter(Boolean).join('\n').trim().slice(0,60000),author=socialAuthor(description);
+ const visible=visibleRecipe(html),text=(visible?[title,visible]:[title,description]).map(x=>String(x||'').trim()).filter(Boolean).join('\n').trim().slice(0,60000),author=socialAuthor(description);
  if(text.length<10)throw Object.assign(Error('Geen bruikbare recepttekst gevonden. Voeg de caption, transcriptie of een receptfoto toe.'),{status:422,code:'SOURCE_TEXT_REQUIRED'});
- return {sourceURL:url.toString(),sharedText:text,sourceAuthor:author,text,author,extraction:'page-metadata'};
+ return {sourceURL:url.toString(),sharedText:text,sourceAuthor:author,text,author,extraction:visible?'recipe-page-text':'page-metadata'};
 }
 export default async function handler(req:any,res:any){res.setHeader('Cache-Control','no-store');if(req.method!=='POST')return res.status(405).json({message:'POST required'});try{return res.status(200).json(await readRecipeSource(String(req.body?.url||'')))}catch(e:any){if(e?.name==='AbortError')return res.status(504).json({message:'Bron ophalen duurde te lang',code:'SOURCE_TIMEOUT'});if(String(e?.message||'').includes('Niet ondersteunde'))return res.status(400).json({message:'Niet ondersteunde of onveilige link',code:'SOURCE_INVALID'});return res.status(e?.status||422).json({message:e?.status?e.message:'Link kon niet automatisch worden uitgelezen',code:e?.code||'SOURCE_UNAVAILABLE'})}}
