@@ -946,3 +946,8 @@ Recente bestaande Notionaanvulling van 9 december daadwerkelijk gelezen: MadeByD
 ### Toegangscontrole kookboek 23 · 13 december 2026
 
 Exacte bewaarde Library-link in Cloud-browser geopend. Browser toont Log in/Sign up en Not Found, zonder aangemelde account: geen toegang tot privé-PDF aangetoond en geen bewijs van verwijderd/ontbrekend bestand. Geen PDF-download, kopie of SHA-256 geclaimd. Aanmelden door gebruiker nodig om bestandsback-up te vervolgen; bestaande registerverwijzing blijft behouden. Geen recepten-/fotohercontrole.
+
+
+## Ontvangen kookboeken 24–30 · 13 december 2026
+
+Zeven nieuwe PDF-bijlagen daadwerkelijk geopend, byte-identiek privé gearchiveerd onder /workspace/private-backups/received-20261213 en opnieuw geopend. Exacte ontvangen/archiefpaden, oorspronkelijke namen, groottes, pagina-aantallen en SHA256 per bestand vastgelegd in docs/ORIGINAL_PRINT_FILES_20261206.md. Boek 28 A5 apart van eerdere 62-pagina-versie gehouden. Geen database-/fotohercontrole, geen import of vervanging. Boek 23 niet in deze bijlagen; alleen bestaande Librarylink, back-up daarvan nog open.
