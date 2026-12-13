@@ -1,5 +1,18 @@
 # Eerdere drukbestanden teruggevonden · 6 december 2026
 
+## Actuele correctie · 13 december 2026
+
+Notion **Bronbestanden & status**, laatst gewijzigd **9 december 2026 13:44 UTC**, bevat inmiddels directe privé-Librarylinks onder ‘Originele PDF’s · Boeken 23–30’. Oudere ontbrekendstatussen hieronder zijn historisch.
+
+- Kookboek 23: `MadeByDian_Kookboek_23.pdf`, **51 pagina’s volgens bronregister**.
+- Stabiele Library-file-ID: `libfile_f342d75826188191b3ff301b3de393fd`.
+- Bestaande link: https://chatgpt.com/library?file_id=libfile_f342d75826188191b3ff301b3de393fd&account_id=personal
+- Gecontroleerd register: https://app.notion.com/p/3d6486648ea98157bb14c8d39c5f5755
+- Directe verwijzing daadwerkelijk uitgelezen; PDF-bytes deze uitvoering niet geopend/gekopieerd, dus geen SHA-256 vastgesteld. Geen vervangende PDF of herkeuring.
+- Gebruiker bevestigt recente bespreking in chats. De recente registeraanvulling is teruggevonden; andere ChatGPT-gesprekken zijn niet integraal doorzoekbaar met beschikbare tools. Gerichte bestandszoekactie op Recepten-Space-root gaf geen passages, geen bewijs van afwezigheid uit Library/andere chats.
+
+Ook boeken 24–30 hebben nu links op dezelfde Notionpagina; geen inhoudelijke hercontrole uitgevoerd. De oudere mededeling ‘geen directe Libraryfile-ID’ is voor boek 23 vervallen. Bestaande privéopslag behouden; geen herupload nodig om deze verwijzing vast te leggen.
+
 Gebruiker vermoedde terecht dat de PDF's al eerder waren opgeslagen. De vorige zoekronde keek lokaal en in Drive, maar nam de bestaande Notionbijlagen en Dropboxmap niet mee. De algemene uitspraak ontbrekende historische drukbestanden was daardoor te breed.
 
 ## Werkelijk gevonden
