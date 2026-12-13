@@ -50,3 +50,8 @@ Dropbox-bestandsnaamzoekopdrachten MadeByDian Library / MadeByDian23 / Kookboek 
 | MadeByDian_Kookboek_28_DEFINITIEF.pdf | Oorspronkelijke definitieveLibraryversie29sep,44recepten/62A5pagina's volgensregister | Zelfdebronpagina; exactenaamsearchDropbox én verbondenDrive8dec0resultaten; niet als geopend/ontvangeninwerkruimte voorstellen |
 
 Voor24–27/29/30 zijn in de geraadpleegde registerpassage alleen boeknummers genoemd; geen precieze filenames verzinnen. Oorspronkelijke19A5links staan al in cookbook-originals.json. Geen herupload van bekende19set vragen. Tijdelijke signedURLs niet als duurzame locatie gebruiken. Exacte naam/versie/hash/locatie/status wordt voortaan vastgelegd volgens repositoryAGENTS; een registervermelding is geen ontvangstbewijs.
+
+
+### Toegangscontrole kookboek 23 · 13 december 2026
+
+Exacte bewaarde Library-link in Cloud-browser geopend. Browser toont Log in/Sign up en Not Found, zonder aangemelde account: geen toegang tot privé-PDF aangetoond en geen bewijs van verwijderd/ontbrekend bestand. Geen PDF-download, kopie of SHA-256 geclaimd. Aanmelden door gebruiker nodig om bestandsback-up te vervolgen; bestaande registerverwijzing blijft behouden. Geen recepten-/fotohercontrole.

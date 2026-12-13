@@ -941,3 +941,8 @@ Oorspronkelijknaam `MadeByDian_Receptuitwerking_v1.0_werkbestand.xlsx`,ontvangen
 ## Kookboek 23 terugvindverwijzing hersteld · 13 december 2026
 
 Recente bestaande Notionaanvulling van 9 december daadwerkelijk gelezen: MadeByDian_Kookboek_23.pdf, 51 pagina’s volgens register, Library-ID libfile_f342d75826188191b3ff301b3de393fd. Directe privélink en bewijsgrens vastgelegd bovenaan docs/ORIGINAL_PRINT_FILES_20261206.md. Oud lokaal oordeel zonder directe file-ID hiermee achterhaald; geen verdwenen bestand claimen of herupload vragen. PDF-bytes niet opnieuw geopend; geen hash verzonnen. Recente registervastlegging teruggevonden, geen claim alle andere ChatGPT-chats te hebben doorzocht. Geen recepten/foto’s/appgegevens gewijzigd of controles heropend.
+
+
+### Toegangscontrole kookboek 23 · 13 december 2026
+
+Exacte bewaarde Library-link in Cloud-browser geopend. Browser toont Log in/Sign up en Not Found, zonder aangemelde account: geen toegang tot privé-PDF aangetoond en geen bewijs van verwijderd/ontbrekend bestand. Geen PDF-download, kopie of SHA-256 geclaimd. Aanmelden door gebruiker nodig om bestandsback-up te vervolgen; bestaande registerverwijzing blijft behouden. Geen recepten-/fotohercontrole.
