@@ -2,6 +2,13 @@
 
 Hervatpunt 1 december 2026. Bestaande recepten/foto's/goedkeuringen niet opnieuw controleren. Lees het laatste hervatpunt hieronder; oudere releaseverwijzingen zijn historie. Bewijs in WORK_STATUS.md. Geen globaal voltooiingspercentage zonder afgebakende scope.
 
+## Actueel hervatpunt · 14 december 2026
+
+- Beeld plakken bij opgeslagen recepten afgerond en gepubliceerd via PR78; 12 lokale en 4 live browserchecks desktop/iPhoneformaat geslaagd. Receptvenster → Receptfoto toevoegen of vervangen → Plak beeld → Foto opslaan. Geen gebruikersfoto’s vervangen tijdens tests.
+- Ontvangen PDF’s boeken23–30 daadwerkelijk privé gearchiveerd, geopend en kopiehash gecontroleerd; exacte bestandsnamen/paden/pagina’s/SHA256 in docs/ORIGINAL_PRINT_FILES_20261206.md. Boek23 nu51pagina’s daadwerkelijk ontvangen, geen aanmelding of herupload nodig. Boek28 ontvangen A5/48pagina’s apart van genoemde62pagina-versie. Alle oudere ontbrekend-/downloadblokkades voor deze ontvangen bestanden zijn historie.
+- Recente kookboekregisteraanvulling uit Notion is vastgelegd. Oorspronkelijke andere ChatGPT-gesprekken niet integraal toegankelijk: geen bewijs dat afspraken ontbreken, geen onbeperkte nieuwe zoektaak of vraag om dezelfde bestanden opnieuw.
+- Er is na deze reparatie geen zelfstandig uitvoerbaar technisch punt vastgesteld. AH op gebruikersverzoek geparkeerd; eerdere goedkeuringen/foto’s niet heropenen. Persoonlijke proeven en ontoegankelijke bronnen blijven begrensd, niet fictief afronden en niet telkens als nieuwe opdracht presenteren.
+
 1. Voortgang ordenen — dit overzicht. Reeds gebouwd: dagelijkse ideeën, zes eetmomenten, mealprep, gezamenlijke boodschappen, voorraad/diepvries, collecties, gourmet/camping/etentjes, bronlinks, foto's/zoom en beperkte scores. Dit is geen herbevestiging van alle praktijktests.
 2. Gezinsrichtlijnen — actuele Schijf van Vijf2026-bronnen, persoonsprofielen Mama/Jake/Mace, passende dag-/weekhoeveelheden. Persoonlijke toepassing wacht op leeftijd, richtlijnprofiel, eetvoorkeur en relevante beperkingen. Geen allergieën of lichaamsgegevens afleiden.
 3. Werkelijk gegeten — expliciete registratie per persoon en voedingsgroep; gepland/besteld/gekocht telt niet als gegeten. Correcties, verwijderen en herimport zonder dubbeltellen. Receptkoppeling alleen als verwijzing, voedingsgroephoeveelheden zelf controleren; geen automatische ingrediëntenclassificatie gokken.

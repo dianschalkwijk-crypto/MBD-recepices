@@ -977,3 +977,8 @@ Afgerond: appwijziging, gerichte tests, publicatie en bron-/archiefregistraties 
 - Bestaande Libraryverwijzing blijft behouden: `libfile_f342d75826188191b3ff301b3de393fd`. Byte-identiteit met de niet gedownloade Libraryversie niet geclaimd.
 
 De eerdere open status ‘geen PDF-back-up kookboek23 / aanmelden nodig’ is hiermee vervallen. Voor dit ontvangen bestand is geen Cloud-browseraanmelding of herupload meer nodig. Bestandsidentiteit en pagina-aantal gecontroleerd; geen herkeuring van goedgekeurde recepten/foto’s, geen app-import of vervanging. Samen met de eerder ontvangen zeven PDF’s zijn de ontvangen boeken23–30 nu privé gearchiveerd. Boek28 blijft de afzonderlijke ontvangen A5-variant; geen claim dat de 62-pagina-versie ook is ontvangen. Andere-chatbespreking blijft een afzonderlijke toegangslimiet en blokkeert deze bestandsopslag niet.
+
+
+## Volgend punt: resterende-status bijgewerkt · 14 december 2026
+
+Op verzoek ‘volgend punt’ uitsluitend voortgangsregister gelezen en actueel hervatpunt in docs/REMAINING_PHASES.md toegevoegd. Verouderde open fotoplak-/PDF23–30-toegangsstatussen expliciet afgesloten op bestaand uitvoeringsbewijs, historie behouden. Geen nieuwe zelfstandige technische taak vastgesteld; andere-chattoegang niet opgelost/geclaimd, geen nieuwe volledige audit, geen AH-herstart. Dit voorkomt opnieuw zoeken naar reeds ontvangen PDF’s of bouwen van afgeronde functies.
