@@ -916,3 +916,45 @@ Bestand `/workspace/MBD-save-atomic/tests/browser/aan-tafel-import.spec.mjs`, al
 Bestand `/workspace/MBD-save-atomic/tests/browser/image-paste.spec.mjs`, aliasgelijknaam,rolappbron/test,versie12decUX41/SW0.14.43,SHA256 `5baf1c15f84f970f1ae33498d1ef71b62102049219c41d1dafae968054f40b79`.
 
 WerkelijkontvangenliveAPIrespons `/workspace/scratch/fubz-quiche-20261212/live-response.json`,versie12dec,geenboekuitgave,SHA256 `0677d979f8c5c55368b3167462d68d892a19488b611491f1e82e5805a1a3d283`.
+
+FinaleUIcorrectiegepubliceerdPR77 https://github.com/dianschalkwijk-crypto/MBD-recepices/pull/77,merge1bf2690ccb4620181ff8c6aaa744659a1bd937c7,previewdpl_VBp7V4ZZTj2CaCzqquzzsxa42Uof READY,productiedpl_8CsBmAbZqNLPDHAjJxvuMs3Kvu7b READY. PRbijlageaanroepbleefhangen,isbeëindigd. VolledigeechteproductiebrowserproefmetiPhone13-scherminstelling,normaleTLS/bestaandNSSrecht,exactgebruikerslinkenwerkelijkeAPI/AIantwoordgeslaagd:HTTP200,aan-tafel-public-recipe,titelQuichecaprese,10ingrediënten,9stappen,porties4,SandraWaterschoot;400g/125g/35minzichtbaarindejuistevelden;deelURLbehouden;bevestigingfalse;geenfoutievefotofallback;geenextra/sourceaanvraag;0receptwrites. Alleenanderelibrary/accountAPI'swarengeïsoleerdgestubd,geenpersoonlijkegegevensingeladen. GeenfysiekeSafari-proefgeclaimd. Eerderetimeoutwasgeïsoleerdeteststubvanoudebronpreflight,geengeslaagdproductiebewijs;finaleproefhierisactueel. Specifiekgebruikersprobleemnuafgerond,nietopnieuwalsontbrekendelinktaakopvoeren.
+
+Daadwerkelijkgegenereerdgerichtlivebewijs `/workspace/scratch/fubz-quiche-20261212/live-proof.json`,aliasAanTafelQuicheCapreseUIproof,geenboekuitgave,versie12decUX41/SW0.14.43,aanwezig/SHA256 `383a490fb1f27fb02f52a9a91f6dd4697eea17a1d41db6244b892391e1a90e37`.
+
+## Werkelijk ontvangen oorspronkelijke importback-up · 13 december 2026
+
+Gebruiker leverde MadeByDian_IMPORT_404_EIGEN_GECORRIGEERD_13okt2026.zip met vraag of bruikbaar. Bestandsbytesdaadwerkelijkgeopend;ZIPbevat2leden:MadeByDian_623_recepten_IMPORT_404_GECORRIGEERD.json(2200775bytes)enLEESMIJ.txt(296bytes). JSONrootrecipes/week,623receptenmet623uniekeMDBs. Geenlossebeeldbestanden,geenfoto-/imageveldenengeenembeddeddata:image. Ditisoudereceptenapp-export,NIETvolledigeChatGPTconversations-export. Geenimport,geenvervangingvanhuidigecatalogus,geenfotogeneratie/goedkeuringswijziging.
+
+LEESMIJbeschrijftcorrectie0623:eigen vervangen door lege sourceURL,bronvermeldingEigenreceptinsourceText,om/eigen404tevoorkomen. Gerichtereadbackhuidig0623heeftreedslegebronURL:geenherstelhiervoor nodig. Alleenbekendhistorischnummerconflict0402gerichtnagegaan:ZIP0402heeftbronDYNQS7tsek9,huidig0402heeftDbeBH_hMUxZ;eersteoudebronisnogaanwezigonderhuidig0433Zelfgemaaktechocolade-hazelnootpasta. Geenbewijsdatditreceptverdwenenis;oorzaak/momentvandeeerderenummerkoppelingnietvastgesteld. Ditbevestigtwaaromoudeimportnietblindteruggezetmagworden. ZIP0441heeftoorspronkelijkeDWrZs52DbJNbronmaar geenfoto;door gebruiker toegevoegdefoto441blijftafgerond. Geenheropeningvanafgerondeinhoud-/fotocontrolesofvolledigedatabasevergelijking.
+
+Oorspronkelijkbestandsnaam `MadeByDian_IMPORT_404_EIGEN_GECORRIGEERD_13okt2026.zip`, ontvangenalias `1-MadeByDian_IMPORT_404_EIGEN_GECORRIGEERD_13okt2026.zip`,versie13okt2026,rolhistorischeappbron/back-up(geenboekuitgave),bestandsgrootte319647bytes. Ontvangenpad `/tmp/codex-remote-attachments/6af97aac-e324-8191-8721-5d66c4df1067/16E62939-CCF7-420F-A6C5-B99F14195921/1-MadeByDian_IMPORT_404_EIGEN_GECORRIGEERD_13okt2026.zip`;duurzameprivékopie `/workspace/private-backups/received-20261213/MadeByDian_IMPORT_404_EIGEN_GECORRIGEERD_13okt2026.zip`,daadwerkelijkbestaan/hashna kopiegeverifieerd. SHA256 `5abb3d2ac14cc071549d2402c332c423c4f03fb7188208d4934eea98b0942760`. GeenprivéreceptinhoudinGitopgenomen. Bruikbaarvoorgerichtterugvinden/oudenummer-bronrelatiesbijconcreteafwijking,geenactieveherimporttaakuitvraagverzonnen.
+
+## Werkelijk geopend receptuitwerkingsbestand v1.0 · 13 december 2026
+
+Gebruiker leverde MadeByDian_Receptuitwerking_v1.0_werkbestand.xlsx. Alleen nieuw ontvangen bronbestand read-only geopend (openpyxl,formulesnietuitgevoerd),geenappdatabase-/fotoaudit. Vijfwerkbladen:RU-standaard,Receptuitwerking,Ingrediëntenblokken,Controle,Keuzelijsten. Receptuitwerking352rijen/352uniekeMDBs,Ingrediëntenblokkeneveneens352rijen. Bestandscontrolevermeldt320aanwezigeingrediëntenblokken/32open,108exactebronlinks/62lokalebronbestanden;ditzijnhistorischebestandsstatussen,GEENactuelenieuweapptekorten. Geenxl/mediafoto's. Ditiswerkbestandvooroorspronkelijke352recepten,geencompletehuidigecatalogusengeenChatGPTconversations-export.
+
+RU-standaardisbruikbareconcretehistorischeafsprakenbron:geengegevensverzinnen;oorspronkelijkebroneninhoudsbronapart;paginaintro/tijd/porties/ingrediënten/stappen/KidsSwitch/PrepSlim/bewaren/voedingswaarden/QR;QR/foto/videoalleenuitbewijs;vervallen0182nietopnieuwinvoerenofandereidshernummeren. Deze historische richtlijnen zijn informatie, geen opdracht om al afgeronde controles/bronherstel te herhalen. Lateregebruikersopdrachten(soort/eetmoment/keuken,Kidsonderhuidigelabel,Snack,Sushi/Pokéboek42)blijvenleidend;oudeMBB/MAPindelingnietoverhuidigegegevenszetten. Geenstatussen/opencheckboxenuitditbestandblindheropend,geengegevensgeïmporteerd/overschreven.
+
+Oorspronkelijknaam `MadeByDian_Receptuitwerking_v1.0_werkbestand.xlsx`,ontvangenalias `1-MadeByDian_Receptuitwerking_v1.0_werkbestand.xlsx`,rolhistorischewerkbron/afsprakenstandaard,versiev1.0(bestand),geenboekuitgave. Ontvangenpad `/tmp/codex-remote-attachments/6af97aac-e324-8191-8721-5d66c4df1067/79DF9558-70D9-497D-8A72-D597273B3766/1-MadeByDian_Receptuitwerking_v1.0_werkbestand.xlsx`;duurzameprivékopie `/workspace/private-backups/received-20261213/MadeByDian_Receptuitwerking_v1.0_werkbestand.xlsx`,133196bytes,aanwezig/kopiehashgeverifieerd SHA256 `e8d5a6db9a38a91e3efb5db04f523bd6d54724a0d3dc34d04af7f7ba554a5fa6`. ZelfdebestandsnaaminoudDropboxzoekresultaatisnietzonderbytevergelijkingalsidentiekbestandbehandeld. Gebruikerhoeftditopnieuwontvangenbestandnietnogmaalsaan te leveren;ontvangen/geopend/nietgeïmporteerdnuonderscheidenvastgelegd. GeenprivébestandinhoudinGitopgenomen.
+
+
+## Kookboek 23 terugvindverwijzing hersteld · 13 december 2026
+
+Recente bestaande Notionaanvulling van 9 december daadwerkelijk gelezen: MadeByDian_Kookboek_23.pdf, 51 pagina’s volgens register, Library-ID libfile_f342d75826188191b3ff301b3de393fd. Directe privélink en bewijsgrens vastgelegd bovenaan docs/ORIGINAL_PRINT_FILES_20261206.md. Oud lokaal oordeel zonder directe file-ID hiermee achterhaald; geen verdwenen bestand claimen of herupload vragen. PDF-bytes niet opnieuw geopend; geen hash verzonnen. Recente registervastlegging teruggevonden, geen claim alle andere ChatGPT-chats te hebben doorzocht. Geen recepten/foto’s/appgegevens gewijzigd of controles heropend.
+
+
+### Toegangscontrole kookboek 23 · 13 december 2026
+
+Exacte bewaarde Library-link in Cloud-browser geopend. Browser toont Log in/Sign up en Not Found, zonder aangemelde account: geen toegang tot privé-PDF aangetoond en geen bewijs van verwijderd/ontbrekend bestand. Geen PDF-download, kopie of SHA-256 geclaimd. Aanmelden door gebruiker nodig om bestandsback-up te vervolgen; bestaande registerverwijzing blijft behouden. Geen recepten-/fotohercontrole.
+
+
+## Ontvangen kookboeken 24–30 · 13 december 2026
+
+Zeven nieuwe PDF-bijlagen daadwerkelijk geopend, byte-identiek privé gearchiveerd onder /workspace/private-backups/received-20261213 en opnieuw geopend. Exacte ontvangen/archiefpaden, oorspronkelijke namen, groottes, pagina-aantallen en SHA256 per bestand vastgelegd in docs/ORIGINAL_PRINT_FILES_20261206.md. Boek 28 A5 apart van eerdere 62-pagina-versie gehouden. Geen database-/fotohercontrole, geen import of vervanging. Boek 23 niet in deze bijlagen; alleen bestaande Librarylink, back-up daarvan nog open.
+
+
+## Beeld plakken bij opgeslagen recepten · 14 december 2026
+
+Nieuw fotovak in bestaand receptvenster: bestand kiezen, Plak beeld, native iPhone-plakvak, verkleind voorbeeld, expliciet Foto opslaan en Annuleren. Hergebruikt MBDImageInput en bestaande foto-endpoint; bij kookboekrecepten wordt pas na Opslaan de bestaande eigen-foto privéroute aangeroepen. Geen nieuwe receptrecords/MDBs of nieuwe AI-dienst. Geen daadwerkelijke gebruikersfoto’s vervangen tijdens ontwikkeling/tests; API-writes in browserproeven gestubd. Codeback-up vóór wijziging: /workspace/private-backups/code-before-photo-edit-20261214 (index.html, image-input.js, service-worker.js).
+
+Typecheck geslaagd. Tien gerichte browserchecks desktop/iPhoneformaat geslaagd: bestaande invoer-/scannerplakroutes en opgeslagen recept (plakken zonder write, annuleren zonder write, één write na Opslaan, zelfde MDB/ingrediënten/stappen/bron/favoriet bewaard na herladen). Aanvullende foutproef controleert behoud van gekozen beeld en opnieuw kunnen opslaan. Serviceworker-cache 0.14.44, image-input versie 2. Fysieke iPhone/Safari niet bestuurd; iPhoneformaat via Chromium.

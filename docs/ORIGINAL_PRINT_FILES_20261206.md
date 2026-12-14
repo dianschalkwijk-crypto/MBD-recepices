@@ -1,5 +1,18 @@
 # Eerdere drukbestanden teruggevonden · 6 december 2026
 
+## Actuele correctie · 13 december 2026
+
+Notion **Bronbestanden & status**, laatst gewijzigd **9 december 2026 13:44 UTC**, bevat inmiddels directe privé-Librarylinks onder ‘Originele PDF’s · Boeken 23–30’. Oudere ontbrekendstatussen hieronder zijn historisch.
+
+- Kookboek 23: `MadeByDian_Kookboek_23.pdf`, **51 pagina’s volgens bronregister**.
+- Stabiele Library-file-ID: `libfile_f342d75826188191b3ff301b3de393fd`.
+- Bestaande link: https://chatgpt.com/library?file_id=libfile_f342d75826188191b3ff301b3de393fd&account_id=personal
+- Gecontroleerd register: https://app.notion.com/p/3d6486648ea98157bb14c8d39c5f5755
+- Directe verwijzing daadwerkelijk uitgelezen; PDF-bytes deze uitvoering niet geopend/gekopieerd, dus geen SHA-256 vastgesteld. Geen vervangende PDF of herkeuring.
+- Gebruiker bevestigt recente bespreking in chats. De recente registeraanvulling is teruggevonden; andere ChatGPT-gesprekken zijn niet integraal doorzoekbaar met beschikbare tools. Gerichte bestandszoekactie op Recepten-Space-root gaf geen passages, geen bewijs van afwezigheid uit Library/andere chats.
+
+Ook boeken 24–30 hebben nu links op dezelfde Notionpagina; geen inhoudelijke hercontrole uitgevoerd. De oudere mededeling ‘geen directe Libraryfile-ID’ is voor boek 23 vervallen. Bestaande privéopslag behouden; geen herupload nodig om deze verwijzing vast te leggen.
+
 Gebruiker vermoedde terecht dat de PDF's al eerder waren opgeslagen. De vorige zoekronde keek lokaal en in Drive, maar nam de bestaande Notionbijlagen en Dropboxmap niet mee. De algemene uitspraak ontbrekende historische drukbestanden was daardoor te breed.
 
 ## Werkelijk gevonden
@@ -37,3 +50,37 @@ Dropbox-bestandsnaamzoekopdrachten MadeByDian Library / MadeByDian23 / Kookboek 
 | MadeByDian_Kookboek_28_DEFINITIEF.pdf | Oorspronkelijke definitieveLibraryversie29sep,44recepten/62A5pagina's volgensregister | Zelfdebronpagina; exactenaamsearchDropbox én verbondenDrive8dec0resultaten; niet als geopend/ontvangeninwerkruimte voorstellen |
 
 Voor24–27/29/30 zijn in de geraadpleegde registerpassage alleen boeknummers genoemd; geen precieze filenames verzinnen. Oorspronkelijke19A5links staan al in cookbook-originals.json. Geen herupload van bekende19set vragen. Tijdelijke signedURLs niet als duurzame locatie gebruiken. Exacte naam/versie/hash/locatie/status wordt voortaan vastgelegd volgens repositoryAGENTS; een registervermelding is geen ontvangstbewijs.
+
+
+### Toegangscontrole kookboek 23 · 13 december 2026
+
+Exacte bewaarde Library-link in Cloud-browser geopend. Browser toont Log in/Sign up en Not Found, zonder aangemelde account: geen toegang tot privé-PDF aangetoond en geen bewijs van verwijderd/ontbrekend bestand. Geen PDF-download, kopie of SHA-256 geclaimd. Aanmelden door gebruiker nodig om bestandsback-up te vervolgen; bestaande registerverwijzing blijft behouden. Geen recepten-/fotohercontrole.
+
+
+## Zeven PDF’s daadwerkelijk ontvangen en gearchiveerd · 13 december 2026
+
+Bestanden uit de nieuwe bijlage byte-identiek gekopieerd naar privéback-up; ieder archiefbestand opnieuw geopend met PDF-parser en hash vergeleken. Alleen bestandsidentiteit/pagina-aantal gecontroleerd, geen herkeuring van recepten/foto’s en geen app-import. Ontvangen aliassen en paden hieronder; oorspronkelijke naam is de naam zonder numeriek uploadvoorvoegsel.
+
+- **MadeByDian_Kookboek_30_DEFINITIEF.pdf** · 35 pagina’s · 219302 bytes · SHA256 `30271ee2abb1d1e50837de8335b41b76c1b3e47379a82571cf7bf19b0166a454`
+  - Ontvangen: `/tmp/codex-remote-attachments/6af97aac-e324-8191-8721-5d66c4df1067/4F53E32D-977C-4E96-AB1F-FBB65D76FFE3/1-MadeByDian_Kookboek_30_DEFINITIEF.pdf`
+  - Privéarchief: `/workspace/private-backups/received-20261213/MadeByDian_Kookboek_30_DEFINITIEF.pdf`
+- **MadeByDian_Kookboek_27_DEFINITIEF.pdf** · 46 pagina’s · 2032136 bytes · SHA256 `9b418247ff925813182d65c1fbdf27fc9368dc5b62201e4e16c5602e17e9aee9`
+  - Ontvangen: `/tmp/codex-remote-attachments/6af97aac-e324-8191-8721-5d66c4df1067/4F53E32D-977C-4E96-AB1F-FBB65D76FFE3/2-MadeByDian_Kookboek_27_DEFINITIEF.pdf`
+  - Privéarchief: `/workspace/private-backups/received-20261213/MadeByDian_Kookboek_27_DEFINITIEF.pdf`
+- **MadeByDian_Kookboek_28_DEFINITIEF_A5.pdf** · 48 pagina’s · 319216 bytes · SHA256 `da8e68611b7f8acd4dfe493e5513fe82d25d8a162b4312872c25f04060dee45d`
+  - Ontvangen: `/tmp/codex-remote-attachments/6af97aac-e324-8191-8721-5d66c4df1067/4F53E32D-977C-4E96-AB1F-FBB65D76FFE3/3-MadeByDian_Kookboek_28_DEFINITIEF_A5.pdf`
+  - Privéarchief: `/workspace/private-backups/received-20261213/MadeByDian_Kookboek_28_DEFINITIEF_A5.pdf`
+- **MadeByDian_Kookboek_29_DEFINITIEF.pdf** · 48 pagina’s · 4926328 bytes · SHA256 `affcdc4837b4a7a22d7396affb063454f94f3e32623ce74d98a42ee230593c46`
+  - Ontvangen: `/tmp/codex-remote-attachments/6af97aac-e324-8191-8721-5d66c4df1067/4F53E32D-977C-4E96-AB1F-FBB65D76FFE3/4-MadeByDian_Kookboek_29_DEFINITIEF.pdf`
+  - Privéarchief: `/workspace/private-backups/received-20261213/MadeByDian_Kookboek_29_DEFINITIEF.pdf`
+- **MadeByDian_Kookboek_26_DEFINITIEF.pdf** · 46 pagina’s · 5912385 bytes · SHA256 `2c75a9a508dcb464761f9c638514b0bc2e6ff76d82c631c0ed81aa5ec67ba6da`
+  - Ontvangen: `/tmp/codex-remote-attachments/6af97aac-e324-8191-8721-5d66c4df1067/4F53E32D-977C-4E96-AB1F-FBB65D76FFE3/5-MadeByDian_Kookboek_26_DEFINITIEF.pdf`
+  - Privéarchief: `/workspace/private-backups/received-20261213/MadeByDian_Kookboek_26_DEFINITIEF.pdf`
+- **MadeByDian_Kookboek_25_DEFINITIEF.pdf** · 47 pagina’s · 473748 bytes · SHA256 `164918b0fc365050ff278541d6cf20acbdbd6fc5f095af818484ff2c34b64473`
+  - Ontvangen: `/tmp/codex-remote-attachments/6af97aac-e324-8191-8721-5d66c4df1067/4F53E32D-977C-4E96-AB1F-FBB65D76FFE3/6-MadeByDian_Kookboek_25_DEFINITIEF.pdf`
+  - Privéarchief: `/workspace/private-backups/received-20261213/MadeByDian_Kookboek_25_DEFINITIEF.pdf`
+- **MadeByDian_Kookboek_24_DEFINITIEF.pdf** · 48 pagina’s · 1174433 bytes · SHA256 `a4ac70fb2979e0864d7443c57731a8f81ac0c9cff1153f1a0323c0275ccb250e`
+  - Ontvangen: `/tmp/codex-remote-attachments/6af97aac-e324-8191-8721-5d66c4df1067/4F53E32D-977C-4E96-AB1F-FBB65D76FFE3/7-MadeByDian_Kookboek_24_DEFINITIEF.pdf`
+  - Privéarchief: `/workspace/private-backups/received-20261213/MadeByDian_Kookboek_24_DEFINITIEF.pdf`
+
+Boek 28: ontvangen **DEFINITIEF_A5**-variant apart behouden; vervangt niet de eerder geregistreerde 62-pagina-versie MadeByDian_Kookboek_28_DEFINITIEF.pdf. Boek 23 zit niet in deze zeven bijlagen; de bestaande Libraryverwijzing blijft bewaard, nog geen lokale PDF-back-up daarvan. PDF-bytes blijven buiten Git; dit register wordt geversioneerd.
