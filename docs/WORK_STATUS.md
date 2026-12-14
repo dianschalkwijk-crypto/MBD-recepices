@@ -966,3 +966,14 @@ Codeback-up SHA256: image-input.js dd4a4749b8fd6438b9d02ffc880dbdea4377a2ca6a127
 Productie dpl_CP9JkshUJB127Zwe98mzB9XuQ7zU READY op merge862ec848aecdec151ed56cd1d4f42898256bf788. Publiek productieasset HTTP200 bevat editPhoto. Vier gerichte productie-browserchecks desktop/iPhoneformaat geslaagd (API-writes onderschept): expliciet bewaren, annuleren, herladen met ongewijzigde receptvelden en mislukte upload met behouden beeld. Eerste livepoging faalde vóór paginalaad op lokale certificaatdatabase-toegang; herhaald met uitsluitend schrijfrecht /home/agent/.pki/nssdb, normale TLS-validatie behouden, 4/4 geslaagd. Geen echte gebruikersfoto gewijzigd.
 
 Afgerond: appwijziging, gerichte tests, publicatie en bron-/archiefregistraties van reeds ontvangen bestanden. Geblokkeerd en niet als afgerond markeren: PDF-back-up kookboek23 vereist aangemelde Library-toegang; oorspronkelijke andere-chatbespreking niet integraal toegankelijk. Bestaande Notionregisteraanvulling met file-ID/link/51pagina’s is wel duurzaam vastgelegd. Geen nieuwe hercontrole-/AH-taak.
+
+
+## Kookboek 23 ontvangen: toegangsblokkade vervallen · 14 december 2026
+
+`MadeByDian_Kookboek_23.pdf` daadwerkelijk ontvangen, als privéback-up gekopieerd en opnieuw met PDF-parser geopend: **51 pagina’s**, 8265283 bytes. SHA256 `12f5f442e1b520fb6258562f9b9c368a33b67d750b724174d8e9b956ac71c67e` (ontvangen bestand en kopie gelijk). Oorspronkelijke naam MadeByDian_Kookboek_23.pdf; uploadalias 1-MadeByDian_Kookboek_23.pdf.
+
+- Ontvangenpad: `/tmp/codex-remote-attachments/6af97aac-e324-8191-8721-5d66c4df1067/9F1E6EBB-F61A-401F-ACE6-A4049E836A07/1-MadeByDian_Kookboek_23.pdf`
+- Gecontroleerd back-uppad: `/workspace/private-backups/received-20261214/MadeByDian_Kookboek_23.pdf`
+- Bestaande Libraryverwijzing blijft behouden: `libfile_f342d75826188191b3ff301b3de393fd`. Byte-identiteit met de niet gedownloade Libraryversie niet geclaimd.
+
+De eerdere open status ‘geen PDF-back-up kookboek23 / aanmelden nodig’ is hiermee vervallen. Voor dit ontvangen bestand is geen Cloud-browseraanmelding of herupload meer nodig. Bestandsidentiteit en pagina-aantal gecontroleerd; geen herkeuring van goedgekeurde recepten/foto’s, geen app-import of vervanging. Samen met de eerder ontvangen zeven PDF’s zijn de ontvangen boeken23–30 nu privé gearchiveerd. Boek28 blijft de afzonderlijke ontvangen A5-variant; geen claim dat de 62-pagina-versie ook is ontvangen. Andere-chatbespreking blijft een afzonderlijke toegangslimiet en blokkeert deze bestandsopslag niet.

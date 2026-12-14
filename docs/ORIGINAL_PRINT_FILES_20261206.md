@@ -84,3 +84,14 @@ Bestanden uit de nieuwe bijlage byte-identiek gekopieerd naar privéback-up; ied
   - Privéarchief: `/workspace/private-backups/received-20261213/MadeByDian_Kookboek_24_DEFINITIEF.pdf`
 
 Boek 28: ontvangen **DEFINITIEF_A5**-variant apart behouden; vervangt niet de eerder geregistreerde 62-pagina-versie MadeByDian_Kookboek_28_DEFINITIEF.pdf. Boek 23 zit niet in deze zeven bijlagen; de bestaande Libraryverwijzing blijft bewaard, nog geen lokale PDF-back-up daarvan. PDF-bytes blijven buiten Git; dit register wordt geversioneerd.
+
+
+## Kookboek 23 ontvangen: toegangsblokkade vervallen · 14 december 2026
+
+`MadeByDian_Kookboek_23.pdf` daadwerkelijk ontvangen, als privéback-up gekopieerd en opnieuw met PDF-parser geopend: **51 pagina’s**, 8265283 bytes. SHA256 `12f5f442e1b520fb6258562f9b9c368a33b67d750b724174d8e9b956ac71c67e` (ontvangen bestand en kopie gelijk). Oorspronkelijke naam MadeByDian_Kookboek_23.pdf; uploadalias 1-MadeByDian_Kookboek_23.pdf.
+
+- Ontvangenpad: `/tmp/codex-remote-attachments/6af97aac-e324-8191-8721-5d66c4df1067/9F1E6EBB-F61A-401F-ACE6-A4049E836A07/1-MadeByDian_Kookboek_23.pdf`
+- Gecontroleerd back-uppad: `/workspace/private-backups/received-20261214/MadeByDian_Kookboek_23.pdf`
+- Bestaande Libraryverwijzing blijft behouden: `libfile_f342d75826188191b3ff301b3de393fd`. Byte-identiteit met de niet gedownloade Libraryversie niet geclaimd.
+
+De eerdere open status ‘geen PDF-back-up kookboek23 / aanmelden nodig’ is hiermee vervallen. Voor dit ontvangen bestand is geen Cloud-browseraanmelding of herupload meer nodig. Bestandsidentiteit en pagina-aantal gecontroleerd; geen herkeuring van goedgekeurde recepten/foto’s, geen app-import of vervanging. Samen met de eerder ontvangen zeven PDF’s zijn de ontvangen boeken23–30 nu privé gearchiveerd. Boek28 blijft de afzonderlijke ontvangen A5-variant; geen claim dat de 62-pagina-versie ook is ontvangen. Andere-chatbespreking blijft een afzonderlijke toegangslimiet en blokkeert deze bestandsopslag niet.
