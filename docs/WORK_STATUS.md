@@ -951,3 +951,10 @@ Exacte bewaarde Library-link in Cloud-browser geopend. Browser toont Log in/Sign
 ## Ontvangen kookboeken 24–30 · 13 december 2026
 
 Zeven nieuwe PDF-bijlagen daadwerkelijk geopend, byte-identiek privé gearchiveerd onder /workspace/private-backups/received-20261213 en opnieuw geopend. Exacte ontvangen/archiefpaden, oorspronkelijke namen, groottes, pagina-aantallen en SHA256 per bestand vastgelegd in docs/ORIGINAL_PRINT_FILES_20261206.md. Boek 28 A5 apart van eerdere 62-pagina-versie gehouden. Geen database-/fotohercontrole, geen import of vervanging. Boek 23 niet in deze bijlagen; alleen bestaande Librarylink, back-up daarvan nog open.
+
+
+## Beeld plakken bij opgeslagen recepten · 14 december 2026
+
+Nieuw fotovak in bestaand receptvenster: bestand kiezen, Plak beeld, native iPhone-plakvak, verkleind voorbeeld, expliciet Foto opslaan en Annuleren. Hergebruikt MBDImageInput en bestaande foto-endpoint; bij kookboekrecepten wordt pas na Opslaan de bestaande eigen-foto privéroute aangeroepen. Geen nieuwe receptrecords/MDBs of nieuwe AI-dienst. Geen daadwerkelijke gebruikersfoto’s vervangen tijdens ontwikkeling/tests; API-writes in browserproeven gestubd. Codeback-up vóór wijziging: /workspace/private-backups/code-before-photo-edit-20261214 (index.html, image-input.js, service-worker.js).
+
+Typecheck geslaagd. Tien gerichte browserchecks desktop/iPhoneformaat geslaagd: bestaande invoer-/scannerplakroutes en opgeslagen recept (plakken zonder write, annuleren zonder write, één write na Opslaan, zelfde MDB/ingrediënten/stappen/bron/favoriet bewaard na herladen). Aanvullende foutproef controleert behoud van gekozen beeld en opnieuw kunnen opslaan. Serviceworker-cache 0.14.44, image-input versie 2. Fysieke iPhone/Safari niet bestuurd; iPhoneformaat via Chromium.
