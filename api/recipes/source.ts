@@ -46,8 +46,8 @@ async function fetchSafe(start:URL){
  throw new Error('Te veel doorverwijzingen');
 }
 function attr(tag:string,name:string){
- const m=tag.match(new RegExp(name+'\\s*=\\s*["\\\']([^"\\\']*)["\\\']','i'));
- return dec(m?.[1]||'');
+ const m=tag.match(new RegExp('(?:^|\\s)'+name+'\\s*=\\s*(["\'])([\\s\\S]*?)\\1','i'));
+ return dec(m?.[2]||'');
 }
 function meta(html:string,key:string){
  for(const m of html.matchAll(/<meta\b[^>]*>/gi)){
@@ -95,6 +95,25 @@ function visibleRecipe(html:string){
  }
  return '';
 }
+// Read only captions tied to the requested public video, never comments or recommendations.
+export function publicVideoCaption(html:string,url:URL){
+ const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
+ const videoId=url.pathname.match(/\/video\/(\d+)/)?.[1];
+ for(const match of scripts){
+  const tag=match[0].slice(0,match[0].indexOf('>')+1);let data:any;
+  try{data=JSON.parse(match[1].trim())}catch{continue}
+  if(videoId&&/(?:^|\.)tiktok\.com$/.test(url.hostname)){
+   const item=attr(tag,'id')==='__UNIVERSAL_DATA_FOR_REHYDRATION__'?data?.__DEFAULT_SCOPE__?.['webapp.video-detail']?.itemInfo?.itemStruct:attr(tag,'id')==='SIGI_STATE'?data?.ItemModule?.[videoId]:null;
+   if(String(item?.id)===videoId&&typeof item.desc==='string'&&item.desc.trim())return {text:item.desc,author:typeof item.author?.uniqueId==='string'?item.author.uniqueId:null};
+  }
+  if(attr(tag,'type').toLowerCase()!=='application/ld+json')continue;
+  const videos:any[]=[];const walk=(v:any)=>{if(Array.isArray(v)){v.forEach(walk);return}if(!v||typeof v!=='object')return;const types=Array.isArray(v['@type'])?v['@type']:[v['@type']];if(types.includes('VideoObject'))videos.push(v);if(v['@graph'])walk(v['@graph']);if(v.mainEntity)walk(v.mainEntity)};walk(data);
+  const same=(raw:any)=>{try{const u=new URL(String(raw),url);return u.hostname===url.hostname&&u.pathname.replace(/\/$/,'')===url.pathname.replace(/\/$/,'')}catch{return false}};
+  const video=videos.find(v=>same(v.url)||same(v.mainEntityOfPage?.['@id']||v.mainEntityOfPage))||(videos.length===1?videos[0]:null);
+  if(video&&typeof video.description==='string'&&video.description.trim())return {text:video.description,author:typeof video.author==='string'?video.author:typeof video.author?.name==='string'?video.author.name:null};
+ }
+ return null;
+}
 function socialAuthor(text:string){
  return (text.match(/- ([a-z0-9_.]+) on (?:January|February|March|April|May|June|July|August|September|October|November|December)/i)||[])[1]||null;
 }
@@ -119,11 +138,17 @@ export async function readRecipeSource(raw:string){
  const start=await safeUrl(raw);const aanTafel=await aanTafelRecipe(start);if(aanTafel)return aanTafel;
  const {response,url,html}=await fetchSafe(start);
  if(!response.ok){console.error('Recipe source fetch refused',{host:url.hostname,status:response.status,server:response.headers.get('server'),contentType:response.headers.get('content-type')});throw Object.assign(Error(response.status===403?'Deze website weigert de aanvraag vanuit de appserver (403). Voeg de recepttekst of een receptfoto toe; je bronlink blijft behouden.':'Bron geeft geen leesbare recepttekst vrij. Voeg de caption, transcriptie of een receptfoto toe.'),{status:422,code:response.status===403?'SOURCE_ACCESS_DENIED':'SOURCE_UNAVAILABLE'});}
- const ld=parseLdRecipe(html);
- if(ld&&(ld.ingredients.length||ld.instructions.length)){const text=[ld.title,ld.ingredients.length?'Ingrediënten:\n'+ld.ingredients.join('\n'):'',ld.instructions.length?'Bereiding:\n'+ld.instructions.join('\n'):''].filter(Boolean).join('\n\n');return {sourceURL:url.toString(),sharedText:text.slice(0,60000),sourceAuthor:ld.author||null,text:text.slice(0,60000),author:ld.author||null,extraction:'recipe-jsonld'}}
+ return extractRecipePage(html,url);
+}
+export function extractRecipePage(html:string,url:URL){
+ const ld=parseLdRecipe(html),visible=visibleRecipe(html);
+ if(ld&&ld.ingredients.length&&ld.instructions.length){const text=[ld.title,'Ingrediënten:\n'+ld.ingredients.join('\n'),'Bereiding:\n'+ld.instructions.join('\n')].join('\n\n');return {sourceURL:url.toString(),sharedText:text.slice(0,60000),sourceAuthor:ld.author||null,text:text.slice(0,60000),author:ld.author||null,extraction:'recipe-jsonld'}}
  const description=meta(html,'og:description')||meta(html,'description')||meta(html,'twitter:description'),title=meta(html,'og:title')||meta(html,'twitter:title')||dec((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)||[])[1]||'');
- const visible=visibleRecipe(html),text=(visible?[title,visible]:[title,description]).map(x=>String(x||'').trim()).filter(Boolean).join('\n').trim().slice(0,60000),author=socialAuthor(description);
+ const caption=publicVideoCaption(html,url);
+ const partial=ld?[ld.title,ld.ingredients.length?'Ingrediënten:\n'+ld.ingredients.join('\n'):'',ld.instructions.length?'Bereiding:\n'+ld.instructions.join('\n'):''].filter(Boolean).join('\n\n'):'';
+ const content=visible||[partial,caption?.text,description].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join('\n\n');
+ const text=[title,content].filter(Boolean).join('\n').trim().slice(0,60000),author=ld?.author||caption?.author||socialAuthor(description);
  if(text.length<10)throw Object.assign(Error('Geen bruikbare recepttekst gevonden. Voeg de caption, transcriptie of een receptfoto toe.'),{status:422,code:'SOURCE_TEXT_REQUIRED'});
- return {sourceURL:url.toString(),sharedText:text,sourceAuthor:author,text,author,extraction:visible?'recipe-page-text':'page-metadata'};
+ return {sourceURL:url.toString(),sharedText:text,sourceAuthor:author,text,author,extraction:visible?'recipe-page-text':caption?'public-video-caption':partial?'recipe-jsonld-partial':'page-metadata'};
 }
 export default async function handler(req:any,res:any){res.setHeader('Cache-Control','no-store');if(req.method!=='POST')return res.status(405).json({message:'POST required'});try{return res.status(200).json(await readRecipeSource(String(req.body?.url||'')))}catch(e:any){if(e?.name==='AbortError')return res.status(504).json({message:'Bron ophalen duurde te lang',code:'SOURCE_TIMEOUT'});if(String(e?.message||'').includes('Niet ondersteunde'))return res.status(400).json({message:'Niet ondersteunde of onveilige link',code:'SOURCE_INVALID'});return res.status(e?.status||422).json({message:e?.status?e.message:'Link kon niet automatisch worden uitgelezen',code:e?.code||'SOURCE_UNAVAILABLE'})}}

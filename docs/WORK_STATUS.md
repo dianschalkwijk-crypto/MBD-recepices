@@ -958,3 +958,36 @@ Zeven nieuwe PDF-bijlagen daadwerkelijk geopend, byte-identiek privé gearchivee
 Nieuw fotovak in bestaand receptvenster: bestand kiezen, Plak beeld, native iPhone-plakvak, verkleind voorbeeld, expliciet Foto opslaan en Annuleren. Hergebruikt MBDImageInput en bestaande foto-endpoint; bij kookboekrecepten wordt pas na Opslaan de bestaande eigen-foto privéroute aangeroepen. Geen nieuwe receptrecords/MDBs of nieuwe AI-dienst. Geen daadwerkelijke gebruikersfoto’s vervangen tijdens ontwikkeling/tests; API-writes in browserproeven gestubd. Codeback-up vóór wijziging: /workspace/private-backups/code-before-photo-edit-20261214 (index.html, image-input.js, service-worker.js).
 
 Typecheck geslaagd. Tien gerichte browserchecks desktop/iPhoneformaat geslaagd: bestaande invoer-/scannerplakroutes en opgeslagen recept (plakken zonder write, annuleren zonder write, één write na Opslaan, zelfde MDB/ingrediënten/stappen/bron/favoriet bewaard na herladen). Aanvullende foutproef controleert behoud van gekozen beeld en opnieuw kunnen opslaan. Serviceworker-cache 0.14.44, image-input versie 2. Fysieke iPhone/Safari niet bestuurd; iPhoneformaat via Chromium.
+
+Aanvullende foutproeven desktop/iPhoneformaat beide geslaagd (totaal 12 browserchecks). PR78 gemerged: https://github.com/dianschalkwijk-crypto/MBD-recepices/pull/78 · merge 862ec848aecdec151ed56cd1d4f42898256bf788. PR-bijlageaanroep bleef hangen en is beëindigd; GitHub-PR bestaat en is gemerged. Automatische main-publicatie startte niet; expliciet productiebuild aangevraagd dpl_CP9JkshUJB127Zwe98mzB9XuQ7zU op exact deze merge. Live-verificatie volgt. Kookboek23-toegang opnieuw gecontroleerd: Cloud-browser niet aangemeld; geen PDF-back-up geclaimd. Andere chats blijven buiten beschikbare integrale zoektoegang; bekende recente registerafspraken reeds vastgelegd.
+
+Codeback-up SHA256: image-input.js dd4a4749b8fd6438b9d02ffc880dbdea4377a2ca6a127c327a07b1cfc9c77144; index.html 873167bca19590e3805797d4702d090aa05e6a7ee5422a6ef494dafde6957da6; service-worker.js 9c3d8eb5ccd5f660f488e77475d0c3d4c07ee0dad47d0f303d9dbf7d9d38f87d.
+
+Productie dpl_CP9JkshUJB127Zwe98mzB9XuQ7zU READY op merge862ec848aecdec151ed56cd1d4f42898256bf788. Publiek productieasset HTTP200 bevat editPhoto. Vier gerichte productie-browserchecks desktop/iPhoneformaat geslaagd (API-writes onderschept): expliciet bewaren, annuleren, herladen met ongewijzigde receptvelden en mislukte upload met behouden beeld. Eerste livepoging faalde vóór paginalaad op lokale certificaatdatabase-toegang; herhaald met uitsluitend schrijfrecht /home/agent/.pki/nssdb, normale TLS-validatie behouden, 4/4 geslaagd. Geen echte gebruikersfoto gewijzigd.
+
+Afgerond: appwijziging, gerichte tests, publicatie en bron-/archiefregistraties van reeds ontvangen bestanden. Geblokkeerd en niet als afgerond markeren: PDF-back-up kookboek23 vereist aangemelde Library-toegang; oorspronkelijke andere-chatbespreking niet integraal toegankelijk. Bestaande Notionregisteraanvulling met file-ID/link/51pagina’s is wel duurzaam vastgelegd. Geen nieuwe hercontrole-/AH-taak.
+
+
+## Kookboek 23 ontvangen: toegangsblokkade vervallen · 14 december 2026
+
+`MadeByDian_Kookboek_23.pdf` daadwerkelijk ontvangen, als privéback-up gekopieerd en opnieuw met PDF-parser geopend: **51 pagina’s**, 8265283 bytes. SHA256 `12f5f442e1b520fb6258562f9b9c368a33b67d750b724174d8e9b956ac71c67e` (ontvangen bestand en kopie gelijk). Oorspronkelijke naam MadeByDian_Kookboek_23.pdf; uploadalias 1-MadeByDian_Kookboek_23.pdf.
+
+- Ontvangenpad: `/tmp/codex-remote-attachments/6af97aac-e324-8191-8721-5d66c4df1067/9F1E6EBB-F61A-401F-ACE6-A4049E836A07/1-MadeByDian_Kookboek_23.pdf`
+- Gecontroleerd back-uppad: `/workspace/private-backups/received-20261214/MadeByDian_Kookboek_23.pdf`
+- Bestaande Libraryverwijzing blijft behouden: `libfile_f342d75826188191b3ff301b3de393fd`. Byte-identiteit met de niet gedownloade Libraryversie niet geclaimd.
+
+De eerdere open status ‘geen PDF-back-up kookboek23 / aanmelden nodig’ is hiermee vervallen. Voor dit ontvangen bestand is geen Cloud-browseraanmelding of herupload meer nodig. Bestandsidentiteit en pagina-aantal gecontroleerd; geen herkeuring van goedgekeurde recepten/foto’s, geen app-import of vervanging. Samen met de eerder ontvangen zeven PDF’s zijn de ontvangen boeken23–30 nu privé gearchiveerd. Boek28 blijft de afzonderlijke ontvangen A5-variant; geen claim dat de 62-pagina-versie ook is ontvangen. Andere-chatbespreking blijft een afzonderlijke toegangslimiet en blokkeert deze bestandsopslag niet.
+
+
+## Volgend punt: resterende-status bijgewerkt · 14 december 2026
+
+Op verzoek ‘volgend punt’ uitsluitend voortgangsregister gelezen en actueel hervatpunt in docs/REMAINING_PHASES.md toegevoegd. Verouderde open fotoplak-/PDF23–30-toegangsstatussen expliciet afgesloten op bestaand uitvoeringsbewijs, historie behouden. Geen nieuwe zelfstandige technische taak vastgesteld; andere-chattoegang niet opgelost/geclaimd, geen nieuwe volledige audit, geen AH-herstart. Dit voorkomt opnieuw zoeken naar reeds ontvangen PDF’s of bouwen van afgeronde functies.
+
+
+## Uitlezen caption/video- en paginatekst hersteld · 15 december 2026 UTC
+
+Nieuwe gebruikersmelding: ingrediënten/bereiding blijven leeg, mogelijk filmpjes. Gerichte codecontrole toont drie aantoonbare oorzaken: HTML-attribuutparser kapte dubbelgequote captions af op apostrof; openbare VideoObject-beschrijvingen en exact-video TikTok rehydration captions werden overgeslagen; gedeeltelijke Recipe JSON-LD onderdrukte volledige zichtbare receptsecties. Deze routes hersteld in api/recipes/source.ts. TikTok-caption alleen bij exact gevraagde video-ID; geen comments/aanbevelingen importeren. Geen video/audioherkenning toegevoegd, geen nieuwe betaalde dienst. Afgeschermde bronnen blijven fout/concept, geen ontbrekende ingrediënten/stappen verzonnen.
+
+Typecheck geslaagd; 16 gerichte bestaande/nieuwe brontests geslaagd, plus afzonderlijke importketentest met openbare VideoObject-caption: ingrediënten/stappen bereiken AI-invoer en uitvoer, reviewRequired true. Testbronnen/AI gestubd; geen claim dat een specifiek recent gebruikersfilmpje is uitgelezen. Concrete recente foutlink asynchroon gevraagd; nog niet ontvangen. Vorige weekmenu-diagnoseopdracht blijft afzonderlijk te behandelen, niet door deze bronreparatie afgerond.
+
+Gerichte codeback-up vóór wijziging: /workspace/private-backups/source-reader-before-20261215/source.ts; SHA256 e5e943cc515b848371a4f7c6ad568df9b884aa94e0ab849c8640d093858e4a47. Geen opgeslagen recepten/MDBs/foto’s gewijzigd. Publicatie en livecontrole volgen.
