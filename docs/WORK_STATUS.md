@@ -982,3 +982,12 @@ De eerdere open status ‘geen PDF-back-up kookboek23 / aanmelden nodig’ is hi
 ## Volgend punt: resterende-status bijgewerkt · 14 december 2026
 
 Op verzoek ‘volgend punt’ uitsluitend voortgangsregister gelezen en actueel hervatpunt in docs/REMAINING_PHASES.md toegevoegd. Verouderde open fotoplak-/PDF23–30-toegangsstatussen expliciet afgesloten op bestaand uitvoeringsbewijs, historie behouden. Geen nieuwe zelfstandige technische taak vastgesteld; andere-chattoegang niet opgelost/geclaimd, geen nieuwe volledige audit, geen AH-herstart. Dit voorkomt opnieuw zoeken naar reeds ontvangen PDF’s of bouwen van afgeronde functies.
+
+
+## Uitlezen caption/video- en paginatekst hersteld · 15 december 2026 UTC
+
+Nieuwe gebruikersmelding: ingrediënten/bereiding blijven leeg, mogelijk filmpjes. Gerichte codecontrole toont drie aantoonbare oorzaken: HTML-attribuutparser kapte dubbelgequote captions af op apostrof; openbare VideoObject-beschrijvingen en exact-video TikTok rehydration captions werden overgeslagen; gedeeltelijke Recipe JSON-LD onderdrukte volledige zichtbare receptsecties. Deze routes hersteld in api/recipes/source.ts. TikTok-caption alleen bij exact gevraagde video-ID; geen comments/aanbevelingen importeren. Geen video/audioherkenning toegevoegd, geen nieuwe betaalde dienst. Afgeschermde bronnen blijven fout/concept, geen ontbrekende ingrediënten/stappen verzonnen.
+
+Typecheck geslaagd; 16 gerichte bestaande/nieuwe brontests geslaagd, plus afzonderlijke importketentest met openbare VideoObject-caption: ingrediënten/stappen bereiken AI-invoer en uitvoer, reviewRequired true. Testbronnen/AI gestubd; geen claim dat een specifiek recent gebruikersfilmpje is uitgelezen. Concrete recente foutlink asynchroon gevraagd; nog niet ontvangen. Vorige weekmenu-diagnoseopdracht blijft afzonderlijk te behandelen, niet door deze bronreparatie afgerond.
+
+Gerichte codeback-up vóór wijziging: /workspace/private-backups/source-reader-before-20261215/source.ts; SHA256 e5e943cc515b848371a4f7c6ad568df9b884aa94e0ab849c8640d093858e4a47. Geen opgeslagen recepten/MDBs/foto’s gewijzigd. Publicatie en livecontrole volgen.
