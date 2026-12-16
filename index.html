@@ -868,7 +868,14 @@ async function copyShopping(){
 function exportData(){
   const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`MadeByDian_Recepten_${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
 }
-async function pasteInto(selector){try{const txt=await navigator.clipboard.readText();document.querySelector(selector).value=txt;}catch{alert('Plakken is door de browser geblokkeerd. Houd het veld ingedrukt en kies Plak.');}}
+async function pasteInto(selector){
+ const field=document.querySelector(selector);if(!field)return;
+ for(let parent=field.parentElement;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;
+ let hint=document.querySelector('#mbdTextPasteStatus');if(!hint){hint=document.createElement('p');hint.id='mbdTextPasteStatus';hint.className='muted';hint.setAttribute('role','status')}
+ field.after(hint);hint.hidden=true;field.focus();
+ try{if(!navigator.clipboard?.readText)throw Error('native');const txt=await navigator.clipboard.readText();if(!txt)throw Error('empty');field.value=txt;field.dispatchEvent(new Event('input',{bubbles:true}));field.dispatchEvent(new Event('change',{bubbles:true}));}
+ catch{hint.textContent='Houd dit veld ingedrukt en kies Plak. Je bestaande invoer blijft behouden.';hint.hidden=false;field.focus();}
+}
 function setScreen(name,collection=null){
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.dataset.screen===name));
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.target===name));
