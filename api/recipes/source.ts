@@ -78,7 +78,10 @@ function parseLdRecipe(html:string){
    };
    const instructions=Array.isArray(r.recipeInstructions)?r.recipeInstructions.map(stepText).filter(Boolean):stepText(r.recipeInstructions).split('\n').filter(Boolean);
    const author=typeof r.author==='string'?r.author:Array.isArray(r.author)?r.author.map((a:any)=>a?.name||a).filter(Boolean).join(', '):r.author?.name||'';
-   return {title:String(r.name||''),ingredients,instructions,author:String(author||'')};
+   const duration=(value:any)=>{const m=typeof value==='string'?value.match(/^PT(?:(\d+(?:\.\d+)?)H)?(?:(\d+(?:\.\d+)?)M)?$/i):null;return m&&(m[1]||m[2])?Number(m[1]||0)*60+Number(m[2]||0):null};
+   const total=duration(r.totalTime),prep=duration(r.prepTime),cook=duration(r.cookTime);
+   const timeText=[total!==null?'Totale tijd: '+total+' minuten':'',prep!==null?'Voorbereiding: '+prep+' minuten':'',cook!==null?'Kooktijd: '+cook+' minuten':''].filter(Boolean).join('\n');
+   return {title:String(r.name||''),ingredients,instructions,author:String(author||''),timeText};
   }catch{}
  }
  return null;
@@ -142,7 +145,7 @@ export async function readRecipeSource(raw:string){
 }
 export function extractRecipePage(html:string,url:URL){
  const ld=parseLdRecipe(html),visible=visibleRecipe(html);
- if(ld&&ld.ingredients.length&&ld.instructions.length){const text=[ld.title,'Ingrediënten:\n'+ld.ingredients.join('\n'),'Bereiding:\n'+ld.instructions.join('\n')].join('\n\n');return {sourceURL:url.toString(),sharedText:text.slice(0,60000),sourceAuthor:ld.author||null,text:text.slice(0,60000),author:ld.author||null,extraction:'recipe-jsonld'}}
+ if(ld&&ld.ingredients.length&&ld.instructions.length){const text=[ld.title,ld.timeText,'Ingrediënten:\n'+ld.ingredients.join('\n'),'Bereiding:\n'+ld.instructions.join('\n')].join('\n\n');return {sourceURL:url.toString(),sharedText:text.slice(0,60000),sourceAuthor:ld.author||null,text:text.slice(0,60000),author:ld.author||null,extraction:'recipe-jsonld'}}
  const description=meta(html,'og:description')||meta(html,'description')||meta(html,'twitter:description'),title=meta(html,'og:title')||meta(html,'twitter:title')||dec((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)||[])[1]||'');
  const caption=publicVideoCaption(html,url);
  const partial=ld?[ld.title,ld.ingredients.length?'Ingrediënten:\n'+ld.ingredients.join('\n'):'',ld.instructions.length?'Bereiding:\n'+ld.instructions.join('\n'):''].filter(Boolean).join('\n\n'):'';

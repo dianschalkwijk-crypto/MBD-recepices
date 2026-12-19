@@ -1,5 +1,19 @@
 # Weekmenu · technische controle · 16 december 2026 Europe/Amsterdam
 
+## Actuele aanvulling · 19 december 2026
+
+- Opslag/readback/replay nu werkelijk getest via bestaande Supabaseconnector met authenticated/transactielokale eigen context; alles in ROLLBACK. Na afloop revisie26,26acties en beide menu-/datafingerprints ongewijzigd. Geen nieuwe rollen/grants of database. De gebruikers-API zonder sessie blijft terecht401; beschikbare geautoriseerde SQLconnector is een bestaande alternatieve route.
+- Juiste opslag verduidelijkt: public.week_menus bevat schema-v2weken; mbd_kitchen_read combineert dit met de overige mbd_kitchen_state.
+- PDF-/afdrukfunctie nu gebouwd en gepubliceerd in bestaande keukenplanning, met gekozen periode (ook over2kalenderweken), originele klikbare MDBs, echte ingrediënten/stappen, gecombineerde boodschappen en expliciete onbekend-waarschuwingen. PDFscript scripts/render-week-document.mjs gebruikt dezelfde kern en schrijft niet naar de database.
+- Uit4bestaande opgeslagen maaltijden een privécontrolePDF gegenereerd:4pagina’s,4correcte MDB-URI-annotaties. Dit is geen nieuw definitief weekmenu. Bestand: /workspace/private-backups/week-output-check-20261219/Weekmenu-bestaande-opslag-controle.pdf · SHA25659ddbb4d3f5ed992f0e79c00849e8b56f6e66b0bc7814675e00a0812b236d81e.
+- Gerichte livecontrole vond eerst echte rootredirectfout: gekozen week werd weggegooid. Hersteld via whitelist-navigatiehelper. Productie dpl_AB73AqSfWCCpoponn761S5sTCXUE READY op e0180325dd454fbd4eed3758fe0b9845c81a5671 (PR83, naPDF-PR82). Live307 behoudt week/testmodus;2livebrowserchecks desktop/iPhoneformaat slagen nu inclusief geëxporteerde PDF met juiste link.2redirecttests,3documenttests,6bestaande planningshelpers en typecheck geslaagd.
+- Bestaande automatisering bijgewerkt en exact teruggelezen: alle voorafgaande instructies, maandonderdelen, planning, tijdzone en vakantiepauze behouden. Veilige connectorroute/PDFscript/replay/periodelock toegevoegd; concrete fout als connector/bestandsuitvoering tijdens die run niet beschikbaar is. Geen nieuwe taak aangemaakt.
+- Oudere online user_preferences-rij heeft lege uitsluitingen. Die vervangt de expliciete actuele gebruikersinstructies niet. Geen voorkeuren gewijzigd of onjuiste allergieveiligheid geclaimd.
+
+Directe bestaande weken: https://madebydian-recipes-dian.vercel.app/?week=2026-11-23 en https://madebydian-recipes-dian.vercel.app/?week=2026-11-30 . In de app: Weekmenu → Afdrukken / PDF; eigen account nodig voor online eigen menu’s.
+
+**Gereedheidsgrens:** opslag- en PDF-onderdelen nu aantoonbaar getest en gepubliceerd. De volledige geplande productie-uitvoering met een nieuw do–wo menu, actuele selectie en beide Bonusweken is op verzoek niet gestart tijdens vakantie. Beschikbaarheid van connectoren/bestandsuitvoering in die toekomstige run is geen bewezen feit. Pauze blijft staan; geen volledig scheduler-succes claimen. Filmrecepten waarvan de link geen video/tekst vrijgeeft blijven een afzonderlijk open punt.
+
 Geen nieuw definitief weekmenu gemaakt/opgeslagen. Geen recepten, MDB-nummers of bestaande menu’s gewijzigd. Dit rapport onderscheidt werkende appfuncties van de nog ontbrekende automatische eindketen.
 
 ## Geconstateerd

@@ -53,6 +53,7 @@
       pendingPhoto=null;
 
       if(!file){
+        preview.parentElement.querySelector("[data-photo-crop]")?.remove();
         preview.removeAttribute("src");
         preview.style.display="none";
         status.textContent="Optioneel · wordt opgeslagen in Notion → Foto.";
@@ -89,6 +90,7 @@
           };
 
           preview.src=data;
+          window.MBDImageInput?.cropControls(preview,cropped=>{if(request!==photoRequest||!pendingPhoto)return;pendingPhoto={...pendingPhoto,base64:cropped.split(',')[1]};});
           preview.style.display="block";
           status.textContent="Foto klaar om mee op te slaan.";
         };
@@ -200,9 +202,9 @@
         ingredients,
         steps,
         sourceURL:sourceURL||null,
-        collections:typeof selectedCollections!=="undefined"?[...selectedCollections]:[],
+        collections:reviewMetadata().collections,
         warnings:currentDraft.warnings||[],
-        extra:{
+        extra:{...reviewMetadata(),
           dishType:$("#reviewDishType")?.value||"",mealMoment:$("#reviewMealMoment")?.value||"",cuisine:$("#reviewCuisine")?.value||"",sourceNotes:$("#reviewNotes")?.value||"",
           sourceKind:currentDraft.sourceKind||sourceKindFromUrl(sourceURL),
           sourceAuthor:author,
@@ -253,12 +255,12 @@
             notionURL,
             dishType:$("#reviewDishType")?.value||"",mealMoment:$("#reviewMealMoment")?.value||"",cuisine:$("#reviewCuisine")?.value||"",sourceNotes:$("#reviewNotes")?.value||"",category:$("#reviewDishType")?.value||currentDraft?.category||"",
             portions,
-            time:"",
+            ...reviewMetadata(),time:MBDMetadata.timeText(reviewMetadata()),
             book:bookName,
             bookNo,
             sourceKind:currentDraft?.sourceKind||sourceKindFromUrl(sourceURL),
             sourceAuthor:author,
-            collections:typeof selectedCollections!=="undefined"?[...selectedCollections]:[],
+            collections:reviewMetadata().collections,
             warnings:currentDraft.warnings||[],
             seeded:false,
             contentSynced:true,

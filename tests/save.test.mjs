@@ -148,3 +148,12 @@ test('deployment diagnostics verify server credential and Notion reads without a
  assert.equal(next,681);assert.equal(claims.size,0);assert.equal(rows.length,0);
  assert.equal(calls.some(c=>c.path==='/v1/pages'||c.path.startsWith('/v1/pages/')),false);
 });
+
+test('new save keeps known duration and side group in canonical recipe',async()=>{
+ const r=await save({...draft('Geroosterde aardappelen'),collections:['Overig'],extra:{mealMoment:'Bijgerecht',sideGroup:'Rijst, aardappelen & pasta',timings:{activeMinutes:10,totalMinutes:40}}});
+ assert.equal(r.statusCode,200);assert.equal(rows.length,1);
+ const recipe=rows[0].recipe;assert.deepEqual(recipe.timings,{activeMinutes:10,totalMinutes:40});assert.equal(recipe.time,'10 min actief · 40 min totaal');assert.equal(recipe.sideGroup,'Rijst, aardappelen & pasta');assert(recipe.collections.includes('Bijgerecht'));assert(!recipe.collections.includes('Overig'));assert.equal(recipe.dishType,'');
+});
+test('contradictory time is rejected before reservation or write',async()=>{
+ const r=await save({...draft(),extra:{timings:{activeMinutes:40,totalMinutes:10}}});assert.equal(r.statusCode,400);assert.equal(rows.length,0);assert.equal(reservations().length,0);
+});
