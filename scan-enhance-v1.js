@@ -78,6 +78,7 @@ async function recognize(file,hint="auto"){
  return d;
 }
 function fill(d){
+ d={...d,...MBDMetadata.normalize(d)};el('sideGroup').value=d.sideGroup;el('activeMinutes').value=d.timings.activeMinutes??'';el('totalMinutes').value=d.timings.totalMinutes??'';
  if(d.bookPage)el("source").value=d.bookPage;
  const linked=el("mbdSourceUrl")?.value.trim();
  if(!linked&&d.sourceURL&&el("mbdSourceUrl"))el("mbdSourceUrl").value=d.sourceURL;
@@ -120,6 +121,7 @@ async function one(file,hint="auto"){
 }
 function combine(results){
  const d={
+  timings:{activeMinutes:results.find(x=>x.timings?.activeMinutes!=null)?.timings.activeMinutes??null,totalMinutes:results.find(x=>x.timings?.totalMinutes!=null)?.timings.totalMinutes??null},
   title:results.find(x=>x.title)?.title||"",
   ingredients:results.flatMap(x=>x.ingredients||[]),
   steps:results.flatMap(x=>x.steps||[]),

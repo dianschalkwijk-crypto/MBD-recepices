@@ -1,3 +1,5 @@
+// @ts-ignore Shared metadata normalizer.
+import '../../recipe-metadata-core.js';
 // @ts-ignore Shared import quality checks; no changes to existing records.
 import '../../recipe-import-core.js';
 import {createHash} from 'node:crypto';
@@ -203,8 +205,10 @@ export default async function handler(req:any,res:any){
     const sourceKind=allowedKinds.has(String(extra.sourceKind||''))?String(extra.sourceKind):'Social / link';
     const sourceAuthor=safeText(extra.sourceAuthor||author,500);
     const method=safeText(extra.method,120);
-    const dishType=safeText(extra.dishType||(extra.category!=='Overig'?extra.category:''),200);
-    const mealMoment=safeText(extra.mealMoment,100),cuisine=safeText(extra.cuisine,200);
+    const metadata=(globalThis as any).MBDMetadata.normalize({...extra,title,collections});
+    if(metadata.timings.activeMinutes!==null&&metadata.timings.totalMinutes!==null&&metadata.timings.activeMinutes>metadata.timings.totalMinutes)return res.status(400).json({ok:false,error:'Actieve bereidingstijd kan niet langer zijn dan de totale tijd. Controleer de bron.'});
+    const dishType=safeText(metadata.dishType,200);
+    const mealMoment=safeText(metadata.mealMoment,100),cuisine=safeText(extra.cuisine,200);
     const category=dishType||safeText(extra.category,200);
     const mainIngredient=safeText(extra.mainIngredient,300);
     const portions=safeText(extra.portions,100);
@@ -264,7 +268,7 @@ export default async function handler(req:any,res:any){
       sourceURL,contentURL:sourceURL,notionURL,
       sourceKind,sourceAuthor,platform:sourcePlatform,method,category,dishType,mealMoment,cuisine,mainIngredient,...(dishType?{classificationVersion:'dish-type-v1',notionBookId:book.id}:{}),
       book:(!dishType&&sourceKind==='Kookboek'&&sourceAuthor)?sourceAuthor:book.name,bookNo:!dishType&&sourceKind==='Kookboek'?null:book.number,bookPage,sourceNotes,notionBook:book.name,notionBookNo:book.number,
-      portions,time:'',collections,warnings,seeded:false,
+      portions,timings:metadata.timings,sideGroup:metadata.sideGroup,time:(globalThis as any).MBDMetadata.timeText(metadata),collections:metadata.collections,warnings,seeded:false,
       contentSynced:!!(ingredients&&steps),hasPhoto:false,createdAt:new Date().toISOString(),
       ...(extra.importReview?.confirmed===true?{importAudit:{reviewedByUser:true,method:extra.importReview.mode==='local'?'local':'ai',sourceCompleteness:safeText(extra.importReview.sourceCompleteness,30),at:new Date().toISOString()}}:{}),
       syncedFrom:'App → Notion → Supabase'
