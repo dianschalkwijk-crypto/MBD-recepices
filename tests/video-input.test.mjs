@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import '../video-input.js';
+test('video sampling is bounded and does not invent an audio transcript',()=>{assert.equal(MBDVideoInput.moments(60).length,6);assert.deepEqual(MBDVideoInput.moments(10),[0,2,4,6,8,9.99]);for(const n of [0,121,Infinity,NaN])assert.throws(()=>MBDVideoInput.moments(n));assert.equal(MBDVideoInput.MAX_BYTES,100*1024*1024)});

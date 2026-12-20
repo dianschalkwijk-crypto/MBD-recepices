@@ -122,3 +122,7 @@ AHvervolg8dec: actueleFAQ ondersteunt Externreceptconcept. Oudepreviewproef blij
 ## Actueel hervatpunt · 19 december 2026 · weekmenu
 
 Weekmenu-opslag/readback/replay via bestaande Supabaseconnector echt getest in teruggedraaide eigen authenticatedtransactie; database na afloop ongewijzigd. Bestaande weekmenuPDF met4linkannotaties daadwerkelijk gegenereerd. App-PDFfunctie en directe weeklinks gepubliceerd PR82/83, productieREADY; liveweek/PDFchecks desktop/iPhoneformaat geslaagd. Bestaandeautomatisering aangescherpt met getestconnector-/PDFpad, alleoudereafspraken/planning/pauze behouden. Details in docs/WEEKMENU_TECHNICAL_CHECK_20261216.md en WORK_STATUS. Geen nieuw menu tijdensvakantie, geenVolledigegeplanderun ofprijscontrolevooronbepaaldedoelwekenclaimen. Videoreceptzonderbereikbarevideobestand/tekstblijftopen; geen herhaling van afgeronde foto-/bron-/databasecontroles.
+
+## Vervolg 19 december 2026 · gekozen videobestand
+
+Categorieën, bronminuten en veilige foto-uitsnede zijn gepubliceerd via PR84; niet opnieuw bouwen/controleren. Open videopunt nu begrensd opgepakt: zelfgekozen filmpje/schermopname → zes lokale stilbeelden → bestaande beeldherkenning in één aanvraag → onbevestigd concept. Alleen zichtbare tekst/caption, geen geluid of afleiding uit kookhandelingen. Maximaal2min/100MB; korte tekstmomenten kunnen ontbreken. Dit maakt de eerdere afgeschermde Instagramlink niet automatisch beschikbaar. Publicatie/livebewijs in WORK_STATUS volgen.
