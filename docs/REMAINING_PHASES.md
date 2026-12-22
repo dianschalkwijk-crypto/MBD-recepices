@@ -123,6 +123,12 @@ AHvervolg8dec: actueleFAQ ondersteunt Externreceptconcept. Oudepreviewproef blij
 
 Weekmenu-opslag/readback/replay via bestaande Supabaseconnector echt getest in teruggedraaide eigen authenticatedtransactie; database na afloop ongewijzigd. Bestaande weekmenuPDF met4linkannotaties daadwerkelijk gegenereerd. App-PDFfunctie en directe weeklinks gepubliceerd PR82/83, productieREADY; liveweek/PDFchecks desktop/iPhoneformaat geslaagd. Bestaandeautomatisering aangescherpt met getestconnector-/PDFpad, alleoudereafspraken/planning/pauze behouden. Details in docs/WEEKMENU_TECHNICAL_CHECK_20261216.md en WORK_STATUS. Geen nieuw menu tijdensvakantie, geenVolledigegeplanderun ofprijscontrolevooronbepaaldedoelwekenclaimen. Videoreceptzonderbereikbarevideobestand/tekstblijftopen; geen herhaling van afgeronde foto-/bron-/databasecontroles.
 
-## Vervolg 19 december 2026 · gekozen videobestand
+## Vervolg 20 december 2026 · gekozen videobestand
 
 Categorieën, bronminuten en veilige foto-uitsnede zijn gepubliceerd via PR84; niet opnieuw bouwen/controleren. Open videopunt nu begrensd opgepakt: zelfgekozen filmpje/schermopname → zes lokale stilbeelden → bestaande beeldherkenning in één aanvraag → onbevestigd concept. Alleen zichtbare tekst/caption, geen geluid of afleiding uit kookhandelingen. Maximaal2min/100MB; korte tekstmomenten kunnen ontbreken. Dit maakt de eerdere afgeschermde Instagramlink niet automatisch beschikbaar. Publicatie/livebewijs in WORK_STATUS volgen.
+
+Videobestandsroute gepubliceerd PR85/READY en4live browserchecks plus één echte productie-AIherkenning van synthetische testtekst geslaagd. Werkelijke uitkomst1ei/Klutshet ei, geen recepten opgeslagen. Alleen zichtbare tekst uit zes momenten; audio en het ophalen van afgeschermde socialvideo’s blijven open. Bestaande catalogus-/foto-/weekmenucontroles niet opnieuw starten. Volledige geplande weekmenu-editie blijft vakantiegepauzeerd.
+
+## Actueel vervolg · 22 december 2026 · gesproken bron
+
+Audio-invoer nu gebouwd/getest via dezelfde bestaande provider: optionele transcriptie van lokaal gekozen videobestand, bewerkbare brontekst, beperkte WAVdelen, stiltefilter, partial-bewijs en veilige beeldfallback. Alleen gewijzigde route behandeld; geen hercontrole van afgeronde catalogus-/foto-/weekmenupunten. Publicatie/echte herkenningsproef in WORK_STATUS volgen. Afgeschermde socialvideo’s automatisch ophalen blijft apart begrensd; fysiekeSafari niet als getest claimen.
