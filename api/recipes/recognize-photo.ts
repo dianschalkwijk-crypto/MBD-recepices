@@ -1,3 +1,4 @@
+import videoTranscription from '../../lib/video-transcription.js';
 import {aiImportError} from '../../lib/ai-import-errors.js';
 import {kitchenRecognition,foodIntakeRecognition} from '../../lib/kitchen-api.js';
 import {admin} from '../../lib/ah-import.js';
@@ -24,8 +25,10 @@ export default async function handler(req:any,res:any){
  res.setHeader("Cache-Control","private, no-store");
  if(req.method!=="POST")return res.status(405).json({error:"Methode niet toegestaan"});
  const {image,hint}=req.body||{};
+ if(hint==='video_transcribe')return videoTranscription(req,res);
  if(hint==='kitchen_products')return kitchenRecognition(req,res);
  if(hint==='food_intake')return foodIntakeRecognition(req,res);
+ const spokenText=typeof req.body?.spokenText==='string'?req.body.spokenText.slice(0,12000):'';
  const sourceContext=typeof req.body?.sourceContext==="string"?req.body.sourceContext.slice(0,12000):"";
  const sourceURL=typeof req.body?.sourceURL==="string"?req.body.sourceURL.slice(0,4000):"";
  const sourceAuthor=typeof req.body?.sourceAuthor==="string"?req.body.sourceAuthor.slice(0,500):"";
@@ -38,8 +41,8 @@ export default async function handler(req:any,res:any){
  const videoFrames=hint==='video_text'?req.body?.videoFrames:null;
  if(hint==='video_text'&&(!Array.isArray(videoFrames)||!videoFrames.length||videoFrames.length>6||videoFrames.some((f:any)=>!f||typeof f.image!=='string'||!/^data:image\/(jpeg|png|webp);base64,/.test(f.image)||typeof f.time!=='number'||!Number.isFinite(f.time)||f.time<0||f.time>120)||videoFrames.reduce((n:number,f:any)=>n+f.image.length,0)>3000000))return res.status(400).json({error:'Gebruik maximaal 6 geldige videobeelden binnen 2 minuten, samen kleiner dan ongeveer 2 MB.'});
  const frameContent:any[]=videoFrames?videoFrames.flatMap((f:any)=>[{type:'text',text:'Beeldmoment '+f.time+' seconden'},{type:'image_url',image_url:{url:f.image,detail:'high'}}]):[{type:'image_url',image_url:{url:image,detail:'high'}}];
- const typeHint=hint==='video_text'?"Deze stilbeelden zijn een onvolledige steekproef van één filmpje, in tijdvolgorde. Lees uitsluitend letterlijk zichtbare recepttekst en meegegeven caption. Geen geluid beschikbaar. Leid NOOIT ingrediënten, hoeveelheden, handelingen of stappen af uit het uiterlijk van eten of getoonde kookhandelingen. Herhaalde tekst eenmaal opnemen; tegenstrijdige hoeveelheden melden in notes. Geef imageType recipe_page alleen bij werkelijk zichtbare recepttekst.":hint==="recipe_page"?"Behandel de afbeelding als receptpagina en lees de zichtbare tekst zorgvuldig.":hint==="food_photo"?"Behandel de afbeelding als foto van een bereid gerecht. Maak alleen een voorzichtig voorstel en benoem onzekerheid.":"Bepaal eerst zelf of dit een receptpagina, een foto van een bereid gerecht of iets onduidelijks is.";
- const contextHint=sourceContext?("Bij dezelfde bronlink is deze tekst/caption al gevonden. Gebruik dit uitsluitend als tweede bron naast de foto. Neem alleen ingrediënten, hoeveelheden of stappen over die expliciet in deze context staan; verzin niets en laat bij conflict de onzekerheid staan. Bron/account niet vertalen.\nBron: "+sourceURL+"\nAccount: "+sourceAuthor+"\nContext:\n"+sourceContext):"";
+ const typeHint=hint==='video_text'?"Deze stilbeelden zijn een onvolledige steekproef van één filmpje, in tijdvolgorde. Lees uitsluitend letterlijk zichtbare recepttekst en meegegeven caption. Gebruik alleen een eventueel afzonderlijk meegegeven spraaktranscript als geluidsbron. Zonder transcript is geen spraak beschikbaar. Leid NOOIT ingrediënten, hoeveelheden, handelingen of stappen af uit het uiterlijk van eten of getoonde kookhandelingen. Herhaalde tekst eenmaal opnemen; tegenstrijdige hoeveelheden melden in notes. Geef imageType recipe_page alleen bij werkelijk zichtbare recepttekst.":hint==="recipe_page"?"Behandel de afbeelding als receptpagina en lees de zichtbare tekst zorgvuldig.":hint==="food_photo"?"Behandel de afbeelding als foto van een bereid gerecht. Maak alleen een voorzichtig voorstel en benoem onzekerheid.":"Bepaal eerst zelf of dit een receptpagina, een foto van een bereid gerecht of iets onduidelijks is.";
+ const contextHint=(sourceContext||spokenText)?("Bij dezelfde bronlink is deze tekst/caption al gevonden. Gebruik dit uitsluitend als tweede bron naast de foto. Neem alleen ingrediënten, hoeveelheden of stappen over die expliciet in deze context staan; verzin niets en laat bij conflict de onzekerheid staan. Bron/account niet vertalen.\nBron: "+sourceURL+"\nAccount: "+sourceAuthor+"\nContext:\n"+sourceContext+(spokenText?"\nOngecontroleerd spraaktranscript van hetzelfde filmpje (kan fouten/overlap bevatten; conflicten in notes melden, geen ontbrekende hoeveelheden aanvullen; tijdlabels tussen vierkante haken zijn bronposities en nooit bereidingstijden):\n"+spokenText:"")):"";
  try{
   const ai=new OpenAI({apiKey:process.env.OPENAI_API_KEY,timeout:20000,maxRetries:0});
   const completion=await ai.chat.completions.create({
@@ -56,10 +59,10 @@ export default async function handler(req:any,res:any){
   const alternatives=Array.isArray(result.alternatives)?result.alternatives.map(String).map((x:string)=>x.trim()).filter(Boolean).slice(0,3):[];
   return res.status(200).json({
    title:String(result.title||"").slice(0,300),
-   ingredients:imageType!=="recipe_page"&&!sourceContext?[]:Array.isArray(result.ingredients)?result.ingredients.map(String).slice(0,200):[],
-   steps:imageType!=="recipe_page"&&!sourceContext?[]:Array.isArray(result.steps)?result.steps.map(String).slice(0,200):[],
+   ingredients:imageType!=="recipe_page"&&!sourceContext&&!spokenText?[]:Array.isArray(result.ingredients)?result.ingredients.map(String).slice(0,200):[],
+   steps:imageType!=="recipe_page"&&!sourceContext&&!spokenText?[]:Array.isArray(result.steps)?result.steps.map(String).slice(0,200):[],
    reviewRequired:true,
-   ...(videoFrames?{videoFrameTimes:videoFrames.map((f:any)=>f.time),audioRead:false}:{}),
+   ...(videoFrames?{videoFrameTimes:videoFrames.map((f:any)=>f.time),audioRead:!!spokenText}:{}),
    notes:String(result.notes||""),
    confidence:["low","medium","high"].includes(String(result.confidence))?String(result.confidence):"low",
    imageType,alternatives,
