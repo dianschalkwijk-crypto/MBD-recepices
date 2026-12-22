@@ -1,3 +1,4 @@
+import {videoRecipe} from '../../lib/video-recipe.js';
 import videoTranscription from '../../lib/video-transcription.js';
 import {aiImportError} from '../../lib/ai-import-errors.js';
 import {kitchenRecognition,foodIntakeRecognition} from '../../lib/kitchen-api.js';
@@ -21,11 +22,13 @@ async function translateRecognition(ai:OpenAI,result:any){
  try{return {...result,...JSON.parse(raw),confidence:result.confidence,imageType:result.imageType,book:result.book,bookPage:result.bookPage}}catch{return result}
 }
 
+async function recognizeVideo(req:any,res:any,frames:any[]){try{const spoken=typeof req.body?.spokenText==='string'?req.body.spokenText:'';if(spoken.length>12000||!frames.length&&!spoken.trim())return res.status(400).json({error:'Voeg maximaal 12.000 tekens gesproken brontekst toe.'});const ai=new OpenAI({apiKey:process.env.OPENAI_API_KEY,timeout:20000,maxRetries:0});return res.status(200).json(await videoRecipe(ai,process.env.OPENAI_MODEL||'gpt-4.1-mini',frames,String(req.body?.sourceContext||'').slice(0,12000),spoken,String(req.body?.sourceURL||'').slice(0,4000)))}catch(error:any){if(error?.status||error?.name==='APIConnectionTimeoutError'){const failure=aiImportError(error);return res.status(failure.status).json(failure)}return res.status(422).json({code:'VIDEO_SOURCE_UNVERIFIED',error:'De receptverdeling kon niet met letterlijke broncitaten worden bevestigd. Je transcript en concept blijven behouden. Controleer de brontekst of probeer opnieuw.'})}}
 export default async function handler(req:any,res:any){
  res.setHeader("Cache-Control","private, no-store");
  if(req.method!=="POST")return res.status(405).json({error:"Methode niet toegestaan"});
  const {image,hint}=req.body||{};
  if(hint==='video_transcribe')return videoTranscription(req,res);
+ if(hint==='video_spoken_text')return recognizeVideo(req,res,[]);
  if(hint==='kitchen_products')return kitchenRecognition(req,res);
  if(hint==='food_intake')return foodIntakeRecognition(req,res);
  const spokenText=typeof req.body?.spokenText==='string'?req.body.spokenText.slice(0,12000):'';
@@ -45,6 +48,7 @@ export default async function handler(req:any,res:any){
  const contextHint=(sourceContext||spokenText)?("Bij dezelfde bronlink is deze tekst/caption al gevonden. Gebruik dit uitsluitend als tweede bron naast de foto. Neem alleen ingrediënten, hoeveelheden of stappen over die expliciet in deze context staan; verzin niets en laat bij conflict de onzekerheid staan. Bron/account niet vertalen.\nBron: "+sourceURL+"\nAccount: "+sourceAuthor+"\nContext:\n"+sourceContext+(spokenText?"\nOngecontroleerd spraaktranscript van hetzelfde filmpje (kan fouten/overlap bevatten; conflicten in notes melden, geen ontbrekende hoeveelheden aanvullen; tijdlabels tussen vierkante haken zijn bronposities en nooit bereidingstijden):\n"+spokenText:"")):"";
  try{
   const ai=new OpenAI({apiKey:process.env.OPENAI_API_KEY,timeout:20000,maxRetries:0});
+  if(videoFrames)return recognizeVideo(req,res,videoFrames);
   const completion=await ai.chat.completions.create({
    model:process.env.OPENAI_MODEL||"gpt-4.1-mini",
    response_format:{type:"json_object"},
