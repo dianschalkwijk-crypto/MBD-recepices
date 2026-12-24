@@ -132,3 +132,5 @@ Videobestandsroute gepubliceerd PR85/READY en4live browserchecks plus één echt
 ## Actueel vervolg · 22 december 2026 · gesproken bron
 
 Audio-invoer nu gebouwd/getest via dezelfde bestaande provider: optionele transcriptie van lokaal gekozen videobestand, bewerkbare brontekst, beperkte WAVdelen, stiltefilter, partial-bewijs en veilige beeldfallback. Alleen gewijzigde route behandeld; geen hercontrole van afgeronde catalogus-/foto-/weekmenupunten. Publicatie/echte herkenningsproef in WORK_STATUS volgen. Afgeschermde socialvideo’s automatisch ophalen blijft apart begrensd; fysiekeSafari niet als getest claimen.
+
+Audio-invoer en citaatgecontroleerde videoverdeling live afgerond22dec via PR86–88. ASR echt getest, eerste recept-hallucinatiefout aantoonbaar gevonden en hersteld; herproef precies1ei/1stap met broncitaten en6live browserchecks geslaagd. Omzetting zonder bevestigde broncitaten weigert; transcript blijft behouden. Ontbrekende gerechtnaam blijft leeg in plaats van te verzinnen. Bestaande recepten/foto’s niet hercontroleren. Nog begrensd: afgeschermde socialvideo’s zelf ophalen; fysiekeSafari niet als bestuurd getest. Weekmenuvakantiepauze behouden.

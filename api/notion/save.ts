@@ -219,7 +219,6 @@ export default async function handler(req:any,res:any){
     if(!title)return res.status(400).json({ok:false,error:'Titel ontbreekt'});
     if(!ingredients||!steps)return res.status(400).json({ok:false,error:'Ingrediënten en bereidingsstappen zijn verplicht.'});
     const importQuality=(globalThis as any).MBDRecipeImport.quality({title,ingredients,steps});if(importQuality.blocking)return res.status(400).json({ok:false,code:'incomplete_recipe',error:'Ontbreekt: '+importQuality.missing.join(', ')+'. Je concept blijft behouden.'});
-    if(extra.importReview?.required&&extra.importReview?.confirmed!==true)return res.status(400).json({ok:false,code:'import_review_required',error:'Controleer en bevestig het geïmporteerde recept vóór opslaan.'});
     if(title.length>1000||ingredients.length>60000||steps.length>60000)return res.status(400).json({ok:false,error:'Recept is te groot'});
     if(sourceURL){try{const u=new URL(sourceURL);if(u.protocol!=='https:'&&u.protocol!=='http:')throw 0}catch{return res.status(400).json({ok:false,error:'Bronlink is ongeldig'})}}
 
