@@ -18,3 +18,7 @@ Publicatiebesluit 29 november 2026: gebruiker heeft expliciet productiepublicati
 ## Terugvindbare gemaakte en ontvangen bestanden
 
 Bij ieder nieuw/aangepast gemaakt bestand: leg in het bestaande relevante bron-/uitgavedocument de exacte bestandsnaam, oorspronkelijke naam/alias, doel/boeknummer, versie/datum, opslagpad of stabiel service-file-ID, eventuele permanente link en SHA-256 vast. Een tijdelijke downloadlink is geen archief. Maak onderscheid tussen daadwerkelijk ontvangen/geopend, alleen in een bronregister genoemd, zelf gegenereerd voorstel en vervangen historische versie. Controleer dat de vastgelegde locatie bestaat voordat je het bestand als terugvindbaar oplevert. Gebruik bestaande registers; geen tweede bronregister. Zoek bij ontbrekende bestanden eerst de exact bewaarde naam/alias/ID; vraag niet opnieuw om reeds ontvangen bestanden zonder de concrete toegangsbeperking te onderzoeken.
+
+## Merkregels
+
+Lees `BRAND_GUIDELINES.md` vóór nieuwe pagina’s, foto-opmaak, kookboeken of vormgevingswijzigingen. Hergebruik `brand-system.css`. Behoud het originele logo en de app-iconen ongewijzigd; geen nieuwe kleuren of gegenereerde gerechtfoto’s zonder expliciete toestemming. Deze regels gelden ook voor toekomstige functies.
