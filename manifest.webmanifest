@@ -1,6 +1,6 @@
 {
   "name": "MadeByDian Recipes",
-  "short_name": "MadeByDian",
+  "short_name": "MBD Recepten",
   "description": "MadeByDian Recipes v0.7 · Nederlandse receptenbibliotheek en slimme receptimport.",
   "start_url": "./index.html",
   "scope": "./",
