@@ -1,4 +1,4 @@
-(()=>{'use strict';if(window.__mbdKitchenApp)return;window.__mbdKitchenApp=true;
+(()=>{'use strict';if(window.__mbdKitchenApp&&window.__mbdKitchenApp!=='pending-89')return;window.__mbdKitchenApp=true;
 const K=globalThis.MBDKitchen,productionHost='madebydian-recipes-dian.vercel.app';if(!K)return;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),id=()=>crypto.randomUUID(),load=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}};
 const testMode=new URLSearchParams(location.search).get('kitchenTest')==='1'||location.hostname.endsWith('.vercel.app')&&location.hostname!==productionHost;
