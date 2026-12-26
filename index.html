@@ -98,6 +98,7 @@ button{cursor:pointer}.primary,.secondary,.ghost{width:100%;border:0;border-radi
           <label>Titel
             <input id="reviewTitle" />
           </label>
+          <details id="reviewExtra"><summary>Extra gegevens (optioneel)</summary>
           <label>Maker / bron
             <input id="reviewAuthor" placeholder="@maker" />
           </label>
@@ -110,14 +111,15 @@ button{cursor:pointer}.primary,.secondary,.ghost{width:100%;border:0;border-radi
             <div id="collectionPicker" class="chips"></div>
           </div>
 
+          </details>
           <label>Ingrediënten
-            <textarea id="reviewIngredients" rows="10"></textarea>
+            <textarea id="reviewIngredients" rows="4"></textarea>
           </label>
           <label>Bereiding
-            <textarea id="reviewSteps" rows="10"></textarea>
+            <textarea id="reviewSteps" rows="4"></textarea>
           </label>
 
-          <div id="warningsBox" class="warning-box hidden"></div>
+          <details id="reviewWarnings"><summary>Broninformatie en aandachtspunten</summary><div id="warningsBox" class="warning-box hidden"></div></details>
           <input id="importReviewed" type="hidden" value=""><button id="saveRecipeBtn" class="primary">Opslaan in recepten</button>
           <button id="cancelReviewBtn" class="ghost">Concept sluiten</button>
         </div>
@@ -337,11 +339,11 @@ async function analyze(){
   const q=MBDRecipeImport.quality(currentDraft);currentDraft.warnings=[...new Set([...currentDraft.warnings,...q.warnings,...(q.blocking?['Ontbreekt: '+q.missing.join(', ')+'. Alleen als concept controleren.']:[])])];fillReview();retry.classList.add('hidden');showMessage(msg,q.blocking?(data.sourceExtraction==='page-metadata'?'De link gaf alleen een paginabeschrijving vrij, zonder volledig recept. Plak de volledige recepttekst of een screenshot van ingrediënten en bereiding.':'Het uitgelezen recept is nog onvolledig. Vul de ontbrekende gegevens uit de bron aan.'):'AI-concept ontvangen. Controleer het recept en bevestig de controle vóór opslaan.',q.blocking?'':'ok');rememberImportDraft();
  }catch(error){
   const reason=error?.name==='AbortError'?'De online aanvraag duurde te lang.':error.message||'Online import niet bereikbaar.';
-  if(!prior){const raw=String(failureData.sourceText||sourceText),normalized=normalizeSourceText(raw),parsed=splitRecipe(normalized);currentDraft={sourceURL,sourceText:raw,notes:parsed.notes||'',title:parsed.title,author,portions:'',ingredients:parsed.ingredients,steps:parsed.steps,collections:classify(normalized),warnings:[reason,'Lokale indeling; geen AI-vertaling of bronverificatie. Ontbrekende inhoud wordt niet aangevuld.',...detectWarnings(normalized)],completeness:'partial',mode:'local'};const q=MBDRecipeImport.quality(currentDraft);currentDraft.warnings.push(...q.warnings,...(q.blocking?['Ontbreekt: '+q.missing.join(', ')+'.']:[]));fillReview()}
+  if(!prior){const raw=String(failureData.sourceText||sourceText),normalized=normalizeSourceText(raw),parsed=splitRecipe(normalized);const social=parsed.title.match(/^(.+?)\s+(?:on|op)\s+(?:Instagram|TikTok|Facebook)\s*:/i);if(social){parsed.title='';}currentDraft={sourceURL,sourceText:raw,notes:parsed.notes||'',title:parsed.title,author:failureData.sourceAuthor||author||social?.[1]||'',portions:'',ingredients:parsed.ingredients,steps:parsed.steps,collections:classify(normalized),warnings:[reason,'Lokale indeling; geen AI-vertaling of bronverificatie. Ontbrekende inhoud wordt niet aangevuld.',...detectWarnings(normalized)],completeness:'partial',mode:'local'};const q=MBDRecipeImport.quality(currentDraft);currentDraft.warnings.push(...q.warnings,...(q.blocking?['Ontbreekt: '+q.missing.join(', ')+'.']:[]));fillReview()}
   retry.classList.remove('hidden');showMessage(msg,reason+(prior?' Je bewerkte concept is behouden.':' De beschikbare tekst staat als lokaal concept klaar; er is niets opgeslagen.'));if(!rememberImportDraft())showMessage(msg,reason+' Je invoer blijft op dit scherm staan, maar kon niet in de browser worden bewaard. Sluit dit scherm nog niet.');
  }finally{clearTimeout(timer);importBusy=false;button.disabled=false;retry.disabled=false}
 }
-function restoreImportDraft(){try{const saved=JSON.parse(sessionStorage.getItem(IMPORT_DRAFT_KEY)||'null');if(!saved?.fields)return;for(const id of ['sourceUrl','sourceText','sourceTranscript'])document.getElementById(id).value=saved.fields[id]||'';if(saved.draft&&Array.isArray(saved.draft.ingredients)&&Array.isArray(saved.draft.steps)){currentDraft=saved.draft;fillReview();for(const id of ['reviewTitle','reviewAuthor','reviewPortions','reviewIngredients','reviewSteps','reviewDishType','reviewMealMoment','reviewCuisine','reviewNotes','reviewSideGroup','reviewActiveMinutes','reviewTotalMinutes'])document.getElementById(id).value=saved.fields[id]||'';selectedCollections=new Set(saved.collections||[]);renderCollectionPicker();document.querySelector('#retryImportBtn').classList.remove('hidden');showMessage(document.querySelector('#importMessage'),'Je eerdere concept is hersteld. Er is niets opnieuw geïmporteerd of opgeslagen.','ok')}}catch{}}
+function restoreImportDraft(){try{const saved=JSON.parse(sessionStorage.getItem(IMPORT_DRAFT_KEY)||'null');if(!saved?.fields)return;const legacy=String(saved.fields.reviewTitle||'').match(/^(.+?)\s+(?:on|op)\s+(?:Instagram|TikTok|Facebook)\s*:/i);if(legacy&&saved.draft?.mode==='local'&&saved.fields.reviewTitle===saved.draft.title){saved.fields.reviewTitle='';saved.draft.title='';if(!saved.fields.reviewAuthor){saved.fields.reviewAuthor=saved.draft.author||legacy[1];saved.draft.author=saved.fields.reviewAuthor}}for(const id of ['sourceUrl','sourceText','sourceTranscript'])document.getElementById(id).value=saved.fields[id]||'';if(saved.draft&&Array.isArray(saved.draft.ingredients)&&Array.isArray(saved.draft.steps)){currentDraft=saved.draft;fillReview();for(const id of ['reviewTitle','reviewAuthor','reviewPortions','reviewIngredients','reviewSteps','reviewDishType','reviewMealMoment','reviewCuisine','reviewNotes','reviewSideGroup','reviewActiveMinutes','reviewTotalMinutes'])document.getElementById(id).value=saved.fields[id]||'';selectedCollections=new Set(saved.collections||[]);renderCollectionPicker();document.querySelector('#retryImportBtn').classList.remove('hidden');showMessage(document.querySelector('#importMessage'),'Je eerdere concept is hersteld. Er is niets opnieuw geïmporteerd of opgeslagen.','ok')}}catch{}}
 
 function reviewMetadata(){const n=id=>{const s=document.getElementById(id)?.value;return s!==''&&s!==undefined?Number(s):null};const r={title:document.getElementById('reviewTitle').value,dishType:document.getElementById('reviewDishType').value,mealMoment:document.getElementById('reviewMealMoment').value,cuisine:document.getElementById('reviewCuisine').value,sideGroup:document.getElementById('reviewSideGroup').value,timings:{activeMinutes:n('reviewActiveMinutes'),totalMinutes:n('reviewTotalMinutes')},collections:[...selectedCollections]};return MBDMetadata.normalize(r)}
 function fillReview(){
@@ -422,9 +424,12 @@ async function saveRecipe(){
 }
 function showMessage(el,text,type='warn'){
   el.textContent=text;el.className=`message ${type==='ok'?'ok':''}`;
+  if(text.length>220){el.textContent='';const brief=document.createElement('span');brief.textContent=text.split(/(?<=[.!?])\s/)[0];const more=document.createElement('details');const summary=document.createElement('summary');summary.textContent='Meer uitleg';const body=document.createElement('p');body.textContent=text;more.append(summary,body);el.append(brief,more)}
   const close=document.createElement('button');close.type='button';close.textContent='✕';close.setAttribute('aria-label','Melding sluiten');close.style.cssText='float:right;width:auto;padding:8px 14px;margin-left:12px';
   close.onclick=()=>el.classList.add('hidden');el.prepend(close);
 }
+// Fold optional photo controls even when an older cached save loader creates them.
+new MutationObserver(()=>{const box=document.querySelector('#mbdPhotoBox');if(box&&!box.closest('#reviewPhotoOptions')){const d=document.createElement('details');d.id='reviewPhotoOptions';const summary=document.createElement('summary');summary.textContent='Receptfoto (optioneel)';box.before(d);d.append(summary,box);box.querySelector('input')?.addEventListener('change',e=>{if(e.target.files?.length)d.open=true})}}).observe(document.querySelector('#reviewCard'),{childList:true,subtree:true});
 let activeCollectionFilter = null;
 function renderRecipes(){
   const q=document.querySelector('#recipeSearch').value.trim().toLowerCase();
