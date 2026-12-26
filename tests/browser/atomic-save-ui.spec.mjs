@@ -11,7 +11,7 @@ test('uncertain claimed save preserves input and blocks another submission',asyn
  await page.locator('#sourceText').fill('Technische controlesoep\n200 g wortel\nKook de wortel.');
  await page.locator('#analyzeBtn').click();
  await expect(page.locator('#reviewTitle')).toHaveValue('Technische controlesoep');
- await page.locator('#importReviewed').check();await page.locator('#saveRecipeBtn').click();await expect(page.locator('#importMessage')).toContainText('Controle nodig');await expect(page.locator('#importMessage')).toContainText('MDB-0706');
+ await expect(page.locator('#importReviewed')).toBeHidden();await page.locator('#saveRecipeBtn').click();await expect(page.locator('#importMessage')).toContainText('Controle nodig');await expect(page.locator('#importMessage')).toContainText('MDB-0706');
  await expect(page.locator('#saveRecipeBtn')).toBeDisabled();await expect(page.locator('#reviewIngredients')).toHaveValue('200 g wortel');await expect(page.locator('#reviewSteps')).toHaveValue('1. Kook de wortel.');
  expect(saves).toBe(1);expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('madebydian-recipes-filled-copy-v0.5')).recipes.some(r=>r.mdb==='MDB-0706'))).toBe(false);
 });

@@ -1,0 +1,47 @@
+/* MBDRecipes design tokens. Source of truth: BRAND_GUIDELINES.md. */
+:root{
+ --mbd-green:#183e34;--mbd-gold:#b89a61;--mbd-cream:#faf7f0;
+ --mbd-paper:#fff;--mbd-ink:#24211f;--mbd-muted:#756e69;--mbd-line:#e8dfd8;
+ --mbd-serif:Georgia,'Times New Roman',serif;
+ --mbd-sans:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+ --mbd-space-1:4px;--mbd-space-2:8px;--mbd-space-3:12px;--mbd-space-4:16px;--mbd-space-6:24px;--mbd-space-8:32px;
+ --mbd-radius:16px;
+}
+body{font-family:var(--mbd-sans)}
+body:has(.app-shell){--bg:var(--mbd-cream);--accent:var(--mbd-green);--surface-2:var(--mbd-cream);--line:var(--mbd-line);--accent-soft:var(--mbd-cream)}
+.app-shell{background:var(--mbd-paper)}
+.app-shell h1,.app-shell h2{font-family:var(--mbd-serif);font-weight:400;line-height:1.2;letter-spacing:-.02em;overflow-wrap:anywhere}
+.app-shell h1{font-size:28px}.app-shell h2{font-size:24px}
+.app-shell .eyebrow{color:var(--mbd-green);letter-spacing:.14em}
+.app-shell .card{border-radius:var(--mbd-radius);box-shadow:none}
+.app-shell .hero{background:var(--mbd-cream)}
+.app-shell input:not([type=checkbox]):not([type=radio]),.app-shell textarea,.app-shell select{font-size:16px;line-height:1.5}
+.app-shell button,.app-shell summary{touch-action:manipulation}
+.app-shell :is(button,summary,.recipe-actions a){min-height:44px}
+.app-shell .primary{background:var(--mbd-green);color:var(--mbd-paper)}
+.app-shell .secondary,.app-shell .recipe-actions :is(button,a){background:var(--mbd-cream);color:var(--mbd-green);border-color:var(--mbd-line)}
+.app-shell .chip.selected{background:var(--mbd-cream);color:var(--mbd-green);border-color:var(--mbd-gold)}
+.app-shell .mdb-badge{background:var(--mbd-cream);color:var(--mbd-green);border:1px solid var(--mbd-line);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.app-shell .recipe-card{padding:16px;border-radius:var(--mbd-radius);box-shadow:none}
+.app-shell .recipe-title{font-size:18px;line-height:1.35;letter-spacing:-.01em}
+.app-shell .recipe-meta{line-height:1.5}
+.app-shell .recipe-more summary{display:flex;align-items:center;gap:8px;color:var(--mbd-green);font-weight:600}
+.app-shell .recipe-more summary::before{content:'+';font-size:20px;font-weight:400}.app-shell .recipe-more[open] summary::before{content:'−'}
+.app-shell :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--mbd-green);outline-offset:3px}
+.app-shell .collection-card{border-radius:var(--mbd-radius);padding:16px;display:flex;flex-direction:column;gap:8px}
+.brand-category-icon{width:24px;height:24px;fill:none;stroke:var(--mbd-green);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.brand-photo-note{display:block;font-size:12px;line-height:1.5;color:var(--mbd-muted);margin:8px 0}
+.recipe-card[data-brand-photo-policy=missing] :is(.recipe-thumb,.mbd-recipe-thumb),.recipe-card[data-brand-photo-policy=generated] :is(.recipe-thumb,.mbd-recipe-thumb){display:none!important}
+#modalRecipeBody[data-brand-photo-policy=generated] :is(#mbd-detail-photo,#mbdCookbookPhoto img,[data-image-credit]){display:none!important}
+@media(min-width:900px){body:has(.app-shell){padding:32px 24px}.app-shell{width:min(100%,1040px);border-radius:20px}.app-shell .screen{padding:24px 32px 120px}.app-shell .topbar{padding-left:32px;padding-right:32px}.app-shell .tabbar{width:min(calc(100% - 48px),1040px);bottom:32px}.app-shell #recipeList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px}.app-shell #recipeList>.empty{grid-column:1/-1}.app-shell .collection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.app-shell .search-wrap{padding-top:8px}}
+@media(prefers-reduced-motion:reduce){.app-shell *{scroll-behavior:auto!important}}
+/* Keep the existing compact two-column library; improve legibility and targets. */
+.app-shell #recipeList.stack{gap:12px}
+.app-shell #recipeList .recipe-card{padding:12px;box-shadow:none;border-radius:16px}
+.app-shell #recipeList .recipe-card .recipe-title{font-size:16px;line-height:1.35}
+.app-shell #recipeList .recipe-card .recipe-meta{font-size:12px;line-height:1.45}
+.app-shell #recipeList .recipe-actions>button,.app-shell #recipeList .recipe-actions>a{min-height:44px;font-size:12px}
+img[data-brand-photo-policy=missing],img[data-brand-photo-policy=generated]{display:none!important}
+@media(min-width:900px){.app-shell #recipeList.stack{gap:24px}.app-shell #recipeList .recipe-card{padding:20px}.app-shell #recipeList .recipe-card .recipe-title{font-size:20px}}
+.recipe-modal:has(#modalRecipeBody[data-brand-photo-policy=generated]) #mbd-detail-photo,.recipe-modal:has(#modalRecipeBody[data-brand-photo-policy=missing]) #mbd-detail-photo{display:none!important}
+:root{--home-green:var(--mbd-green);--home-gold:var(--mbd-gold);--home-cream:var(--mbd-cream)}

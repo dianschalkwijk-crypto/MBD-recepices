@@ -50,7 +50,7 @@ button{cursor:pointer}.primary,.secondary,.ghost{width:100%;border:0;border-radi
     .detail-pill{font-size:12px;background:#f7f3f5;border-radius:999px;padding:5px 8px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<link rel="stylesheet" href="/home-dashboard.css?v=1"><script defer src="/home-dashboard.js?v=3"></script><link rel="stylesheet" href="/kitchen.css?v=85"><script src="/./kitchen-core.js?v=83"></script><script src="/shopping-export-core.js?v=1"></script><script>window.__mbdKitchenApp='pending-90';</script><script defer src="/./kitchen-app.js?v=90"></script><script defer src="/family-food-core.js?v=2"></script><script defer src="/family-food-app.js?v=6"></script><script src='/vendor/lz-string-1.5.0.min.js?v=1'></script><script src='/library-storage.js?v=64'></script></head>
+<link rel="stylesheet" href="/home-dashboard.css?v=1"><script defer src="/home-dashboard.js?v=3"></script><link rel="stylesheet" href="/kitchen.css?v=85"><script src="/./kitchen-core.js?v=83"></script><script src="/shopping-export-core.js?v=1"></script><script>window.__mbdKitchenApp='pending-90';</script><script defer src="/./kitchen-app.js?v=90"></script><script defer src="/family-food-core.js?v=2"></script><script defer src="/family-food-app.js?v=6"></script><script src='/vendor/lz-string-1.5.0.min.js?v=1'></script><script src='/library-storage.js?v=64'></script><link rel="stylesheet" href="/brand-system.css?v=1"><script src="/brand-system.js?v=1"></script></head>
 <body>
   <div class="app-shell">
     <header class="topbar">
@@ -437,9 +437,10 @@ function renderRecipes(){
   const box=document.querySelector('#recipeList');
   if(!list.length){box.innerHTML='<div class="empty">Geen passend recept gevonden. 🍲</div>';return;}
   box.innerHTML=list.map(r=>{
+    const brandPhotoPolicy=window.MBDBrand?.photoPolicy(r)||'existing';
     const directSource=window.MBDWeekCore?.sourceLinks(r)?.find(x=>x.social)?.url||r.sourceURL||'';
-    return `<article class="recipe-card" data-mdb="${esc(r.mdb||'')}">
-      ${r.mdb||r.photoURL?`<img class="recipe-thumb mbd-recipe-thumb" data-mdb="${esc(r.mdb||'')}" src="${esc(r.ownPhotoURL||r.photoURL||('/api/notion/photo?mdb='+encodeURIComponent(r.mdb)))}" alt="${esc(r.title||'Receptfoto')}" loading="lazy" style="width:84px;height:84px;object-fit:cover;border-radius:14px;float:left;margin:8px 12px 8px 0">`:''}
+    return `<article class="recipe-card" data-brand-photo-policy="${brandPhotoPolicy}" data-mdb="${esc(r.mdb||'')}">
+      ${r.mdb||r.photoURL?`<img class="recipe-thumb mbd-recipe-thumb" data-mdb="${esc(r.mdb||'')}" ${brandPhotoPolicy==='existing'?'src="'+esc(r.ownPhotoURL||r.photoURL||('/api/notion/photo?mdb='+encodeURIComponent(r.mdb)))+'"':'hidden'} alt="${esc(r.title||'Receptfoto')}" loading="lazy" style="width:84px;height:84px;object-fit:cover;border-radius:14px;float:left;margin:8px 12px 8px 0">`:''}
       <span class="mdb-badge">${esc(r.mdb||'NIEUW')}</span>
       <div class="recipe-title">${esc(r.title||r.originalTitle||'Naamloos recept')}</div>
       <div class="recipe-meta">${esc(r.dishType||r.category||'Soort gerecht nog onbekend')} · ${esc(r.mealMoment||'Eetmoment nog onbekend')}</div>
@@ -523,6 +524,7 @@ function mbdRatingPanel(recipe,body){
 }
 function showRecipeDetails(id){
   const r=state.recipes.find(x=>x.id===id)||state.quarantinedRecipes?.find(x=>x.id===id||x.mdb===id); if(!r) return;
+  document.querySelector('#modalRecipeBody').dataset.brandPhotoPolicy=window.MBDBrand?.photoPolicy(r)||'existing';
   const previousPhoto=document.querySelector('#mbd-detail-photo');if(previousPhoto&&previousPhoto.dataset.mdb!==r.mdb)previousPhoto.remove();
   document.querySelector('#modalRecipeMdb').textContent=[r.mdb,r.book].filter(Boolean).join(' · ');
   document.querySelector('#modalRecipeTitle').textContent=r.title||r.originalTitle||'Recept';
