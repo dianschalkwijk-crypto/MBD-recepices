@@ -47,3 +47,18 @@ Eén ontwikkelbranch en gecombineerde PR voor deze vervolguitlevering. Vercel-pr
 Directe AH-accountoverdracht blijft bewust uitgesteld: er is geen bevestigde ondersteunde partnerkoppeling. Het kopieer-/zoekalternatief werkt zonder bestellingen te suggereren. Een echte AH-order wordt in AH afgerond; alleen de gebruiker bevestigt de juiste status in MadeByDian.
 
 Originele AH-schermopnames en de volledige halfjaarhistorie zijn niet opnieuw beschikbaar. De reeds geïmporteerde 103 aangeleverde producten blijven behouden; onbekende gegevens blijven controlepunten. Specifieke onbekende bewaartermijnen, tijden, bronfoto's en receptinhoud worden niet verzonnen. Bronadvies en algemene Voedingscentrum-instructies blijven herkenbaar apart. Echte persoonlijke fotoherkenning, een fysiek iPhone/Safari-apparaat en een echte AH-bestelling vereisen een praktijktest met de betreffende accounttoegang.
+
+## Controle historische masteropdracht · 27 december 2026
+
+Deze masteropdracht is grotendeels al uitgevoerd via de bestaande keukenuitbreiding en vervolgreleases. Niet opnieuw importeren, geen nieuwe tabellen of tweede boodschappenfunctie maken. De actuele eigen product-/bestelgegevens zijn alleen-lezen gecontroleerd; controlecijfers staan uitsluitend in het private controlebewijs onder `/workspace/private-backups/shopping-master-check/check-20261227.json`, niet als persoonlijke geschiedenis in Git.
+
+- Bestaand: vaste productidentiteit inclusief verpakking, plus/min per week, nul behoudt de vaste regel, toevoegen/wijzigen/archiveren en definitief verwijderen met bevestiging, zoeken/categorieën/selectiefilter, automatische opslag en eigenaargebonden synchronisatie met revisies.
+- Bestaand: handmatige product-/bestelimport, productlinks, foto-/frameherkenning als controleerbaar voorstel, deduplicatie met aparte verpakkingen, seizoensindeling, huishoudproducten en uitsluiting van promotionele niet-boodschappenitems.
+- Bestaand: recept-/weekmenu-ingrediënten, samenvoegen van compatibele eenheden, verpakkingskeuze en handmatige correctie; bestellen/ontvangen/annuleren gescheiden. Geen reset door alleen kopiëren of een mislukte overdracht.
+- Bestaand: schakelbare alternatieven uitsluitend op beschikbare onderbouwing; geen automatische vervanging of gegarandeerd gezonder alternatief voor ieder product.
+- Werkend alternatief: AH-kopieerlijst/openen. Geen bevestigde ondersteunde AH-accountoverdracht of actieve partnerautorisatie; de eerdere aanvraag is niet als toegewezen/afgewezen vastgesteld.
+- Nog bronafhankelijk: volledige halfjaarhistorie en exacte historische aantallen/frequenties/datums waar bewijs ontbreekt. De twee genoemde originele schermopnames zijn in deze werkruimte niet teruggevonden. Niet aan alle vermelde datums fictieve productregels koppelen.
+- Nog gegevenscontrole: onzekere/ontbrekende verpakkingen en AH-links. Bestaande latere correcties hebben voorrang op deze oude lijst; niet terugzetten naar een onbevestigde oudere verpakking.
+- Bestaande dinsdagautomatisering 10:00 Europe/Amsterdam is live teruggelezen als gepauzeerd. Vakantiepauze behouden; niet automatisch hervatten door deze oude masterprompt.
+
+Relevante browser-/SQL-/RLS-testbewijzen staan in dit document, VERIFICATION en de recente brand-/boodschappencontroles in WORK_STATUS. Geen nieuwe fysieke iPhone- of twee-apparatenproef geclaimd. Deze ronde wijzigt alleen documentatie en maakt geen recepten, producten of bestellingen aan.
