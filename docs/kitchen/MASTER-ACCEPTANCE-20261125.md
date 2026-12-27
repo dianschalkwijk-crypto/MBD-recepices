@@ -62,3 +62,7 @@ Deze masteropdracht is grotendeels al uitgevoerd via de bestaande keukenuitbreid
 - Bestaande dinsdagautomatisering 10:00 Europe/Amsterdam is live teruggelezen als gepauzeerd. Vakantiepauze behouden; niet automatisch hervatten door deze oude masterprompt.
 
 Relevante browser-/SQL-/RLS-testbewijzen staan in dit document, VERIFICATION en de recente brand-/boodschappencontroles in WORK_STATUS. Geen nieuwe fysieke iPhone- of twee-apparatenproef geclaimd. Deze ronde wijzigt alleen documentatie en maakt geen recepten, producten of bestellingen aan.
+
+## Aanvullen in de app · gebruikerbevestiging 27 december 2026
+
+De oorspronkelijke schermopnames zijn volgens de gebruiker niet meer beschikbaar. Dit is geen wachtend uploadverzoek meer: niet opnieuw om die twee bestanden vragen of ze blijven zoeken. De eerder aangeleverde uitlezing blijft als broninformatie bewaard. Verpakkingen en AH-links kunnen handmatig bij hetzelfde product worden aangevuld via Weekboodschappen → productcategorie openen → Verpakking / AH-link aanvullen (of Aanpassen). Dezelfde bestaande productbewerking wordt hergebruikt; product-ID, weekhoeveelheid en bestelgegevens blijven behouden. Beide velden staan bovenaan vóór de optionele fotobediening. Een ongeldige AH-productlink geeft een concrete foutmelding met behoud van invoer. Geen link of verpakking geraden en geen nieuwe bestelhistorie afgeleid. Test-/publicatiebewijs volgt in WORK_STATUS.
