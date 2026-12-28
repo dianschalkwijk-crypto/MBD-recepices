@@ -1,0 +1,8 @@
+(()=>{'use strict';
+let opened;
+function db(){return opened||=(new Promise((ok,no)=>{const r=indexedDB.open('mbd-recipe-input-drafts-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('drafts',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(Error('Conceptopslag is bezet. Houd je invoer open.'));})).catch(e=>{opened=null;throw e})}
+async function read(id){const d=await db();return new Promise((ok,no)=>{const r=d.transaction('drafts').objectStore('drafts').get(id);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function list(){const d=await db();return new Promise((ok,no)=>{const r=d.transaction('drafts').objectStore('drafts').getAll();r.onsuccess=()=>ok(r.result.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)));r.onerror=()=>no(r.error)})}
+async function save(row,expected){const d=await db();const result=await new Promise((ok,no)=>{let value,reason;const tx=d.transaction('drafts','readwrite'),store=tx.objectStore('drafts'),r=store.get(row.id);r.onsuccess=()=>{if((r.result?.revision??null)!==expected){reason=Error('Dit concept is in een ander venster veranderd. Je huidige invoer blijft staan.');tx.abort();return}value={...row,revision:(expected||0)+1,updatedAt:new Date().toISOString()};store.put(value)};tx.oncomplete=()=>ok(value);tx.onabort=()=>no(reason||tx.error||Error('Concept kon niet worden bewaard.'));tx.onerror=()=>{};});const check=await read(row.id);if(check?.revision!==result.revision||check.fields.reviewTitle!==result.fields.reviewTitle)throw Error('Teruglezen van het concept is niet bevestigd. Je invoer blijft staan.');return result;}
+window.MBDRecipeDraftStore={read,list,save};
+})();

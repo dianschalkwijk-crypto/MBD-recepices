@@ -45,3 +45,4 @@ img[data-brand-photo-policy=missing],img[data-brand-photo-policy=generated]{disp
 @media(min-width:900px){.app-shell #recipeList.stack{gap:24px}.app-shell #recipeList .recipe-card{padding:20px}.app-shell #recipeList .recipe-card .recipe-title{font-size:20px}}
 .recipe-modal:has(#modalRecipeBody[data-brand-photo-policy=generated]) #mbd-detail-photo,.recipe-modal:has(#modalRecipeBody[data-brand-photo-policy=missing]) #mbd-detail-photo{display:none!important}
 :root{--home-green:var(--mbd-green);--home-gold:var(--mbd-gold);--home-cream:var(--mbd-cream)}
+#recipe-drafts .card{overflow-wrap:anywhere}#recipe-drafts pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}#recipe-drafts details{margin-top:12px}#recipe-drafts details button{display:block;max-width:100%;margin-top:8px}
