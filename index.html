@@ -50,7 +50,7 @@ button{cursor:pointer}.primary,.secondary,.ghost{width:100%;border:0;border-radi
     .detail-pill{font-size:12px;background:#f7f3f5;border-radius:999px;padding:5px 8px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<link rel="stylesheet" href="/home-dashboard.css?v=1"><script defer src="/home-dashboard.js?v=3"></script><link rel="stylesheet" href="/kitchen.css?v=85"><script src="/./kitchen-core.js?v=83"></script><script src="/shopping-export-core.js?v=1"></script><script>window.__mbdKitchenApp='pending-91';</script><script defer src="/./kitchen-app.js?v=91"></script><script defer src="/family-food-core.js?v=2"></script><script defer src="/family-food-app.js?v=6"></script><script src='/vendor/lz-string-1.5.0.min.js?v=1'></script><script src='/library-storage.js?v=64'></script><link rel="stylesheet" href="/brand-system.css?v=2"><script src="/brand-system.js?v=1"></script></head>
+<link rel="stylesheet" href="/home-dashboard.css?v=1"><script defer src="/home-dashboard.js?v=3"></script><link rel="stylesheet" href="/kitchen.css?v=87"><script src="/./kitchen-core.js?v=84"></script><script src="/shopping-export-core.js?v=1"></script><script>window.__mbdKitchenApp='pending-91';</script><script defer src="/./kitchen-app.js?v=93"></script><script defer src="/family-food-core.js?v=2"></script><script defer src="/family-food-app.js?v=6"></script><script src='/vendor/lz-string-1.5.0.min.js?v=1'></script><script src='/library-storage.js?v=64'></script><link rel="stylesheet" href="/brand-system.css?v=2"><script src="/brand-system.js?v=1"></script></head>
 <body>
   <div class="app-shell">
     <header class="topbar">
@@ -438,14 +438,13 @@ function renderRecipes(){
   if(!list.length){box.innerHTML='<div class="empty">Geen passend recept gevonden. 🍲</div>';return;}
   box.innerHTML=list.map(r=>{
     const brandPhotoPolicy=window.MBDBrand?.photoPolicy(r)||'existing';
-    const directSource=window.MBDWeekCore?.sourceLinks(r)?.find(x=>x.social)?.url||r.sourceURL||'';
+    const directSource=window.MBDWeekCore?.primarySource(r);
     return `<article class="recipe-card" data-brand-photo-policy="${brandPhotoPolicy}" data-mdb="${esc(r.mdb||'')}">
       ${r.mdb||r.photoURL?`<img class="recipe-thumb mbd-recipe-thumb" data-mdb="${esc(r.mdb||'')}" ${brandPhotoPolicy==='existing'?'src="'+esc(r.ownPhotoURL||r.photoURL||('/api/notion/photo?mdb='+encodeURIComponent(r.mdb)))+'"':'hidden'} alt="${esc(r.title||'Receptfoto')}" loading="lazy" style="width:84px;height:84px;object-fit:cover;border-radius:14px;float:left;margin:8px 12px 8px 0">`:''}
       <span class="mdb-badge">${esc(r.mdb||'NIEUW')}</span>
       <div class="recipe-title">${esc(r.title||r.originalTitle||'Naamloos recept')}</div>
-      <div class="recipe-meta">${esc(r.dishType||r.category||'Soort gerecht nog onbekend')} · ${esc(r.mealMoment||'Eetmoment nog onbekend')}</div>
-      <div class="recipe-actions"><button data-view="${esc(r.id)}">Bekijken</button>${/^https?:\/\//i.test(directSource)?`<a href="${esc(directSource)}" target="_blank" rel="noopener noreferrer" data-primary-social>Social</a>`:'<button disabled data-primary-social>Social</button>'}
-      <details class="recipe-more"><summary>Meer opties</summary><div class="recipe-extra-actions">
+      <div class="recipe-actions"><button data-view="${esc(r.id)}">Bekijken</button>${directSource?`<a href="${esc(directSource.url)}" target="_blank" rel="noopener noreferrer" ${directSource.social?'data-primary-social':''}>${directSource.social?'Social':directSource.notion?'Notion':'Website'} ↗</a>`:'<span class="muted">Geen bronlink</span>'}
+      <details class="recipe-more"><summary aria-label="Meer opties">Meer</summary><div class="recipe-extra-actions"><div class="recipe-meta">${esc([r.dishType||r.category,r.mealMoment].filter(Boolean).join(" · "))}</div>
       ${window.MBDWeekCore?.whatsappHTML(r)||''}${r.notionURL?`<button data-notion="${esc(r.id)}">Notion</button>`:''}
       <button data-plan="${esc(r.id)}">📅 Voeg toe</button><button data-copy="${esc(r.id)}">Kopieer</button><button data-delete="${esc(r.id)}">Verwijder</button>
       </div></details></div></article>`;
@@ -564,7 +563,7 @@ function showRecipeDetails(id){
   if(r.nutrition) blocks.push(`<div class="detail-section"><h3>Voedingswaarden</h3><div class="detail-text">${esc(window.MBDTimeCore?MBDTimeCore.nutritionText(r):r.nutrition)}</div></div>`);
   const links=[];
   if(window.MBDWeekCore)links.push(window.MBDWeekCore.sourceHTML(r));
-  if(r.notionURL) links.push(`<button data-modal-notion>Notion</button>`);
+  if(r.notionURL&&!window.MBDWeekCore?.primarySource(r)?.notion) links.push(`<button data-modal-notion>Notion</button>`);
   links.push(`<button data-modal-copy class="secondary">Kopieer recept</button>`);
   if(window.MBDWeekCore)links.push(window.MBDWeekCore.whatsappHTML(r));
   if(r.mdb) links.push(`<a href="/bronnen-qr.html?mdb=${encodeURIComponent(r.mdb)}">Bronnen &amp; QR-controle</a>`);
@@ -971,7 +970,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 }
 
 </script>
-<script src='/./save-sync-original-v10.js?v=42'></script><script src='/ah-app-verify.js?v=52'></script><script src='/photo-fix-v10.js?v=62'></script><script src='/save-sync-v10.js?v=45'></script><script src='/catalog-sync-v2.js?v=66'></script><script src='/week-planning-core.js?v=53'></script><script src='/allergy-integration-v2.js?v=59'></script><script src='/push-notifications-v1.js?v=37'></script><script src='/ux-finishing-v1.js?v=41'></script><script src='/scan-enhance-v1.js?v=40'></script><script src='/social-checks.js?v=50'></script><script src='/account-router.js?v=50'></script><script src='/incomplete-review-v1.js?v=63'></script><script src="/gourmet-planner.js?v=69"></script><script src="/occasion-core.js?v=1"></script><script src="/occasion-planner.js?v=1"></script>
+<script src='/./save-sync-original-v10.js?v=42'></script><script src='/ah-app-verify.js?v=52'></script><script src='/photo-fix-v10.js?v=62'></script><script src='/save-sync-v10.js?v=45'></script><script src='/catalog-sync-v2.js?v=66'></script><script src='/week-planning-core.js?v=54'></script><script src='/allergy-integration-v2.js?v=59'></script><script src='/push-notifications-v1.js?v=37'></script><script src='/ux-finishing-v1.js?v=41'></script><script src='/scan-enhance-v1.js?v=40'></script><script src='/social-checks.js?v=50'></script><script src='/account-router.js?v=50'></script><script src='/incomplete-review-v1.js?v=63'></script><script src="/gourmet-planner.js?v=69"></script><script src="/occasion-core.js?v=1"></script><script src="/occasion-planner.js?v=1"></script>
 <script type="module" src="/cookbook-shelf.js?v=5"></script>
 <script src="/offline-photos.js?v=1"></script><script src="/recipe-structure-ui.js?v=3"></script><script src="/recipe-draft-store.js?v=1"></script><script src="/recipe-drafts.js?v=1"></script></body>
 </html>
