@@ -3,10 +3,13 @@ import {openStore,readReviews,saveReview,exportStore} from './source-review-stor
 const $=id=>document.getElementById(id);
 const sourceNames={catalog:'Live Supabase-catalogus',local:'Lokale recepten in deze browser',drafts:'Lokale importconcepten in deze browser'};
 const fieldNames={sourceURL:'sourceURL · bestaand bronveld',originalSourceURL:'originalSourceURL · bestaande oorspronkelijke URL',contentURL:'contentURL · inhoudsbron, niet automatisch gevalideerd',originalSourceRef:'originalSourceRef · bestaande verwijzing',sourceKind:'Bestaand brontype',sourceNotes:'Bestaande bronnotitie',sourcePlatform:'Bestaand bronplatform',platform:'Bestaand platform'};
+function photo(row){const img=node('img',undefined,'source-photo');img.alt=row.title||'Receptfoto';img.loading='lazy';const r=row.recipe;const fallback=row.dataset==='catalog'&&/^MDB-\d+$/.test(row.mdb)?'/api/notion/photo?mdb='+encodeURIComponent(row.mdb):'';const url=[r.ownPhotoURL,r.photoURL].find(u=>httpURL(u));img.onerror=()=>{if(fallback&&img.getAttribute('src')!==fallback){img.src=fallback;return}img.hidden=true;};if(url||fallback)img.src=url||fallback;else img.hidden=true;return img;}
+function sourceButton(row){const primary=globalThis.MBDWeekCore?.primarySource({...row.recipe,mdb:row.mdb});const wrap=node('div',undefined,'primary-links');if(primary){const a=node('a',primary.social?'Social ↗':primary.notion?'Notion ↗':'Website ↗','source-button');a.href=primary.url;a.target='_blank';a.rel='noopener noreferrer';wrap.append(a);if(!primary.social)wrap.append(node('small','Geen sociallink bekend','muted'));}else wrap.append(node('small','Geen bronlink bekend','muted'));return wrap;}
+function editorMode(on){document.body.classList.toggle('editor-open',on);if(!on)$('editor').hidden=true;}
 let db,rows=[],reviews=new Map(),selected=null,current=null,dirty=false,revision=0,limit=40,dataset='catalog',decodeVersion=0,loading=false,busy=false,decoding=false,storageFailure='';
 function message(text,error=false){$('message').textContent=text;$('message').className=error?'error':'notice';}
 function node(tag,text,className){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(className)n.className=className;return n;}
-function pair(dl,label,value){dl.append(node('dt',label),node('dd',value||''));}
+function pair(dl,label,value){if(value===undefined||value===null||!String(value).trim())return;dl.append(node('dt',label),node('dd',String(value)));}
 function listOptions(id,options){for(const [value,label] of Object.entries(options)){const o=node('option',label);o.value=value;$(id).append(o);}}
 for(const k of ['sourceStatus','testStatus','decision'])listOptions(k,labels[k]);
 function readLocal(key){const data=JSON.parse(localStorage.getItem(key)||'null');return data;}
@@ -22,7 +25,7 @@ async function load(){
  if(loading||busy)return;
  const choice=$('dataset').value;
  if(!mayLeave()){$('dataset').value=dataset;return;}
- loading=true;dataset=choice;selected=null;dirty=false;decodeVersion++;$('editor').hidden=true;rows=[];render();$('refresh').disabled=true;$('dataset').disabled=true;message('Gegevens worden alleen-lezen opgehaald…');
+ loading=true;dataset=choice;selected=null;dirty=false;decodeVersion++;editorMode(false);rows=[];render();$('refresh').disabled=true;$('dataset').disabled=true;message('Gegevens worden alleen-lezen opgehaald…');
  try{
   let data;
   if(dataset==='catalog')data=await catalog();
@@ -30,7 +33,7 @@ async function load(){
   else{data=readLocal(DRAFT_KEY)||[];if(!Array.isArray(data))throw Error('Lokale conceptopslag is onleesbaar.');data=data.filter(r=>!r.ownerId&&!r.user_id&&!r.deletedAt&&!r.draft?._deleted);}
   rows=normalizeRows(data,dataset);reviews=db?await readReviews(db):new Map();
   $('source-info').textContent=`${sourceNames[dataset]} · ${rows.length} records · gelezen ${new Date().toLocaleString('nl-NL')}. ${rows.filter(r=>r.quarantined).length} in quarantaine. Gegevensbronnen zijn niet samengevoegd.`+(dataset==='drafts'?' Alleen niet-accountgebonden lokale concepten zijn zichtbaar. Accountconcepten blijven in de beveiligde accountworkflow.':'');
-  message(storageFailure?'Gegevens gelezen, maar controleopslag is niet beschikbaar. Alleen lezen: '+storageFailure:'Gegevens gelezen. Open één recept om een controle vast te leggen.',!!storageFailure);
+  message(storageFailure?'Gegevens gelezen, maar controleopslag is niet beschikbaar. Alleen lezen: '+storageFailure:'',!!storageFailure);
   $('round').value='';limit=40;render();
   const mdb=new URLSearchParams(location.search).get('mdb');if(mdb){const r=rows.find(r=>r.mdb===mdb);if(r)openEditor(r);}
  }catch(e){$('source-info').textContent='Geen actuele gegevens beschikbaar voor '+sourceNames[dataset]+'.';message(e.message,true);render();}
@@ -45,16 +48,16 @@ function render(){
  for(const [name,b] of Object.entries(stats.rounds))rounds.append(node('p',`${name}: ${b.ready} van ${b.total} klaar voor eindcontrole`));
  const roundValue=$('round').value;$('round').replaceChildren();listOptions('round',{'':'Alle herstelrondes'});
  for(const name of [...new Set(rows.map(r=>reviews.get(r.key)?.round).filter(Boolean))].sort()){const o=node('option',name);o.value=name;$('round').append(o);}$('round').value=roundValue;
- const items=filtered();$('selection-count').textContent=`${items.length} van ${rows.length} records in de selectie. Dashboard: de volledige gekozen gegevensbron.`;
+ const items=filtered();$('selection-count').textContent=`${items.length} recepten`;
  const list=$('list');list.replaceChildren();
  for(const row of items.slice(0,limit)){
-  const review=reviews.get(row.key)||freshReview(),article=node('article',undefined,'recipe');article.append(node('span',row.mdb||'Zonder MDB · concept/lokaal','badge'),node('h2',row.title));
-  if(row.quarantined)article.append(node('span','Quarantaine · geen samenvoeging','badge warn'));
-  if(row.identityWarning)article.append(node('span','Afwijkend intern MDB-veld · tabelnummer behouden','badge warn'));
-  article.append(node('span',labels.sourceStatus[review.sourceStatus]||'Nog te controleren','badge'),node('span',qrLabels[qrState(review)],'badge'));
-  if(stale(row,review))article.append(node('span','Recept gewijzigd sinds controle · opnieuw controleren','badge warn'));
-  if(ready(row,review))article.append(node('span','Klaar voor eindcontrole','badge'));
-  const open=node('button','Controle openen');open.type='button';open.onclick=()=>{if(mayLeave())openEditor(row);};const actions=node('div');actions.append(open);article.append(actions);list.append(article);
+  const review=reviews.get(row.key)||freshReview(),article=node('article',undefined,'recipe compact-recipe');const img=photo(row),body=node('div',undefined,'recipe-body');
+  body.append(node('span',row.mdb||'Zonder MDB','badge'),node('h2',row.title),sourceButton(row));
+  if(row.quarantined)body.append(node('span','Quarantaine','badge warn'));
+  if(row.identityWarning)body.append(node('span','Afwijkend intern nummer','badge warn'));
+  if(stale(row,review))body.append(node('span','Opnieuw controleren','badge warn'));
+  if(ready(row,review))body.append(node('span','Klaar voor eindcontrole','badge'));
+  const open=node('button','⋯','recipe-open');open.type='button';open.setAttribute('aria-label','Controle openen: '+row.title);open.onclick=()=>{if(mayLeave())openEditor(row);};article.append(img,body,open);list.append(article);
  }
  if(!items.length)list.append(node('p','Geen recepten voor deze selectie.'));
  $('more').hidden=items.length<=limit;$('print-selection').disabled=!items.length;
@@ -64,15 +67,15 @@ function invalidateQR(){if(current?.qrEvidence){current.qrEvidence={...current.q
 function openEditor(row,restore){
  selected=row;const saved=reviews.get(row.key);revision=saved?.revision||0;current=structuredClone(restore||saved||freshReview());current={...freshReview(),...current};decodeVersion++;decoding=false;dirty=!!restore;
  const wasStale=stale(row,current);if(wasStale){current.qrEvidence=null;current.qrReadError='';current.sourceStatus='';current.testStatus='';current.decision='';}
- $('editor').hidden=false;$('editor-title').textContent=(row.mdb||'Zonder MDB')+' · '+row.title;
+ $('editor').hidden=false;editorMode(true);$('editor-title').textContent=(row.mdb||'Zonder MDB')+' · '+row.title;$('editor-photo').replaceChildren(photo(row));$('editor-source').replaceChildren(sourceButton(row));$('original-details').open=false;$('technical-details').open=!!restore;
  const warnings=[!row.stable?'Geen unieke vaste sleutel: opslaan geblokkeerd.':'',row.quarantined?'Dit is een quarantainerecord. Het blijft afzonderlijk bestaan.':'',row.identityWarning?'Het interne MDB-veld wijkt af van de tabelsleutel. Het bestaande tabelnummer wordt exact behouden.':'',wasStale?'De receptgegevens verschillen van de vorige controle. Bronstatus, QR-controle en testgoedkeuring zijn in dit formulier teruggezet; controleer opnieuw.':''].filter(Boolean);
  $('editor-warning').hidden=!warnings.length;$('editor-warning').textContent=warnings.join(' ');
- const original=$('original');original.replaceChildren();pair(original,'Bestaand MDB-nummer',row.mdb);pair(original,'Titel',row.title);for(const [k,v] of Object.entries(originalFields(row.recipe))){pair(original,fieldNames[k],String(v));if(httpURL(v)){const a=node('a',v);a.href=v;a.target='_blank';a.rel='noopener noreferrer';original.lastChild.replaceChildren(a);}}
+ const original=$('original');original.replaceChildren();pair(original,'Bestaand MDB-nummer',row.mdb);pair(original,'Titel',row.title);for(const [k,v] of Object.entries(originalFields(row.recipe))){if(!String(v??'').trim())continue;pair(original,fieldNames[k],String(v));if(httpURL(v)){const a=node('a',v);a.href=v;a.target='_blank';a.rel='noopener noreferrer';original.lastChild.replaceChildren(a);}}
  $('recipe-text').textContent='Ingrediënten\n'+String(row.recipe.ingredients||'')+'\n\nBereiding\n'+String(row.recipe.steps||row.recipe.instructions||'');
  for(const key of fields){const el=$(key==='round'?'round-field':key);el.value=current[key];}
  $('destination').value=current.qrEvidence?.destination||'';$('destination-note').value=current.qrEvidence?.destinationNote||'';$('qr-file').value='';
  $('save').disabled=!db||!row.stable;$('save-state').textContent=restore?'Uit back-up/vorige versie geladen; nog niet opgeslagen.':saved?'Opgeslagen op '+new Date(saved.updatedAt).toLocaleString('nl-NL')+' · versie '+revision:'Nog geen controle opgeslagen. Onbekende gegevens zijn leeg.';
- showQR();$('editor').scrollIntoView({behavior:'instant',block:'start'});
+ showQR();window.scrollTo(0,0);
 }
 function gather(){for(const key of fields)current[key]=$(key==='round'?'round-field':key).value;return current;}
 function showQR(){
@@ -135,7 +138,7 @@ $('restore-file').onchange=async()=>{
  }catch(e){message(e.message,true);}
 };
 $('history').onclick=async()=>{try{if(!selected||!db)return;const data=await exportStore(db),previous=data.history.filter(v=>v.key===selected.key).at(-1)?.previous;if(!previous){message('Er is nog geen vorige opgeslagen versie van deze controle.');return;}if(mayLeave())openEditor(selected,previous);}catch(e){message(e.message,true);}};
-$('close').onclick=()=>{if(mayLeave()){selected=null;current=null;dirty=false;decodeVersion++;$('editor').hidden=true;}};
+$('close').onclick=()=>{if(mayLeave()){selected=null;current=null;dirty=false;decodeVersion++;editorMode(false);}};
 $('dataset').onchange=load;$('refresh').onclick=load;
 for(const id of ['query','filter','round'])$(id).addEventListener('input',()=>{limit=40;render();});
 $('more').onclick=()=>{limit+=40;render();};
