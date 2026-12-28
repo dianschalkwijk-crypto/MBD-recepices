@@ -4,7 +4,7 @@ const fields=['sourceUrl','sourceText','sourceTranscript','reviewTitle','reviewA
 const mediaIds=['sourceImage','sourceVideo','mbdPhotoInput'];const $=s=>document.querySelector(s),el=(t,text)=>{const x=document.createElement(t);if(text!==undefined)x.textContent=text;return x};
 let active=null,revision=null,muted=false,chain=Promise.resolve(),timer,photo=null,renderEpoch=0,recovery=null,recoveryReceipt=null,initializing=true;
 try{const m=JSON.parse(sessionStorage.getItem(META)||'null');active=m?.id||null;revision=m?.revision??null}catch{}
-const meaningful=x=>['sourceUrl','sourceText','sourceTranscript','reviewTitle','reviewIngredients','reviewSteps'].some(k=>x.fields[k]?.trim())||Object.values(x.files).some(Boolean);
+const meaningful=x=>Object.values(x.fields).some(v=>v?.trim())||Object.values(x.files).some(Boolean)||!!x.collections?.length;
 function capture(){const values=Object.fromEntries(fields.map(k=>[k,document.getElementById(k)?.value||''])),files=Object.fromEntries(mediaIds.map(k=>[k,document.getElementById(k)?.files?.[0]||null]));return {fields:values,draft:typeof currentDraft!=='undefined'?structuredClone(currentDraft):null,collections:typeof selectedCollections!=='undefined'?[...selectedCollections]:[],files,photo:files.mbdPhotoInput&&photo?structuredClone(photo):null};}
 function say(text,error=false){const n=$('#draft-save-status');if(n){n.textContent=text;n.className=error?'message':'muted';}if(error&&$('#importMessage'))showMessage($('#importMessage'),text);}
 function queue(fn){const p=chain.then(fn);chain=p.catch(()=>{});return p;}
