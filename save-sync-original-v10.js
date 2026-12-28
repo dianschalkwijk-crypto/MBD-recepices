@@ -6,6 +6,9 @@
   let photoRequest=0;
   let busy=false;
   const $=s=>document.querySelector(s);
+  window.MBDRecipeSaveBusy=()=>busy;
+  function notifyDraftPhoto(){document.dispatchEvent(new CustomEvent('mbd:recipe-photo-ready',{detail:pendingPhoto?structuredClone(pendingPhoto):null}));}
+  window.MBDDraftPhoto={restore(value){photoRequest++;pendingPhoto=structuredClone(value);const preview=$('#mbdPhotoPreview');if(preview){preview.src='data:'+value.contentType+';base64,'+value.base64;preview.style.display='block';window.MBDImageInput?.cropControls(preview,cropped=>{pendingPhoto={...pendingPhoto,base64:cropped.split(',')[1]};notifyDraftPhoto()})}if($('#mbdPhotoStatus'))$('#mbdPhotoStatus').textContent='Foto uit concept klaar om mee op te slaan.';notifyDraftPhoto()}};
   function sourceKindFromUrl(raw){
     try{const h=new URL(raw).hostname.toLowerCase();if(h.includes("instagram"))return"Instagram";if(h.includes("tiktok"))return"TikTok";if(h.includes("facebook"))return"Facebook";if(h.includes("pinterest")||h==="pin.it")return"Pinterest";if(h.includes("youtube")||h.includes("youtu.be"))return"YouTube";return"Website"}catch{return"Social / link"}
   }
@@ -90,9 +93,9 @@
           };
 
           preview.src=data;
-          window.MBDImageInput?.cropControls(preview,cropped=>{if(request!==photoRequest||!pendingPhoto)return;pendingPhoto={...pendingPhoto,base64:cropped.split(',')[1]};});
+          window.MBDImageInput?.cropControls(preview,cropped=>{if(request!==photoRequest||!pendingPhoto)return;pendingPhoto={...pendingPhoto,base64:cropped.split(',')[1]};notifyDraftPhoto();});
           preview.style.display="block";
-          status.textContent="Foto klaar om mee op te slaan.";
+          status.textContent="Foto klaar om mee op te slaan.";notifyDraftPhoto();
         };
         image.src=String(reader.result);
       };
@@ -113,6 +116,7 @@
     b.style.display="none";
     b.style.marginTop="10px";
     b.onclick=()=>{
+      if(window.MBDRecipeDrafts){window.MBDRecipeDrafts.newRecipe();return;}
       try{currentDraft=null}catch(_){}
       pendingPhoto=null;
       if($("#sourceImage")){$("#sourceImage").value="";$("#sourceImage").dispatchEvent(new Event("change"));}
@@ -271,7 +275,8 @@
         }
       }catch(_){}
 
-      window.MBDRecipeImportDraft?.clear();
+      const cleared=await window.MBDRecipeImportDraft?.clear({mdb,photoPending:!!pendingPhoto&&!photoOK});
+      if(cleared===false){if(typeof showMessage==='function'&&msg)showMessage(msg,'Recept opgeslagen als '+mdb+', maar de lokale invoerkopie is nog niet bewaard. Je invoer blijft staan.','warn');return;}
       currentDraft=null;
       pendingPhoto=null;
 

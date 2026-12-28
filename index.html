@@ -50,7 +50,7 @@ button{cursor:pointer}.primary,.secondary,.ghost{width:100%;border:0;border-radi
     .detail-pill{font-size:12px;background:#f7f3f5;border-radius:999px;padding:5px 8px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<link rel="stylesheet" href="/home-dashboard.css?v=1"><script defer src="/home-dashboard.js?v=3"></script><link rel="stylesheet" href="/kitchen.css?v=87"><script src="/./kitchen-core.js?v=84"></script><script src="/shopping-export-core.js?v=1"></script><script>window.__mbdKitchenApp='pending-91';</script><script defer src="/./kitchen-app.js?v=93"></script><script defer src="/family-food-core.js?v=2"></script><script defer src="/family-food-app.js?v=6"></script><script src='/vendor/lz-string-1.5.0.min.js?v=1'></script><script src='/library-storage.js?v=64'></script><link rel="stylesheet" href="/brand-system.css?v=1"><script src="/brand-system.js?v=1"></script></head>
+<link rel="stylesheet" href="/home-dashboard.css?v=1"><script defer src="/home-dashboard.js?v=3"></script><link rel="stylesheet" href="/kitchen.css?v=87"><script src="/./kitchen-core.js?v=84"></script><script src="/shopping-export-core.js?v=1"></script><script>window.__mbdKitchenApp='pending-91';</script><script defer src="/./kitchen-app.js?v=93"></script><script defer src="/family-food-core.js?v=2"></script><script defer src="/family-food-app.js?v=6"></script><script src='/vendor/lz-string-1.5.0.min.js?v=1'></script><script src='/library-storage.js?v=64'></script><link rel="stylesheet" href="/brand-system.css?v=2"><script src="/brand-system.js?v=1"></script></head>
 <body>
   <div class="app-shell">
     <header class="topbar">
@@ -309,8 +309,8 @@ function formatAIIngredient(x){
 }
 let importBusy=false;
 const IMPORT_DRAFT_KEY='mbd_recipe_import_draft_v1';
-function rememberImportDraft(){try{const fields={};for(const id of ['sourceUrl','sourceText','sourceTranscript','reviewTitle','reviewAuthor','reviewPortions','reviewIngredients','reviewSteps','reviewDishType','reviewMealMoment','reviewCuisine','reviewNotes','reviewSideGroup','reviewActiveMinutes','reviewTotalMinutes'])fields[id]=document.getElementById(id)?.value||'';sessionStorage.setItem(IMPORT_DRAFT_KEY,JSON.stringify({fields,draft:currentDraft,collections:[...selectedCollections]}));return true}catch{return false}}
-function clearImportDraft(){try{sessionStorage.removeItem(IMPORT_DRAFT_KEY)}catch{}document.querySelector('#sourceTranscript').value='';const video=document.querySelector('#sourceVideo');if(video){video.value='';video.dispatchEvent(new Event('change'))}}
+function rememberImportDraft(){window.MBDRecipeDrafts?.changed();try{const fields={};for(const id of ['sourceUrl','sourceText','sourceTranscript','reviewTitle','reviewAuthor','reviewPortions','reviewIngredients','reviewSteps','reviewDishType','reviewMealMoment','reviewCuisine','reviewNotes','reviewSideGroup','reviewActiveMinutes','reviewTotalMinutes'])fields[id]=document.getElementById(id)?.value||'';sessionStorage.setItem(IMPORT_DRAFT_KEY,JSON.stringify({fields,draft:currentDraft,collections:[...selectedCollections]}));return true}catch{return false}}
+async function clearImportDraft(receipt){if(await window.MBDRecipeDrafts?.saved(receipt)===false)return false;try{sessionStorage.removeItem(IMPORT_DRAFT_KEY)}catch{}document.querySelector('#sourceTranscript').value='';const video=document.querySelector('#sourceVideo');if(video){video.value='';video.dispatchEvent(new Event('change'))}return true;}
 window.MBDRecipeImportDraft={remember:rememberImportDraft,clear:clearImportDraft};
 function importReviewReady(){const q=MBDRecipeImport.quality({title:document.querySelector('#reviewTitle').value,ingredients:document.querySelector('#reviewIngredients').value,steps:document.querySelector('#reviewSteps').value,portions:document.querySelector('#reviewPortions').value,mode:currentDraft?.mode,completeness:currentDraft?.completeness});if(q.blocking){showMessage(document.querySelector('#importMessage'),'Nog niet opgeslagen: vul '+q.missing.join(', ')+' aan. Je concept blijft behouden.');return false}currentDraft.importReview={required:false,confirmed:false,mode:currentDraft.mode||'ai',sourceCompleteness:currentDraft.completeness};return true}
 async function analyzeImage(file,isVideo=false){
@@ -416,7 +416,7 @@ async function saveRecipe(){
     payload.notionURL=data.notionURL||'';
   }catch(e){showMessage(document.querySelector('#importMessage'),'Niet opgeslagen: '+e.message,'warn');button.disabled=false;return;}
   state.recipes.unshift({...payload,id:savedId,mdb:savedId,dishType:document.getElementById('reviewDishType').value,mealMoment:document.getElementById('reviewMealMoment').value,cuisine:document.getElementById('reviewCuisine').value,sourceNotes:document.getElementById('reviewNotes').value});
-  persist(); currentDraft=null;clearImportDraft();button.disabled=false;
+  persist();if(await clearImportDraft({mdb:savedId})===false){showMessage(document.querySelector('#importMessage'),'Recept opgeslagen als '+savedId+', maar de lokale invoerkopie is nog niet bewaard. Je invoer blijft staan.');button.disabled=false;return;}currentDraft=null;button.disabled=false;
   document.querySelector('#reviewCard').classList.add('hidden');
   document.querySelector('#sourceUrl').value='';document.querySelector('#sourceText').value='';
   showMessage(document.querySelector('#importMessage'),'✓ Recept veilig online opgeslagen als '+savedId+'. Bronlink, tekst en collecties zijn bewaard.','ok');
@@ -891,7 +891,7 @@ async function pasteInto(selector){
 function setScreen(name,collection=null){
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.dataset.screen===name));
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.target===name));
-  const titles={inbox:'Recepten-inbox',recipes:'Mijn recepten',collections:'Collecties',week:'Weekmenu',settings:'Instellingen'};document.querySelector('#pageTitle').textContent=titles[name];
+  const titles={inbox:'Recepten-inbox',recipes:'Mijn recepten',collections:'Collecties',week:'Weekmenu',settings:'Instellingen',drafts:'Mijn concepten'};document.querySelector('#pageTitle').textContent=titles[name];
   if(name==='recipes'){activeCollectionFilter=collection;if(collection)document.dispatchEvent(new CustomEvent('mbd:collection-opened',{detail:{collection}}));renderRecipes();}if(name==='collections')renderCollections();if(name==='week')renderWeek();if(name==='settings')renderSettings();window.scrollTo({top:0,behavior:'smooth'});
 }
 function renderSettings(){
@@ -970,7 +970,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 }
 
 </script>
-<script src='/ah-app-verify.js?v=52'></script><script src='/photo-fix-v10.js?v=62'></script><script src='/save-sync-v10.js?v=44'></script><script src='/catalog-sync-v2.js?v=66'></script><script src='/week-planning-core.js?v=54'></script><script src='/allergy-integration-v2.js?v=59'></script><script src='/push-notifications-v1.js?v=37'></script><script src='/ux-finishing-v1.js?v=41'></script><script src='/scan-enhance-v1.js?v=40'></script><script src='/social-checks.js?v=50'></script><script src='/account-router.js?v=50'></script><script src='/incomplete-review-v1.js?v=63'></script><script src="/gourmet-planner.js?v=69"></script><script src="/occasion-core.js?v=1"></script><script src="/occasion-planner.js?v=1"></script>
+<script src='/./save-sync-original-v10.js?v=42'></script><script src='/ah-app-verify.js?v=52'></script><script src='/photo-fix-v10.js?v=62'></script><script src='/save-sync-v10.js?v=45'></script><script src='/catalog-sync-v2.js?v=66'></script><script src='/week-planning-core.js?v=54'></script><script src='/allergy-integration-v2.js?v=59'></script><script src='/push-notifications-v1.js?v=37'></script><script src='/ux-finishing-v1.js?v=41'></script><script src='/scan-enhance-v1.js?v=40'></script><script src='/social-checks.js?v=50'></script><script src='/account-router.js?v=50'></script><script src='/incomplete-review-v1.js?v=63'></script><script src="/gourmet-planner.js?v=69"></script><script src="/occasion-core.js?v=1"></script><script src="/occasion-planner.js?v=1"></script>
 <script type="module" src="/cookbook-shelf.js?v=5"></script>
-<script src="/offline-photos.js?v=1"></script><script src="/recipe-structure-ui.js?v=3"></script></body>
+<script src="/offline-photos.js?v=1"></script><script src="/recipe-structure-ui.js?v=3"></script><script src="/recipe-draft-store.js?v=1"></script><script src="/recipe-drafts.js?v=1"></script></body>
 </html>
