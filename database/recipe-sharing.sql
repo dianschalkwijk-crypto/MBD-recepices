@@ -93,3 +93,53 @@ begin
 end $$;
 revoke all on function public.mbd_record_social_check(text,text,text,text) from public;
 grant execute on function public.mbd_record_social_check(text,text,text,text) to authenticated;
+
+
+-- Member workflow extension, 29 December 2026.
+alter table public.recipes add column if not exists recipe_metadata jsonb not null default '{}'::jsonb;
+-- Invited members keep their own private recipes; no catalog/Notion writes.
+create or replace function public.mbd_private_recipe_save(p_request_id uuid,p_source_key text,p_source_url text,p_recipe jsonb,p_expected_updated_at timestamptz default null)
+returns jsonb language plpgsql security invoker set search_path='' as $$
+declare uid uuid:=auth.uid(); d public.mbd_import_drafts%rowtype; rid uuid; existed boolean:=false; receipt jsonb;
+begin
+ if uid is null or not public.has_app_access() then raise exception 'Persoonlijke toegang vereist' using errcode='42501'; end if;
+ if p_request_id is null or length(coalesce(p_source_key,'')) not between 1 and 1800 or length(coalesce(p_source_url,'')) not between 1 and 1800 or p_source_url !~ '^https?://' then raise exception 'Ongeldige bronverwijzing'; end if;
+ if jsonb_typeof(p_recipe) is distinct from 'object' or length(trim(coalesce(p_recipe->>'title',''))) not between 1 and 1000 or jsonb_typeof(p_recipe->'ingredients') is distinct from 'array' or jsonb_typeof(p_recipe->'instructions') is distinct from 'array' then raise exception 'Receptinformatie ontbreekt'; end if;
+ if jsonb_array_length(p_recipe->'ingredients') not between 1 and 300 or jsonb_array_length(p_recipe->'instructions') not between 1 and 300 or exists(select 1 from jsonb_array_elements((p_recipe->'ingredients')||(p_recipe->'instructions')) x where jsonb_typeof(x) <> 'string' or length(trim(x#>>'{}')) not between 1 and 5000) then raise exception 'Ingrediënten en bereidingsstappen ontbreken'; end if;
+ perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(uid::text||'|'||p_source_key,0));
+ insert into public.mbd_import_drafts(id,user_id,draft) values(p_request_id,uid,jsonb_build_object('kind','member_social_import','source_key',p_source_key,'source_url',p_source_url,'stage','prepared')) on conflict(id) do nothing;
+ select * into d from public.mbd_import_drafts where id=p_request_id and user_id=uid for update;
+ if not found or d.draft->>'kind' is distinct from 'member_social_import' or d.draft->>'source_key' is distinct from p_source_key then raise exception 'Invoer hoort bij een andere bron'; end if;
+ if d.draft->>'stage'='applied' then return (d.draft->'receipt')||jsonb_build_object('saved',true,'alreadySaved',true); end if;
+ if p_expected_updated_at is not null and d.updated_at<>p_expected_updated_at then raise exception 'Concept intussen gewijzigd' using errcode='40001'; end if;
+ select id into rid from public.recipes where owner_id=uid and source_url=p_source_url and deleted_at is null order by created_at limit 1;
+ existed:=found;
+ if not existed then
+  insert into public.recipes(owner_id,title,ingredients,instructions,image_url,source_kind,source_url,original_author,source_notes,recipe_metadata)
+  values(uid,trim(p_recipe->>'title'),p_recipe->'ingredients',p_recipe->'instructions',nullif(p_recipe->>'image_url',''),'copied',p_source_url,left(coalesce(p_recipe->>'original_author',''),500),left(coalesce(p_recipe->>'source_notes',''),30000),case when jsonb_typeof(p_recipe->'recipe_metadata')='object' then p_recipe->'recipe_metadata' else '{}'::jsonb end) returning id into rid;
+ end if;
+ receipt:=jsonb_build_object('saved',true,'recipe_id',rid,'alreadySaved',existed);
+ update public.mbd_import_drafts set draft=d.draft||jsonb_build_object('stage','applied','data',p_recipe,'receipt',receipt),updated_at=now() where id=p_request_id and user_id=uid;
+ return receipt;
+end $$;
+revoke all on function public.mbd_private_recipe_save(uuid,text,text,jsonb,timestamptz) from public,anon;
+grant execute on function public.mbd_private_recipe_save(uuid,text,text,jsonb,timestamptz) to authenticated;
+
+-- A member cannot read the administrator's profile. This narrow lookup/share RPC
+-- therefore checks the owner itself and only targets the sole existing admin.
+create or replace function public.mbd_share_recipe_with_admin(p_recipe_id uuid)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare uid uuid:=auth.uid(); recipients uuid[]; recipient uuid; sid uuid;
+begin
+ if uid is null or not public.has_app_access() then raise exception 'Persoonlijke toegang vereist' using errcode='42501'; end if;
+ if not exists(select 1 from public.recipes where id=p_recipe_id and owner_id=uid and deleted_at is null) then raise exception 'Je kunt alleen je eigen actieve recept delen' using errcode='42501'; end if;
+ select array_agg(user_id) into recipients from public.profiles where role='admin';
+ if coalesce(cardinality(recipients),0)<>1 then raise exception 'Geen eenduidige beheerder gevonden'; end if;
+ recipient:=recipients[1]; if recipient=uid then raise exception 'Dit is al je eigen recept'; end if;
+ insert into public.recipe_shares(recipe_id,recipient_id,shared_by) values(p_recipe_id,recipient,uid) on conflict(recipe_id,recipient_id) do nothing;
+ select id into sid from public.recipe_shares where recipe_id=p_recipe_id and recipient_id=recipient and shared_by=uid;
+ if sid is null then raise exception 'Delen is niet bevestigd'; end if;
+ return jsonb_build_object('shared',true,'share_id',sid,'recipe_id',p_recipe_id);
+end $$;
+revoke all on function public.mbd_share_recipe_with_admin(uuid) from public,anon;
+grant execute on function public.mbd_share_recipe_with_admin(uuid) to authenticated;
