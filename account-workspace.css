@@ -2,3 +2,5 @@
 .recipe-tile:has(>details[open]){grid-column:1/-1}
 
 .back-app{display:flex;align-items:center;gap:5px}.back-app svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7}
+.person-folder{margin:10px 0;padding:10px;border:1px solid var(--mbd-line);border-radius:12px}.person-folder>summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px;display:flex;gap:8px;align-items:center}.person-recipes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.shared-marker{grid-column:1/-1;color:var(--mbd-green);font-size:13px;margin:8px 0 0}.person-share{border-bottom:1px solid var(--mbd-line);padding:10px 0}.person-share>.recipe-tile{max-width:340px}#invitation-result{display:flex;flex-direction:column;gap:10px}#member-import-results>div,#member-pending-list>div{border-top:1px solid var(--mbd-line);padding:12px 0;overflow-wrap:anywhere}.member-import-source{font-size:12px;color:var(--mbd-muted)}
+.person-folder>summary{overflow-wrap:anywhere}
