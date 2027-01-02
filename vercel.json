@@ -13,6 +13,10 @@
   },
   "rewrites": [
     {
+      "source": "/ah/:mdb",
+      "destination": "/api/app?share=1&ah=1&mdb=:mdb"
+    },
+    {
       "source": "/r/:mdb",
       "destination": "/api/app?share=1&mdb=:mdb"
     },
