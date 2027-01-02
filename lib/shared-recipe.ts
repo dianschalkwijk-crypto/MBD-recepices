@@ -1,3 +1,5 @@
+// @ts-ignore Shared server rendering module.
+import {ahRecipeHTML} from './ah-recipe-page.js';
 const DB='https://ywsdubincfabjhvjqkot.supabase.co';
 const KEY='sb_publishable_sIPgFRcpRiszmq8vuWLkAg_K-C0gzfF';
 export const ORIGIN='https://madebydian-recipes-dian.vercel.app';
@@ -27,7 +29,7 @@ export default async function handler(req:any,res:any){
  try{
   let raw:any;if(mdb){const rows=await read('mbd_catalog?select=recipe&mdb=eq.'+mdb+'&limit=1');raw=rows[0]?.recipe;if(raw?.syncStatus==='duplicate-quarantined')raw=null}else raw=await read('rpc/mbd_shared_recipe',{method:'POST',body:JSON.stringify({p_token:token})});
   if(!raw)return res.status(404).json({ok:false,error:'Dit gedeelde recept is niet beschikbaar of de link is ingetrokken.'});
-  const recipe=publicRecipe(raw,mdb||undefined);let check=null;
+  const recipe=publicRecipe(raw,mdb||undefined);if(mdb&&req.query?.ah==='1'){res.setHeader('Content-Type','text/html; charset=utf-8');return res.status(200).send(ahRecipeHTML({...recipe,timings:raw.timings},mdb))}let check=null;
   if(mdb){try{const rows=await read('mbd_social_checks?select=mdb,social_url,status,checked_at&mdb=eq.'+mdb+'&limit=1');check=rows[0]||null}catch{}}
   if(req.query?.format==='json'||url.searchParams.get('format')==='json')return res.status(200).json({ok:true,recipe,share:mdb?{mdb}:{token},socialCheck:check});
   res.setHeader('Content-Type','text/html; charset=utf-8');return res.status(200).send(pageHTML(recipe,mdb?{mdb}:{token},check));
