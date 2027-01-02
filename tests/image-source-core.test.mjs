@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {validPhotoCandidate,uniqueSourceLines} from '../lib/image-source-core.js';
+test('only valid source crop indices and rectangles accepted; never a generated image',()=>{assert.deepEqual(validPhotoCandidate({index:1,box:[0,.1,.8,.7]},2),{index:1,box:[0,.1,.8,.7]});for(const c of [{index:2,box:[0,0,1,1]},{index:0,box:[.5,0,1,1]},{index:0,box:[0,0,NaN,1]},{index:0,box:[0,0,.01,1]},null])assert.equal(validPhotoCandidate(c,2),null)});
+test('exact OCR repeats deduplicate without summing conflicting quantities or losing missing amounts',()=>assert.deepEqual(uniqueSourceLines(['200 g wortel','200  g WORTEL','300 g wortel','zout',' Zout ']),['200 g wortel','300 g wortel','zout']));

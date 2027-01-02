@@ -140,7 +140,7 @@ async function aanTafelRecipe(start:URL){
 export async function readRecipeSource(raw:string){
  const start=await safeUrl(raw);const aanTafel=await aanTafelRecipe(start);if(aanTafel)return aanTafel;
  const {response,url,html}=await fetchSafe(start);
- if(!response.ok){console.error('Recipe source fetch refused',{host:url.hostname,status:response.status,server:response.headers.get('server'),contentType:response.headers.get('content-type')});throw Object.assign(Error(response.status===403?'Deze website weigert de aanvraag vanuit de appserver (403). Voeg de recepttekst of een receptfoto toe; je bronlink blijft behouden.':'Bron geeft geen leesbare recepttekst vrij. Voeg de caption, transcriptie of een receptfoto toe.'),{status:422,code:response.status===403?'SOURCE_ACCESS_DENIED':'SOURCE_UNAVAILABLE'});}
+ if(!response.ok){console.error('Recipe source fetch refused',{host:url.hostname,status:response.status,server:response.headers.get('server'),contentType:response.headers.get('content-type')});throw Object.assign(Error(response.status===403?'Deze website weigert de aanvraag vanuit de appserver (403). Voeg de recepttekst of een receptfoto toe; je bronlink blijft behouden.':'De bronwebsite geeft HTTP '+response.status+' en levert geen leesbare recepttekst. Probeer opnieuw of voeg screenshots toe; de bronlink blijft behouden.'),{status:422,code:response.status===403?'SOURCE_ACCESS_DENIED':'SOURCE_HTTP_'+response.status});}
  return extractRecipePage(html,url);
 }
 export function extractRecipePage(html:string,url:URL){
